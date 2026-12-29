@@ -13,6 +13,7 @@ import { ArchiveNotice } from "./archive-notice.tsx";
 import { IslandComposerFooter } from "./composer-footer.tsx";
 import { messages } from "./messages.ts";
 import { islandPlugin } from "./plugin.ts";
+import { RailSlide } from "./rail-slide.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
 import { TextSize } from "./text-size.ts";
@@ -38,6 +39,7 @@ export default defineFacet((_host, self) => {
 			order: 91,
 			component: ArchiveNotice,
 		},
+		{ slot: "body", part: islandPlugin.id("rail-slide"), order: 92, component: RailSlide },
 	]);
 	pageHold(self, AccentHold);
 	pageHold(self, TextSizeHold);

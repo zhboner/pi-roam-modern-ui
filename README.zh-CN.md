@@ -80,6 +80,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 - `settings.module.css` 是设置页和个人设置弹窗的样式。它用同样的方式找元素，Roam 更新后也要检查。
 - `motion.module.css` 是全部动效，也用同样的方式找元素。
 - `archive-notice.tsx` 在侧栏加上归档提示和撤销。它靠菜单项的 `data-coding-action` 认出归档操作。
+- `rail-slide.tsx` 在侧栏开始滑动时就给每一栏定好最终宽度，文字只换行一次。
 
 ## 开发
 

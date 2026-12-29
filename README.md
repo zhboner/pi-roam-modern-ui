@@ -87,6 +87,7 @@ Settings are grouped into cards, with icons in the accent colour.
   after a Roam update too.
 - `motion.module.css` holds the movement, and finds its parts the same way too.
 - `archive-notice.tsx` adds the note with Undo to the rail. It knows an archive by the menu item's `data-coding-action`.
+- `rail-slide.tsx` gives each pane its final width as the rail starts to slide, so lines break once.
 
 ## Develop
 

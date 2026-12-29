@@ -114,6 +114,11 @@
 		min-inline-size: var(--rail-width, calc(18rem + var(--semantic-dimension-space-padding-x-large)));
 	}
 
+	/* While it slides, a pane's content has its final width (rail-slide.tsx), so it can reach past the pane. */
+	[data-island-slides] [data-pane-body] {
+		overflow-x: hidden;
+	}
+
 	/* Dragged, the rail stays under the pointer. */
 	[data-coding-app="desktop"]:has(> [data-coding-splitter]:active) > [data-coding-sidebar] {
 		transition: none;
