@@ -29,21 +29,21 @@
 	--island-hue: 285;
 	--island-chroma: 0.13;
 
-	--island-window: light-dark(oklch(0.91 0.022 var(--island-hue)), oklch(0.27 0.022 var(--island-hue)));
-	--island-paper: light-dark(#fff, oklch(0.21 0.007 var(--island-hue)));
-	--island-raised: light-dark(#fff, oklch(0.25 0.01 var(--island-hue)));
+	--island-window: light-dark(oklch(0.91 0.022 var(--island-hue)), oklch(0.17 0.014 var(--island-hue)));
+	--island-paper: light-dark(#fff, oklch(0.25 0.01 var(--island-hue)));
+	--island-raised: light-dark(#fff, oklch(0.285 0.012 var(--island-hue)));
 	--island-ink: light-dark(oklch(0.24 0.012 var(--island-hue)), oklch(0.94 0.005 var(--island-hue)));
-	--island-muted: light-dark(oklch(0.49 0.012 var(--island-hue)), oklch(0.73 0.01 var(--island-hue)));
-	--island-fill: light-dark(oklch(0.965 0.005 var(--island-hue)), oklch(0.275 0.008 var(--island-hue)));
-	--island-fill-hover: light-dark(oklch(0.945 0.008 var(--island-hue)), oklch(0.31 0.01 var(--island-hue)));
-	--island-fill-active: light-dark(oklch(0.92 0.01 var(--island-hue)), oklch(0.35 0.012 var(--island-hue)));
-	--island-soft: light-dark(oklch(0.95 0.018 var(--island-hue)), oklch(0.31 0.025 var(--island-hue)));
-	--island-soft-hover: light-dark(oklch(0.93 0.025 var(--island-hue)), oklch(0.35 0.03 var(--island-hue)));
-	--island-line: light-dark(oklch(0.92 0.005 var(--island-hue)), oklch(0.31 0.008 var(--island-hue)));
-	--island-edge: light-dark(oklch(0.66 0.012 var(--island-hue)), oklch(0.52 0.012 var(--island-hue)));
-	--island-ring: light-dark(oklch(0.86 0.008 var(--island-hue)), oklch(0.4 0.01 var(--island-hue)));
+	--island-muted: light-dark(oklch(0.49 0.012 var(--island-hue)), oklch(0.77 0.01 var(--island-hue)));
+	--island-fill: light-dark(oklch(0.965 0.005 var(--island-hue)), oklch(0.3 0.011 var(--island-hue)));
+	--island-fill-hover: light-dark(oklch(0.945 0.008 var(--island-hue)), oklch(0.335 0.013 var(--island-hue)));
+	--island-fill-active: light-dark(oklch(0.92 0.01 var(--island-hue)), oklch(0.375 0.015 var(--island-hue)));
+	--island-soft: light-dark(oklch(0.95 0.018 var(--island-hue)), oklch(0.335 0.03 var(--island-hue)));
+	--island-soft-hover: light-dark(oklch(0.93 0.025 var(--island-hue)), oklch(0.375 0.035 var(--island-hue)));
+	--island-line: light-dark(oklch(0.92 0.005 var(--island-hue)), oklch(0.34 0.01 var(--island-hue)));
+	--island-edge: light-dark(oklch(0.66 0.012 var(--island-hue)), oklch(0.57 0.012 var(--island-hue)));
+	--island-ring: light-dark(oklch(0.86 0.008 var(--island-hue)), oklch(0.43 0.012 var(--island-hue)));
 
-	--island-rail-active: light-dark(oklch(0.86 0.045 var(--island-hue)), oklch(0.37 0.05 var(--island-hue)));
+	--island-rail-active: light-dark(oklch(0.86 0.045 var(--island-hue)), oklch(0.34 0.055 var(--island-hue)));
 
 	--island-light-accent: oklch(0.53 var(--island-chroma) var(--island-hue));
 	--island-light-accent-hover: oklch(0.48 var(--island-chroma) var(--island-hue));
@@ -62,7 +62,7 @@
 		oklch(0.83 calc(var(--island-chroma) * 0.65) var(--island-hue))
 	);
 
-	--island-code: light-dark(oklch(0.97 0.004 var(--island-hue)), oklch(0.245 0.007 var(--island-hue)));
+	--island-code: light-dark(oklch(0.97 0.004 var(--island-hue)), oklch(0.285 0.009 var(--island-hue)));
 	--island-code-keyword: light-dark(oklch(0.48 0.19 300), oklch(0.8 0.13 310));
 	--island-code-function: light-dark(oklch(0.47 0.15 250), oklch(0.82 0.11 235));
 	--island-code-type: light-dark(oklch(0.47 0.13 40), oklch(0.83 0.12 65));
