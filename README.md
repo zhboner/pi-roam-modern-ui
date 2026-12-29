@@ -49,8 +49,9 @@ Deep green and mint on cream.
 
 ## Text size
 
-**Preferences → Appearance → Conversation text size** sets messages and answers from 10 to 20 px; headings and code follow.
-It starts at 14.
+**Preferences → Appearance → Conversation text size** sets messages, answers and the message field from 10 to 20 px; headings,
+code and the buttons around them follow. It starts at 14. On an iPhone the message field stays at 16 px or more, or Safari
+would zoom the page in.
 
 ## Settings
 

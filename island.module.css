@@ -292,6 +292,7 @@
 
 	[data-transcript-user][data-time] [class*="message-module_info"] {
 		position: absolute;
+		font-size: var(--island-text-note);
 		inset-block: 100% auto;
 		inset-inline: 6px auto;
 	}
@@ -344,12 +345,13 @@
 	}
 
 	/* A mention's chip in the text: its label, icon and height keep their share of the line. */
-	:is([data-transcript-markdown], [data-transcript-user]) [class*="chip-module_root"][data-density="compact"] {
+	:is([data-transcript-markdown], [data-transcript-user], [data-composer-field])
+		[class*="chip-module_root"][data-density="compact"] {
 		--semantic-dimension-size-inline-element: calc(var(--island-text) * 10 / 7);
 		--semantic-dimension-size-x-small: calc(var(--island-text) * 8 / 7);
 	}
 
-	:is([data-transcript-markdown], [data-transcript-user]) [class*="chip-module_label"] {
+	:is([data-transcript-markdown], [data-transcript-user], [data-composer-field]) [class*="chip-module_label"] {
 		font-size: var(--island-text);
 	}
 
@@ -384,14 +386,27 @@
 	[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy] {
 		opacity: 1;
 		display: inline-flex;
-		gap: 6px;
+		gap: 0.5em;
 		inline-size: auto;
-		block-size: 32px;
-		padding-inline: 12px;
-		border-radius: 16px;
+		block-size: 2.4em;
+		padding-inline: 1em;
+		border-radius: 1.2em;
 		background: var(--island-fill);
 		color: var(--semantic-color-text-primary);
-		font: 500 0.8125rem / 1 var(--semantic-font-family-ui);
+		font: 500 var(--island-text-note) / 1 var(--semantic-font-family-ui);
+	}
+
+	[data-transcript-answer-foot] [data-icon-button] svg {
+		inline-size: 1.25em;
+		block-size: 1.25em;
+	}
+
+	/* A finger needs the height, however small the text. */
+	@media (pointer: coarse) {
+		[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy] {
+			min-block-size: 32px;
+			border-radius: 20px;
+		}
 	}
 
 	[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy]:hover {
@@ -405,7 +420,7 @@
 
 	[data-transcript-answer-foot] time {
 		color: var(--semantic-color-text-secondary);
-		font: 400 0.8125rem / 1 var(--semantic-font-family-ui);
+		font: 400 var(--island-text-note) / 1 var(--semantic-font-family-ui);
 	}
 
 	/* ---- Code ---- */
@@ -453,6 +468,19 @@
 		background: none;
 	}
 
+	/* What is written is as large as what it becomes. The scroll area counts its ten rows in the same line. */
+	[data-composer-field] :is([class*="composer-module_scroll_"], [class*="composer-module_prompt"]) {
+		font-size: var(--island-text);
+		line-height: 1.6;
+	}
+
+	/* Only iOS knows this property. Under 16px, an iPhone zooms the page in when the field is tapped. */
+	@supports (-webkit-touch-callout: none) {
+		[data-composer-field] :is([class*="composer-module_scroll_"], [class*="composer-module_prompt"]) {
+			font-size: max(16px, var(--island-text));
+		}
+	}
+
 	[data-composer-attach] {
 		border-radius: 50%;
 	}
@@ -479,6 +507,13 @@
 		align-items: center;
 		margin-inline: 0;
 		padding: 2px 8px 4px;
+	}
+
+	/* A narrow composer's footer has one line for all of it, so there it stops growing before its parts meet. */
+	@container (inline-size <= 40rem) {
+		[data-composer-footer] {
+			--island-text-note: clamp(0.625rem, calc(var(--island-text) * 6 / 7), 0.8125rem);
+		}
 	}
 
 	/* With nothing but Attach and Send beside the text, the footer moves up between the two. The composer's other buttons
@@ -521,7 +556,9 @@
 		padding: 6px 12px;
 		border-radius: 16px;
 		background: var(--island-paper);
+		font-size: var(--island-text-note);
 		font-weight: 600;
+		line-height: 1.4;
 	}
 
 	[data-providers-picker="pick"]:hover {
@@ -531,7 +568,12 @@
 	/* The context as a ring and a share; tokens, cache and cost stay one press away, in its popover. */
 	[data-composer] [data-composer-figures] {
 		align-items: center;
-		font: 400 0.8125rem / 1 var(--semantic-font-family-ui);
+		font: 400 var(--island-text-note) / 1 var(--semantic-font-family-ui);
+	}
+
+	[data-island-footer] [data-icon-button] svg {
+		inline-size: calc(var(--island-text-note) * 1.5);
+		block-size: calc(var(--island-text-note) * 1.5);
 	}
 
 	[data-composer-figures] [data-figure="cache"] {
@@ -552,8 +594,8 @@
 	[data-figure="context"] [role="meter"] {
 		display: inline-flex;
 		align-items: center;
-		gap: 7px;
-		font: 400 0.8125rem / 1 var(--semantic-font-family-ui);
+		gap: 0.6em;
+		font: 400 var(--island-text-note) / 1 var(--semantic-font-family-ui);
 	}
 
 	[data-figure="context"] [role="meter"] > * {
@@ -561,11 +603,11 @@
 	}
 
 	[data-figure="context"] [role="meter"]::before {
-		inline-size: 18px;
-		block-size: 18px;
+		inline-size: 1.5em;
+		block-size: 1.5em;
 		border-radius: 50%;
 		background: conic-gradient(var(--island-accent-text) var(--island-context, 0%), var(--island-ring) 0);
-		mask: radial-gradient(circle, transparent 5px, #000 5.6px);
+		mask: radial-gradient(closest-side, transparent 56%, #000 62%);
 		content: "";
 	}
 

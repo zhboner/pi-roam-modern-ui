@@ -48,7 +48,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 ## 字号
 
-在**偏好设置 → 外观 → 对话字号**里，可以把消息和回答调到 10 到 20 px，标题和代码会跟着变。默认 14 px。
+在**偏好设置 → 外观 → 对话字号**里，可以把消息、回答和输入框调到 10 到 20 px，标题、代码和周围的按钮会跟着变。默认 14 px。在 iPhone 上，输入框不会小于 16 px，否则 Safari 会放大整个页面。
 
 ## 设置页
 

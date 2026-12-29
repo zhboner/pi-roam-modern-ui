@@ -67,6 +67,9 @@
 	--island-text-size: 14;
 	--island-text: calc(var(--island-text-size) / 16 * 1rem);
 	--island-text-code: calc(var(--island-text) - 0.125rem);
+	/* What stands beside that text: an answer's buttons, times, the composer's footer. Never larger than the text, whose
+	 * smallest size is this one's floor. */
+	--island-text-note: max(0.625rem, calc(var(--island-text) * 6 / 7));
 
 	--island-window: light-dark(oklch(0.91 0.022 var(--island-hue)), oklch(0.17 0.014 var(--island-hue)));
 	--island-paper: light-dark(#fff, oklch(0.25 0.01 var(--island-hue)));
