@@ -13,6 +13,7 @@ import { IslandComposerFooter } from "./composer-footer.tsx";
 import { messages } from "./messages.ts";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
+import "./misans.module.css";
 import "./theme.module.css";
 import "./island.module.css";
 import "./palettes.module.css";

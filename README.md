@@ -16,9 +16,8 @@ Made for Pi Roam 1.12.
 
 ## Fonts
 
-The interface is set in Allo, with Inter for the rarer Latin letters Allo lacks, and code in Maple Mono. These come with
-the plugin. Chinese shows in [MiSans](https://hyperos.mi.com/font) where that font is installed on the device
-you read on, and in the system's Chinese font elsewhere. MiSans has its own licence, so it is not in this repository.
+The interface is set in Allo, with Inter for the rarer Latin letters Allo lacks, and code in Maple Mono. Chinese is set in
+MiSans. All of them come with the plugin; a few rare characters MiSans' web files lack show in the system's font.
 
 ## How it works
 
@@ -42,3 +41,8 @@ After an edit, `pi-roam apply` rolls it out.
 ## Licences
 
 The bundled fonts, Allo, Inter and Maple Mono, are under the SIL Open Font License (`fonts/*-OFL.txt`).
+
+This plugin uses the MiSans font by Xiaomi, under Xiaomi's own
+[licence agreement](fonts/misans/MiSans-License.pdf), not the plugin's. It forbids adapting the font and passing it on by
+itself. The files come unchanged from the npm package [misans](https://github.com/dsrkafuu/misans) 5.0.0, which cut them
+into slices (`fonts/misans/npm-misans-LICENSE.txt`).
