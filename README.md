@@ -14,6 +14,12 @@ pi-roam plugin install <this folder>
 
 Made for Pi Roam 1.12.
 
+## Fonts
+
+The interface is set in Allo, with Inter for the rarer Latin letters Allo lacks, and code in Maple Mono. These come with
+the plugin. Chinese shows in [MiSans](https://hyperos.mi.com/font) where that font is installed on the device
+you read on, and in the system's Chinese font elsewhere. MiSans has its own licence, so it is not in this repository.
+
 ## How it works
 
 - `theme.module.css` gives Roam's design tokens new values. Whatever Roam builds on its tokens follows.
@@ -35,4 +41,4 @@ After an edit, `pi-roam apply` rolls it out.
 
 ## Licences
 
-The bundled fonts, Figtree and JetBrains Mono, are under the SIL Open Font License (`fonts/*-OFL.txt`).
+The bundled fonts, Allo, Inter and Maple Mono, are under the SIL Open Font License (`fonts/*-OFL.txt`).
