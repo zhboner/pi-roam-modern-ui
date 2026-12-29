@@ -5,8 +5,8 @@ import { islandPlugin } from "./plugin.ts";
 
 const AccentSchema = union([int({ min: 0, max: 359 }), oneOf("mint", "wheat")]);
 
-/** The person's accent: a hue in degrees of oklch, or a palette (palettes.module.css). The default is indigo. */
-export const Accent = islandPlugin.preference("accent", { version: 1, schema: AccentSchema, default: 285 });
+/** The person's accent: a hue in degrees of oklch, or a palette (palettes.module.css). The default is Wheat field. */
+export const Accent = islandPlugin.preference("accent", { version: 1, schema: AccentSchema, default: "wheat" });
 
 export type AccentChoice = Static<typeof AccentSchema>;
 
@@ -58,17 +58,18 @@ export function accentLook(accent: AccentChoice): AccentLook {
 export const REMEMBERED_ACCENT = islandPlugin.id("remembered-accent");
 
 /**
- * Runs in the page's head before the first paint, so a page never flashes in the default accent. The stored look is a
- * hint: anything unreadable leaves the stylesheet's default until the preference answers.
+ * Runs in the page's head before the first paint, so a page never flashes in another accent. The stored look is a hint:
+ * without a readable one the page shows the default until the preference answers.
  */
 export const ACCENT_HEAD_SCRIPT = `(() => {
+	let look;
 	try {
-		const { hue, chroma, bright, palette } = JSON.parse(localStorage.getItem(${JSON.stringify(REMEMBERED_ACCENT)}));
-		if (typeof hue !== "number" || typeof chroma !== "number") return;
-		const root = document.documentElement;
-		root.style.setProperty("--island-hue", hue);
-		root.style.setProperty("--island-chroma", chroma);
-		root.toggleAttribute("data-island-bright", bright === true);
-		if (typeof palette === "string") root.dataset.islandPalette = palette;
+		look = JSON.parse(localStorage.getItem(${JSON.stringify(REMEMBERED_ACCENT)}));
 	} catch {}
+	if (typeof look?.hue !== "number" || typeof look.chroma !== "number") look = ${JSON.stringify(accentLook(Accent.default))};
+	const root = document.documentElement;
+	root.style.setProperty("--island-hue", look.hue);
+	root.style.setProperty("--island-chroma", look.chroma);
+	root.toggleAttribute("data-island-bright", look.bright === true);
+	if (typeof look.palette === "string") root.dataset.islandPalette = look.palette;
 })();`;

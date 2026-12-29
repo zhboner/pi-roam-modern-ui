@@ -4,7 +4,7 @@
 
 [Pi Roam](https://github.com/earendil-works/pi) 的界面插件。窗口带一层淡淡的底色，内容像一张圆角纸浮在上面，颜色由你来选，亮色和暗色都有。
 
-![Island，靛紫，亮色](screenshots/indigo-light.png)
+![Island，麦浪青野，亮色](screenshots/wheat-light.png)
 
 ## 安装
 
@@ -18,9 +18,17 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 在**偏好设置 → 外观 → 主色**里选。亮色和暗色跟随 Roam 自己的**主题**设置。
 
+### 麦浪青野 · Wheat field
+
+默认配色。亚麻底色，配草绿和麦黄。
+
+| 亮色 | 暗色 |
+| --- | --- |
+| ![麦浪青野，亮色](screenshots/wheat-light.png) | ![麦浪青野，暗色](screenshots/wheat-dark.png) |
+
 ### 靛紫 · Indigo
 
-默认配色。另外七个色块，以及滑块上的任意色相，都用同样的方式给窗口上色。
+八个单色色块之一。另外七个色块，以及滑块上的任意色相，都用同样的方式给窗口上色。
 
 | 亮色 | 暗色 |
 | --- | --- |
@@ -33,14 +41,6 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 | 亮色 | 暗色 |
 | --- | --- |
 | ![薄荷森林，亮色](screenshots/mint-light.png) | ![薄荷森林，暗色](screenshots/mint-dark.png) |
-
-### 麦浪青野 · Wheat field
-
-亚麻底色，配草绿和麦黄。
-
-| 亮色 | 暗色 |
-| --- | --- |
-| ![麦浪青野，亮色](screenshots/wheat-light.png) | ![麦浪青野，暗色](screenshots/wheat-dark.png) |
 
 ### 自己选颜色
 

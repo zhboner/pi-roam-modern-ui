@@ -5,7 +5,7 @@ English · [简体中文](README.zh-CN.md)
 A UI plugin for [Pi Roam](https://github.com/earendil-works/pi). The window gets a soft tint, the content floats on it as a
 rounded sheet, and you choose the colour, in light and dark.
 
-![Island in indigo, light](screenshots/indigo-light.png)
+![Island in Wheat field, light](screenshots/wheat-light.png)
 
 ## Install
 
@@ -19,9 +19,17 @@ Made for Pi Roam 1.12. To get a newer version later, run `pi-roam plugin update`
 
 Pick one under **Preferences → Appearance → Accent colour**. Light and dark follow Roam's own **Theme** setting.
 
+### Wheat field · 麦浪青野
+
+The default. Grass green and ripe wheat on linen.
+
+| Light | Dark |
+| --- | --- |
+| ![Wheat field, light](screenshots/wheat-light.png) | ![Wheat field, dark](screenshots/wheat-dark.png) |
+
 ### Indigo · 靛紫
 
-The default. The other seven swatches, and any hue on the slider, tint the window the same way.
+One of eight plain swatches. The other seven, and any hue on the slider, tint the window the same way.
 
 | Light | Dark |
 | --- | --- |
@@ -34,14 +42,6 @@ Deep green and mint on cream.
 | Light | Dark |
 | --- | --- |
 | ![Mint forest, light](screenshots/mint-light.png) | ![Mint forest, dark](screenshots/mint-dark.png) |
-
-### Wheat field · 麦浪青野
-
-Grass green and ripe wheat on linen.
-
-| Light | Dark |
-| --- | --- |
-| ![Wheat field, light](screenshots/wheat-light.png) | ![Wheat field, dark](screenshots/wheat-dark.png) |
 
 ### Your own
 
