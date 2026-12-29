@@ -1,0 +1,9 @@
+services:
+  model:
+    command: node .agents/roam/model.mjs
+    port: 4555
+  roam:
+    command: .agents/roam/serve
+    portal:
+      title: Pi Roam
+      description: Signed out? Ask Amp for a sign-in link.

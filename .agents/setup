@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb: the dependencies, and a Pi Roam to try the plugin in. The servers are in .amp/services.yaml.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+node -e 'const [a, b] = process.versions.node.split("."); process.exit(a > 26 || (a == 26 && b >= 15) ? 0 : 1)' || {
+	echo "This plugin needs Node 26.15.1 or newer; the orb has $(node --version)." >&2
+	exit 1
+}
+
+# Roam refuses a plugin folder that holds the running Roam, so the one that runs is a copy outside the repository. It is
+# made last and brings the lockfile along: a restored orb with the same lockfile has nothing to do.
+roam="$HOME/.local/share/roam-run"
+if [ -d node_modules ] && cmp -s package-lock.json "$roam/package-lock.json"; then
+	echo "Dependencies are up to date."
+else
+	time npm ci --ignore-scripts --no-audit --no-fund
+	rm -rf "$roam"
+	mkdir -p "$roam"
+	cp -al node_modules "$roam/"
+	cp package-lock.json "$roam/"
+fi

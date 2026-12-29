@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Runs a Pi Roam for trying the plugin, in the foreground, with this repository as a plugin source and the stand-in
+# model of model.mjs. Its data stays out of the repository. Amp gives PORT and PUBLIC_URL (.amp/services.yaml).
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+data="${ROAM_DEV_DIR:-$HOME/.local/share/roam-dev}"
+mkdir -p "$data"
+cat > "$data/pi.json" <<JSON
+{ "plugins": { "sources": ["$PWD"], "updateChecks": false } }
+JSON
+[ -f "$data/models.json" ] || cat > "$data/models.json" <<'JSON'
+{
+	"providers": {
+		"stand-in": {
+			"baseUrl": "http://127.0.0.1:4555/v1",
+			"api": "openai-completions",
+			"apiKey": "none",
+			"models": [
+				{ "id": "stand-in", "name": "Stand-in", "reasoning": true, "contextWindow": 128000, "maxTokens": 8000 }
+			]
+		}
+	}
+}
+JSON
+
+args=(--dir "$data" --port "${PORT:-8799}")
+[ -z "${PUBLIC_URL:-}" ] || args+=(--public-host "$(node -p 'new URL(process.env.PUBLIC_URL).host')")
+exec "$HOME/.local/share/roam-run/node_modules/.bin/pi-roam" server "${args[@]}"

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Prints a sign-in link for the Pi Roam of .agents/roam/serve. It opens once, within 10 minutes.
+# With --portal the link is for the person, through the orb's portal; without, for a browser inside the orb.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+link=$("$HOME/.local/share/roam-run/node_modules/.bin/pi-roam" login --link --dir "${ROAM_DEV_DIR:-$HOME/.local/share/roam-dev}" | grep -oE 'https?://[^ ]+' | head -n 1)
+if [ "${1:-}" = "--portal" ]; then
+	origin=$(node -p 'new URL(JSON.parse(fs.readFileSync(".amp/portals/roam.json", "utf8")).links[0].url).origin')
+	link="$origin/${link#*://*/}"
+fi
+echo "$link"
