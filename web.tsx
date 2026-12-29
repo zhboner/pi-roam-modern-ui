@@ -3,14 +3,16 @@
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Components, componentOf, pageHold } from "@earendil-works/pi-roam/v1/web";
 import { messages as chromeMessages } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingScreenTitle } from "@earendil-works/pi-roam/v1/web/coding";
+import { CodingRailSections, CodingScreenTitle } from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneTabBar } from "@earendil-works/pi-roam/v1/web/layout";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
 import { ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
 import { Accent } from "./accent.ts";
 import { AccentHold, AccentPicker } from "./accent-view.tsx";
+import { ArchiveNotice } from "./archive-notice.tsx";
 import { IslandComposerFooter } from "./composer-footer.tsx";
 import { messages } from "./messages.ts";
+import { islandPlugin } from "./plugin.ts";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
 import { TextSize } from "./text-size.ts";
@@ -27,6 +29,15 @@ export default defineFacet((_host, self) => {
 		componentOf(PaneTabBar, IslandTabBar, { replaces: true }),
 		componentOf(CodingScreenTitle, IslandScreenTitle, { replaces: true }),
 		componentOf(ComposerFooterView, IslandComposerFooter, { replaces: true }),
+	]);
+	self.contribute(CodingRailSections, [
+		{
+			slot: "body",
+			part: islandPlugin.id("archive-notice"),
+			// After Archive.
+			order: 91,
+			component: ArchiveNotice,
+		},
 	]);
 	pageHold(self, AccentHold);
 	pageHold(self, TextSizeHold);
