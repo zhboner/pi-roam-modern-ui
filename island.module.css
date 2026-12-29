@@ -254,8 +254,180 @@
 		padding: 6px;
 	}
 
+	/* ---- The usage cards: a small title over a large figure, the row about the whole beside them ---- */
+
 	[data-figure-detail][class*="popover-module_popup"] {
-		padding: 13px 15px;
+		inline-size: 288px;
+		padding: 15px 17px;
+	}
+
+	[data-figure-detail] > section {
+		position: relative;
+		gap: 12px;
+		min-inline-size: 0;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+
+	[data-figure-detail] > section + section {
+		margin-block-start: 14px;
+		padding-block-start: 14px;
+		border-block-start: 1px solid var(--island-line);
+	}
+
+	[data-figure-detail] > section:first-child > header {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 2px;
+	}
+
+	/* The cost's title takes no width of its own, which in a column would hide it. */
+	[data-figure-detail] :is(h2, h3) {
+		flex: none;
+		inline-size: auto;
+		color: var(--island-muted);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		line-height: 1.25rem;
+	}
+
+	[data-figure-detail] [data-figure-headline] {
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.25rem;
+	}
+
+	[data-figure-detail] > section:first-child [data-figure-headline] {
+		font-size: 1.5rem;
+		line-height: 2rem;
+	}
+
+	[data-figure-detail] > section > header + span {
+		block-size: 8px;
+		background: var(--island-fill-active);
+	}
+
+	/* The kinds fill the cost's bar, so what shows between them is the card. */
+	[data-figure-detail="cost"] > section > header + span {
+		background: none;
+	}
+
+	/* Nothing spent yet: an empty track would read as a meter at zero. */
+	[data-figure-detail="cost"] > section > header + span:empty {
+		display: none;
+	}
+
+	/* What the model worked through is in the accent, what the cache held in grey. */
+	[data-figure-detail] [data-part] {
+		--part: var(--island-accent-text);
+	}
+
+	[data-figure-detail="cost"] [data-part="output"] {
+		--part: color-mix(in oklab, var(--island-accent-text) 50%, var(--island-raised));
+	}
+
+	[data-figure-detail="cost"] [data-part="read"] {
+		--part: color-mix(in oklab, var(--island-muted) 60%, var(--island-raised));
+	}
+
+	[data-figure-detail="cost"] [data-part="written"] {
+		--part: color-mix(in oklab, var(--island-muted) 30%, var(--island-raised));
+	}
+
+	/* The cache's bar fills with what the cache gave, so what it missed looks like the room left. */
+	[data-figure-detail]:not([data-figure-detail="cost"]) [data-part="written"] {
+		--part: color-mix(in oklab, var(--island-accent-text) 50%, var(--island-raised));
+	}
+
+	[data-figure-detail]:not([data-figure-detail="cost"]) [data-part="input"] {
+		--part: var(--island-ring);
+	}
+
+	[data-figure-detail] dl {
+		gap: 6px;
+	}
+
+	[data-figure-detail] dd {
+		font-weight: 500;
+	}
+
+	[data-figure-detail] dd > span {
+		font-weight: 400;
+	}
+
+	/* The room left and the last answer's cost stand at the head's end, on the large figure's line. */
+	[data-figure-detail] > section:first-child dl > div:not([data-part]) {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 6px;
+	}
+
+	[data-figure-detail] > section:first-child dl > div:not([data-part]) > dt {
+		font-size: 0.8125rem;
+	}
+
+	/* An agent's long name ends before that row. */
+	[data-figure-detail] > section:first-child h2 {
+		padding-inline-end: 96px;
+	}
+
+	/* ---- The cost's agents: the one shown has a check, in the column of the dots above ---- */
+
+	[data-figure-detail] > section:has(> ul) {
+		gap: 6px;
+	}
+
+	[data-figure-detail] > section > ul {
+		gap: 2px;
+		max-block-size: 254px;
+		margin-inline: -9px;
+	}
+
+	[data-figure-detail] [data-cost-agent] {
+		min-block-size: 28px;
+		padding-inline: 8px;
+	}
+
+	[data-figure-detail] [data-cost-agent]::before {
+		flex: none;
+		inline-size: 5px;
+		block-size: 9px;
+		margin-inline: 1px 2px;
+		border: solid transparent;
+		border-width: 0 1.5px 1.5px 0;
+		rotate: 45deg;
+		translate: 0 -1px;
+		content: "";
+	}
+
+	[data-figure-detail] [data-cost-agent][aria-pressed="true"] {
+		background: none;
+		font-weight: 600;
+	}
+
+	[data-figure-detail] [data-cost-agent][aria-pressed="true"]::before {
+		border-color: var(--island-accent-text);
+	}
+
+	[data-figure-detail] [data-cost-agent]:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+		color: var(--island-ink);
+	}
+
+	[data-figure-detail] [data-cost-agent]:active {
+		background: var(--semantic-color-background-fill-ghost-neutral-active);
+	}
+
+	/* "this one" follows the name; the amount keeps the end. */
+	[data-figure-detail] [data-cost-agent] > span:first-child {
+		flex: 0 1 auto;
+	}
+
+	[data-figure-detail] [data-cost-agent] > span:last-child {
+		margin-inline-start: auto;
 	}
 
 	[class*="menu-module_popup"] [class*="menu-module_item"] {
