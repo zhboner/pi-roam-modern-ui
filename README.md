@@ -45,7 +45,18 @@ Grass green and ripe wheat on linen.
 
 ### Your own
 
-![The accent picker in Preferences: eight swatches, two palettes and a hue slider](screenshots/accent.png)
+![Preferences: the accent picker with eight swatches, two palettes and a hue slider, and the text size field below it](screenshots/accent.png)
+
+## Text size
+
+**Preferences → Appearance → Conversation text size** sets messages and answers from 10 to 20 px; headings and code follow.
+It starts at 14.
+
+## Settings
+
+Settings are grouped into cards, with icons in the accent colour.
+
+![The Settings page in indigo, with its rows grouped into cards](screenshots/settings.png)
 
 ## On a phone
 
@@ -64,11 +75,13 @@ Grass green and ripe wheat on linen.
 
 - `theme.module.css` gives Roam's design tokens new values. Whatever Roam builds on its tokens follows.
 - `tab-bar.tsx`, `screen-title.tsx` and `composer-footer.tsx` replace three parts through Roam's component tokens.
-- `palettes.module.css` holds the two palettes, and `accent.ts` works out the look of a hue.
+- `palettes.module.css` holds the two palettes, and `accent.ts` works out the look of a hue. `text-size.ts` holds the text size.
 - `misans.module.css` lists the slices of MiSans.
 - `island.module.css` lays out the window and its parts. It finds them by `data-` attributes and Elanor class names,
   which Roam does not promise to keep. After a Roam update, check this file first: a selector that no longer matches
   leaves Roam's own look in that place.
+- `settings.module.css` styles the Settings pages and the person's own dialog. It finds its parts the same way, so check it
+  after a Roam update too.
 
 ## Develop
 

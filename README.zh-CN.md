@@ -44,7 +44,17 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 ### 自己选颜色
 
-![偏好设置里的主色选择器：八个色块、两套配色和一条色相滑块](screenshots/accent.png)
+![偏好设置：主色选择器有八个色块、两套配色和一条色相滑块，下面是对话字号输入框](screenshots/accent.png)
+
+## 字号
+
+在**偏好设置 → 外观 → 对话字号**里，可以把消息和回答调到 10 到 20 px，标题和代码会跟着变。默认 14 px。
+
+## 设置页
+
+设置项按组放进卡片，图标用主色。
+
+![靛紫配色的设置页，设置项按组放在卡片里](screenshots/settings.png)
 
 ## 手机上
 
@@ -62,9 +72,10 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 - `theme.module.css` 给 Roam 的设计 token 换上新值，Roam 里用到这些 token 的地方都会跟着变。
 - `tab-bar.tsx`、`screen-title.tsx` 和 `composer-footer.tsx` 通过 Roam 的组件 token 替换了三个部件。
-- `palettes.module.css` 是两套配色，`accent.ts` 计算每个色相对应的外观。
+- `palettes.module.css` 是两套配色，`accent.ts` 计算每个色相对应的外观，`text-size.ts` 管字号。
 - `misans.module.css` 列出 MiSans 的各个切片。
 - `island.module.css` 负责窗口和各部件的布局。它靠 `data-` 属性和 Elanor 的类名找到元素，而 Roam 不保证这些名字不变。Roam 更新后请先检查这个文件：选择器失效的地方会变回 Roam 原来的样子。
+- `settings.module.css` 是设置页和个人设置弹窗的样式。它用同样的方式找元素，Roam 更新后也要检查。
 
 ## 开发
 
