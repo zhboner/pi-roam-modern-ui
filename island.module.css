@@ -263,8 +263,31 @@
 		padding-inline: 8px;
 	}
 
+	/* The label brings 4px of its own to the space after the icon. */
+	[class*="menu-module_popup"] [class*="menu-module_icon"] {
+		margin-inline-end: 6px;
+	}
+
 	/* A menu's text size under a mouse. The line keeps its height: the lists count their rows in it. */
 	@media not (pointer: coarse) {
+		/* Rows of 28px. The variable, because a list also counts its height in it. */
+		:is(
+				[class*="menu-module_popup"][role="menu"],
+				[class*="dropdown-module_popup"],
+				[class*="suggestions-module_popup"]
+			) {
+			--semantic-dimension-space-control-padding-block-small: 2px;
+		}
+
+		[class*="menu-module_popup"] [class*="menu-module_item"] {
+			min-block-size: 28px;
+		}
+
+		[class*="menu-module_popup"] [class*="menu-module_icon"] {
+			block-size: 16px;
+			inline-size: 16px;
+		}
+
 		:is([class*="dropdown-module_popup"], [class*="suggestions-module_popup"]),
 		[class*="dropdown-module_popup"]
 			:is(
