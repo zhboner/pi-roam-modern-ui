@@ -210,6 +210,40 @@
 		border-radius: var(--semantic-dimension-radius-large);
 	}
 
+	/* ---- Menus: a session's, and every other list of actions ---- */
+
+	[class*="menu-module_popup"][role="menu"] {
+		padding: 5px;
+		border-color: var(--island-line);
+		border-radius: var(--semantic-dimension-radius-medium);
+	}
+
+	[class*="menu-module_popup"] [class*="menu-module_item"] {
+		min-block-size: 32px;
+		padding-inline: 8px;
+	}
+
+	[class*="menu-module_popup"] [class*="menu-module_item"]:not([class*="danger"]) [class*="menu-module_icon"] {
+		color: var(--island-accent-text);
+	}
+
+	[class*="menu-module_popup"] [class*="menu-module_item"][data-highlighted] {
+		background: var(--semantic-color-background-fill-ghost-hover);
+	}
+
+	[class*="menu-module_popup"] [class*="menu-module_item"]:active:not([data-disabled]) {
+		background: var(--semantic-color-background-fill-ghost-active);
+	}
+
+	[class*="menu-module_popup"] [class*="menu-module_item"][class*="danger"][data-highlighted] {
+		background: color-mix(in oklab, var(--semantic-color-text-negative) 10%, transparent);
+	}
+
+	[class*="menu-module_popup"] > [role="separator"] {
+		inline-size: auto;
+		margin: 5px 8px;
+	}
+
 	/* ---- Tabs on a phone ---- */
 
 	[data-coding-strip] {
