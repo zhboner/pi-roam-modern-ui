@@ -1,12 +1,13 @@
 // The accent on the page: what applies it, and its row in the person's Preferences.
 
-import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { ErrorLine, useAction, useHeld, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { type PreferenceControlProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import { type CSSProperties, useId, useLayoutEffect, useState } from "react";
+import { ErrorLine, useMessages } from "@earendil-works/pi-roam/v1/web";
+import type { PreferenceControlProps } from "@earendil-works/pi-roam/v1/web/preferences";
+import { type CSSProperties, useId, useLayoutEffect } from "react";
 import { Accent, type AccentChoice, accentLook, PALETTES, PRESETS, REMEMBERED_ACCENT } from "./accent.ts";
 import styles from "./accent-view.module.css";
 import { messages } from "./messages.ts";
+import rowStyles from "./preference-row.module.css";
+import { useHeldPreference, usePreviewedPreference } from "./preference-row.tsx";
 
 /** Shows `accent` on the whole page. */
 function showAccent(accent: AccentChoice): void {
@@ -23,9 +24,7 @@ function showAccent(accent: AccentChoice): void {
  * Keeps the page in the person's accent. Until the preference answers, the page stays as the head script painted it.
  */
 export function AccentHold() {
-	const hold = useHeld(MyPreferences, { key: Accent.name }, ["current"]);
-	const current = hold.kind === "ready" ? hold.held.data.current : undefined;
-	const accent = current === undefined ? undefined : readPreferenceValue(Accent, current);
+	const accent = useHeldPreference(Accent);
 	useLayoutEffect(() => {
 		if (accent === undefined) return;
 		showAccent(accent);
@@ -41,28 +40,13 @@ export function AccentHold() {
 /** The accent's row: a swatch per preset, one per palette, and a slider for any other hue that shows on the page as it moves. */
 export function AccentPicker({ label, description }: PreferenceControlProps) {
 	const { t } = useMessages(messages);
-	const [saved, set] = usePreference(Accent);
-	const [draft, setDraft] = useState<AccentChoice>();
-	const action = useAction();
+	const { value: accent, preview, saveDraft, pick, error } = usePreviewedPreference(Accent, showAccent);
 	const id = useId();
-	const accent = draft ?? saved;
-	const save = async (next: AccentChoice) => {
-		if (next !== saved) {
-			const result = await action.overlap((ctx) => set(next, ctx));
-			if (result.kind === "failed") showAccent(saved);
-		}
-		setDraft(undefined);
-	};
-	const pick = (next: AccentChoice) => {
-		setDraft(next);
-		showAccent(next);
-		void save(next);
-	};
 	return (
-		<li className={styles.row} data-island-accent={accent}>
-			<span className={styles.label} id={id}>
+		<li className={rowStyles.row} data-island-accent={accent}>
+			<span className={rowStyles.label} id={id}>
 				{label}
-				{description === undefined ? null : <span className={styles.description}>{description}</span>}
+				{description === undefined ? null : <span className={rowStyles.description}>{description}</span>}
 			</span>
 			<div aria-labelledby={id} className={styles.swatches} role="radiogroup">
 				{PRESETS.map((preset) => (
@@ -96,19 +80,15 @@ export function AccentPicker({ label, description }: PreferenceControlProps) {
 				className={styles.hue}
 				max={359}
 				min={0}
-				onBlur={(event) => void save(event.currentTarget.valueAsNumber)}
-				onChange={(event) => {
-					const next = event.currentTarget.valueAsNumber;
-					setDraft(next);
-					showAccent(next);
-				}}
-				onKeyUp={(event) => void save(event.currentTarget.valueAsNumber)}
-				onPointerUp={(event) => void save(event.currentTarget.valueAsNumber)}
+				onBlur={saveDraft}
+				onChange={(event) => preview(event.currentTarget.valueAsNumber)}
+				onKeyUp={saveDraft}
+				onPointerUp={saveDraft}
 				title={t("hue")}
 				type="range"
 				value={accentLook(accent).hue}
 			/>
-			<ErrorLine text={action.error} />
+			<ErrorLine text={error} />
 		</li>
 	);
 }

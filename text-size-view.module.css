@@ -1,0 +1,51 @@
+.stepper {
+	display: flex;
+	inline-size: fit-content;
+	border-radius: 18px;
+	background: color-mix(in oklab, var(--island-accent-text) 9%, transparent);
+}
+
+.stepper button {
+	display: grid;
+	place-items: center;
+	inline-size: 40px;
+	block-size: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 18px;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: 500 1.25rem / 1 var(--semantic-font-family-ui);
+	cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) {
+	background: color-mix(in oklab, var(--island-accent-text) 14%, transparent);
+}
+
+.stepper button:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+/* Never under 16px, or an iPhone zooms the page in when the field is tapped. */
+.stepper input {
+	appearance: textfield;
+	inline-size: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: 600 max(16px, 1rem) / 1.5 var(--semantic-font-family-ui);
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.stepper input::-webkit-inner-spin-button {
+	appearance: none;
+}
+
+.stepper :is(button, input):focus-visible {
+	outline: 3px solid var(--semantic-color-focus-ring);
+}

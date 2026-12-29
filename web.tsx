@@ -1,4 +1,4 @@
-// The page's side: the theme's styles, the parts drawn anew, and the accent.
+// The page's side: the theme's styles, the parts drawn anew, the accent and the text size.
 
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Components, componentOf, pageHold } from "@earendil-works/pi-roam/v1/web";
@@ -13,9 +13,12 @@ import { IslandComposerFooter } from "./composer-footer.tsx";
 import { messages } from "./messages.ts";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
+import { TextSize } from "./text-size.ts";
+import { TextSizeHold, TextSizePicker } from "./text-size-view.tsx";
 import "./misans.module.css";
 import "./theme.module.css";
 import "./island.module.css";
+import "./settings.module.css";
 import "./palettes.module.css";
 
 export default defineFacet((_host, self) => {
@@ -25,6 +28,7 @@ export default defineFacet((_host, self) => {
 		componentOf(ComposerFooterView, IslandComposerFooter, { replaces: true }),
 	]);
 	pageHold(self, AccentHold);
+	pageHold(self, TextSizeHold);
 	preferenceView(self, {
 		preference: Accent,
 		title: messages.message("accent"),
@@ -32,6 +36,13 @@ export default defineFacet((_host, self) => {
 		// Beside Theme.
 		group: chromeMessages.message("appearance"),
 		component: AccentPicker,
+	});
+	preferenceView(self, {
+		preference: TextSize,
+		title: messages.message("textSize"),
+		description: messages.message("textSizeHint"),
+		group: chromeMessages.message("appearance"),
+		component: TextSizePicker,
 	});
 	self.contribute(Translations, messages.translations);
 });

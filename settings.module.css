@@ -1,0 +1,494 @@
+/* The settings: a place's or a thing's Settings page, and the person's own dialog (Profile, Preferences and the rest).
+ * Both are lists of Roam's rows. Each group becomes a card without hairlines. Names lead; icons, values and arrows step
+ * back. As in island.module.css, rules find their parts by `data-` attributes and the readable part of class names. */
+
+:root {
+	:is([data-things-settings], [data-me]) {
+		--island-card: light-dark(
+			color-mix(in oklab, var(--island-window) var(--island-card-tint, 32%), var(--island-paper)),
+			color-mix(in oklab, var(--island-fill) 80%, var(--island-paper))
+		);
+		--island-row-hover: light-dark(
+			color-mix(in oklab, var(--island-accent-text) 7%, transparent),
+			color-mix(in oklab, var(--island-accent-text) 9%, transparent)
+		);
+		--island-row-press: color-mix(in oklab, var(--island-accent-text) 14%, transparent);
+		--island-icon: color-mix(in oklab, var(--island-accent-text) 72%, var(--island-muted));
+		--island-arrow: color-mix(in oklab, var(--island-muted) 62%, var(--island-card));
+		--island-lean: 2px;
+		--island-row-size: 44px;
+		--island-row-font: 15px;
+		--island-note-font: 13px;
+		/* Whole pixels: on a half one the words stand off their icon. */
+		--island-row-line: 22px;
+		--island-note-line: 18px;
+	}
+
+	@media (width < 48rem) {
+		:is([data-things-settings], [data-me]) {
+			--island-row-size: 52px;
+			--island-row-font: 16px;
+			--island-note-font: 14px;
+			--island-row-line: 24px;
+			--island-note-line: 20px;
+		}
+	}
+
+	/* Its linen is so near its paper that a card needs more of it to show. */
+	&[data-island-palette="wheat"] {
+		--island-card-tint: 60%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:is([data-things-settings], [data-me]) {
+			--island-lean: 0px;
+		}
+	}
+
+	/* ---- A group: its heading, and its rows on a card ---- */
+
+	:is([data-things-settings], [data-me]) {
+		h3[class*="_rows_heading"] {
+			padding-block: 28px 8px;
+			padding-inline: 16px;
+			font-size: 13px;
+		}
+
+		/* The page's title is right above. */
+		[class*="_me_sections_group"]:first-child > h3[class*="_rows_heading"] {
+			padding-block-start: 0;
+		}
+
+		ul[class*="_rows_list"] {
+			box-sizing: border-box;
+			padding: 4px;
+			border: 0;
+			border-radius: 18px;
+			background: var(--island-card);
+		}
+
+		li[class*="_rows_item"] {
+			border: 0;
+		}
+
+		[class*="_rows_row"] {
+			min-block-size: var(--island-row-size);
+			padding-inline-start: calc(12px + var(--row-depth, 0) * 20px);
+			border-radius: 14px;
+			font-size: var(--island-row-font);
+			line-height: var(--island-row-line);
+			transition: background-color 120ms ease-out;
+		}
+
+		[class*="_rows_row"]:not([data-more], [data-aside]) {
+			padding-inline-end: 12px;
+		}
+
+		[class*="_rows_row"]:not([data-iconless], [data-text]) {
+			column-gap: 14px;
+		}
+
+		/* The value keeps its width, and the words at the start wrap. */
+		[class*="_rows_row"][data-iconless]:has(> [class*="_rows_end"]) {
+			grid-template-columns: minmax(0, 1fr) fit-content(60%);
+		}
+
+		[class*="_rows_row"]:is(button:enabled, a):active {
+			background: var(--island-row-press);
+			transition-duration: 0s;
+		}
+
+		[class*="_rows_icon"] {
+			color: var(--island-icon);
+			transition: color 120ms ease-out;
+		}
+
+		[data-tone]:not([data-tone="plain"]) > [class*="_rows_icon"] {
+			color: inherit;
+		}
+
+		[data-tone="plain"] > [class*="_rows_icon"] {
+			color: var(--island-icon);
+		}
+
+		[class*="_rows_end"],
+		[class*="_rows_description"] {
+			font-size: var(--island-note-font);
+			line-height: var(--island-note-line);
+			font-variant-numeric: tabular-nums;
+		}
+
+		[class*="_rows_labelLines"] {
+			padding-block: 9px;
+		}
+
+		[class*="_rows_end"] > svg {
+			inline-size: 18px;
+			block-size: 18px;
+			color: var(--island-arrow);
+			transition:
+				color 120ms ease-out,
+				translate 160ms ease-out;
+		}
+
+		[class*="_rows_note"]:not([class*="_rows_noteText"], [class*="_rows_noteIcon"]) {
+			padding-inline: 16px;
+			font-size: var(--island-note-font);
+		}
+	}
+
+	@media (hover: hover) {
+		:is([data-things-settings], [data-me]) [class*="_rows_row"]:is(button:enabled, a):hover {
+			&:not(:active) {
+				background: var(--island-row-hover);
+			}
+
+			&:not([data-tone]) > [class*="_rows_icon"] {
+				color: var(--island-accent-text);
+			}
+
+			> [class*="_rows_end"] > svg {
+				color: var(--island-accent-text);
+			}
+
+			/* What leads to another page: its arrow leans that way. */
+			&:is(a, [data-things-all-people-open], [data-things-all-groups-open], [data-things-all-links-open])
+				> [class*="_rows_end"]
+				> svg {
+				translate: var(--island-lean) 0;
+			}
+		}
+	}
+
+	/* A thing's ⋯ shows on the row under the pointer or the focus. At rest the row ends with the same › as the others.
+	 * Without a pointer that hovers, the ⋯ stays. */
+	[data-things-settings] [data-things-row-more] {
+		color: var(--semantic-color-text-secondary);
+	}
+
+	@media (hover: hover) {
+		[data-things-settings] li:has(> [data-things-row-more])::after {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 20px;
+			inline-size: 6px;
+			block-size: 6px;
+			margin-block: auto;
+			border: solid var(--island-arrow);
+			border-width: 1.5px 1.5px 0 0;
+			rotate: 45deg;
+			content: "";
+			pointer-events: none;
+			transition: opacity 120ms ease-out;
+		}
+
+		/* Centred on the arrow it takes the place of. */
+		[data-things-settings] [data-things-row-more] {
+			inset-inline-end: 9px;
+			opacity: 0;
+			transition: opacity 120ms ease-out;
+		}
+
+		[data-things-settings] li:is(:hover, :focus-within, :has(> [aria-haspopup][aria-expanded="true"])) {
+			> [data-things-row-more] {
+				opacity: 1;
+			}
+
+			&:has(> [data-things-row-more])::after {
+				opacity: 0;
+			}
+		}
+	}
+
+	/* ---- A Settings page ---- */
+
+	[data-things-workspace-settings] {
+		container-type: inline-size;
+		max-inline-size: 45rem;
+		padding-block-end: 32px;
+	}
+
+	/* A group folded open ends with room under it. */
+	[data-things-list] > li:has(> [data-things-kind-item]) + li:not(:has(> [data-things-kind-item])) {
+		margin-block-start: 12px;
+	}
+
+	/* The long list takes two columns where it has the room. A group folded open and New keep lines of their own. */
+	@container (width >= 37rem) {
+		[data-things-settings] ul[data-things-list] {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0 4px;
+		}
+
+		[data-things-list] > li:has(> :is([aria-expanded="true"][data-things-interface-group], [data-things-new-here])) {
+			grid-column: 1 / -1;
+		}
+
+		/* What follows the group starts a line, and both of that line step down. */
+		[data-things-list] > li:has(> [data-things-kind-item]) + li:not(:has(> [data-things-kind-item])) {
+			grid-column-start: 1;
+
+			+ li {
+				margin-block-start: 12px;
+			}
+		}
+	}
+
+	/* A thing's page beside the list: as far from the line between them as the list is. */
+	[data-coding-settings-detail][data-coding-hosted-settings] {
+		padding-inline-start: 24px;
+	}
+
+	[data-things-thing-settings] [class*="_rows_note"] + ul {
+		margin-block-start: 10px;
+	}
+
+	[data-things-thing-settings] ul + [class*="_rows_note"] {
+		margin-block-start: 6px;
+	}
+
+	[data-things-settings] [data-things-head] {
+		align-items: center;
+		gap: 16px;
+		padding-block: 8px 12px;
+		padding-inline: 16px;
+
+		[class*="_thing_settings_kindIcon"] {
+			inline-size: 48px;
+			block-size: 48px;
+			border-radius: 15px;
+			background: var(--island-head-tile, var(--island-rail-active));
+			color: var(--island-accent-text);
+		}
+
+		[class*="_thing_settings_kindIcon"] > svg {
+			inline-size: 24px;
+			block-size: 24px;
+		}
+
+		[class*="_thing_settings_headText"] {
+			gap: 0;
+		}
+
+		h2 {
+			font-size: 1.75rem;
+			font-weight: 600;
+			letter-spacing: -0.01em;
+			line-height: 1.25;
+		}
+
+		[class*="_thing_settings_line"] {
+			font-size: var(--island-note-font);
+		}
+	}
+
+	/* Two palettes give the rail's chosen row the paper's own colour, which would not show on the paper. */
+	&[data-island-palette] {
+		--island-head-tile: light-dark(var(--island-window), var(--island-soft));
+	}
+
+	/* Share's two headings stand under the group's own, so they are no larger than it. */
+	[data-things-share-actions] h3[class*="heading-module_app5"] {
+		padding-inline-start: 16px;
+		font: var(--semantic-typography-ui-primary);
+		font-size: var(--island-row-font);
+		font-weight: 600;
+	}
+
+	[data-things-share-actions] > [data-share-part] {
+		margin-block-start: -16px;
+	}
+
+	[data-things-share-actions] button[class*="button-module_root"]:not([data-icon-button]) {
+		padding-inline: 12px;
+		border-radius: 10px;
+		font-size: calc(var(--island-row-font) - 1px);
+	}
+
+	/* A list's own picker reads as the other rows' values do. */
+	[data-things-settings] [class*="_rows_end"] > [role="combobox"] {
+		padding-inline-end: 0;
+		color: inherit;
+		font-size: inherit;
+	}
+
+	[data-things-settings] [class*="_rows_end"] > [role="combobox"] svg {
+		inline-size: 18px;
+		block-size: 18px;
+		color: var(--island-arrow);
+	}
+
+	[data-things-share-list] {
+		padding-inline-end: 0;
+		border-radius: 18px;
+	}
+
+	/* ---- The person's dialog: the window and its sheet once more, small ---- */
+
+	[data-me="modal"][class*="modal-module_popup"] {
+		border: 0;
+		border-radius: 28px;
+		background: var(--island-window);
+
+		> [class*="_me_modal_route_nav"] {
+			gap: 20px;
+			padding: 25px 12px 14px;
+			border: 0;
+			background: none;
+		}
+
+		> [class*="_me_modal_route_pane"] {
+			margin: 10px 10px 10px 0;
+			border-radius: 18px;
+			background: var(--island-paper);
+			overflow: clip;
+		}
+
+		[class*="_me_modal_route_head"] {
+			gap: 12px;
+			padding-inline: 12px;
+		}
+
+		[class*="_me_modal_route_name"] {
+			font-size: 17px;
+			font-weight: 600;
+		}
+
+		/* The section's title starts where its groups' headings do. */
+		[class*="_me_modal_route_paneHead"] {
+			padding-block-start: 16px;
+			padding-inline: calc(var(--me-pane-inset) + 16px) 16px;
+		}
+
+		[class*="_me_modal_route_sectionTitle"] {
+			font-size: 22px;
+			font-weight: 600;
+			letter-spacing: -0.01em;
+			line-height: 1.3;
+		}
+
+		[class*="_me_sections_body"] {
+			padding-block-start: 20px;
+		}
+
+		[class*="_me_modal_route_navFoot"] {
+			margin-inline: 0;
+			padding-inline: 0;
+			border: 0;
+		}
+
+		/* The links lead, their groups' names step back, and every link stands the same way off the next. */
+		[class*="side-navigation-module_groupLabel"] {
+			padding-inline: 12px;
+			color: var(--semantic-color-text-secondary);
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		[class*="side-navigation-module_list"] {
+			gap: 2px;
+		}
+
+		[data-me-section],
+		[data-me-sign-out] {
+			box-sizing: border-box;
+			align-items: center;
+			min-block-size: 38px;
+			padding-inline: 12px;
+			border-radius: 13px;
+			color: var(--semantic-color-text-primary);
+			font-size: 15px;
+			line-height: 22px;
+			transition: background-color 120ms ease-out;
+		}
+
+		:is([data-me-section], [data-me-sign-out]) svg {
+			color: var(--island-icon);
+		}
+
+		[data-me-section]:not([data-active]):hover,
+		[data-me-sign-out]:hover {
+			background: var(--island-row-hover);
+		}
+
+		:is([data-me-section], [data-me-sign-out]):active {
+			background: var(--island-row-press);
+			transition-duration: 0s;
+		}
+
+		[data-me-section][data-active] {
+			background: var(--island-rail-active);
+		}
+
+		[data-me-section][data-active] svg {
+			color: var(--island-accent-text);
+		}
+	}
+
+	/* The shortcuts' search: a card like the groups under it. */
+	[data-me] [class*="_keys_editor_field"] {
+		[class*="_rows_search"] {
+			padding: 0;
+		}
+
+		input {
+			box-sizing: border-box;
+			min-block-size: var(--island-row-size);
+			padding-inline: 16px;
+			border-color: transparent;
+			border-radius: 14px;
+			background: var(--island-card);
+			font-size: var(--island-row-font);
+		}
+	}
+
+	/* The keyboard shortcuts draw rows of their own on a desktop. */
+	[data-me] ul[class*="_keys_editor_commands"] {
+		padding: 4px;
+		border-radius: 18px;
+		background: var(--island-card);
+
+		> [class*="_keys_editor_command"] {
+			padding: 6px 12px;
+			border-radius: 14px;
+			transition: background-color 120ms ease-out;
+		}
+
+		[class*="_keys_editor_title"] {
+			font-size: var(--island-row-font);
+		}
+
+		> li::before {
+			content: none;
+		}
+
+		> li:hover {
+			background: var(--island-row-hover);
+		}
+	}
+
+	/* Links and buttons between notes start where the notes do. */
+	[data-me-shown="another-device"] :is(a, button):not([class*="_rows_"], [data-icon-button]) {
+		margin-inline-start: 16px;
+	}
+
+	/* On a phone it is the whole screen, so its cards lie on the window itself, as Home's do. */
+	[data-me="sheet"][data-me] {
+		--island-card: var(--island-paper);
+		background: var(--island-window);
+
+		[class*="_me_modal_route_groups"] > [class*="_me_modal_route_head"] {
+			padding-inline: 14px;
+		}
+
+		[class*="_keys_editor_bar"] {
+			background: var(--island-window);
+		}
+
+		/* The cards keep a row's controls clear of an overlay scrollbar, so the page's two sides can match. */
+		[class*="_me_modal_route_page"] {
+			padding-inline-end: 0;
+		}
+	}
+}

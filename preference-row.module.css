@@ -1,0 +1,44 @@
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px 24px;
+	padding: 8px 12px;
+	list-style: none;
+}
+
+.label {
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-size: var(--island-row-font);
+	line-height: var(--island-row-line);
+}
+
+.description {
+	display: block;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: var(--island-note-font);
+	line-height: var(--island-note-line);
+}
+
+/* The swatches and the slider stand one over the other beside the label. */
+.row[data-island-accent] {
+	padding-block-start: 14px;
+
+	> .label {
+		grid-row: span 2;
+	}
+}
+
+/* The swatches need the whole width of a phone. */
+@media (width < 48rem) {
+	.row[data-island-accent] {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+
+		> .label {
+			grid-row: auto;
+		}
+	}
+}

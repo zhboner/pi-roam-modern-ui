@@ -1,8 +1,9 @@
-// The accent's look for any hue, and the head script that paints the remembered one before the first paint.
+// The accent's look for any hue, and the head scripts that show the remembered accent and text size before the first paint.
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { runInNewContext } from "node:vm";
 import { ACCENT_HEAD_SCRIPT, accentLook, REMEMBERED_ACCENT } from "../accent.ts";
+import { REMEMBERED_TEXT_SIZE, TEXT_SIZE_HEAD_SCRIPT } from "../text-size.ts";
 
 it("blends the chroma of the presets on either side, also across 0 degrees", () => {
 	// Rose (350, 0.124) and coral (28, 0.117) are 38 degrees apart, so 9 is halfway.
@@ -11,13 +12,13 @@ it("blends the chroma of the presets on either side, also across 0 degrees", () 
 	assert.equal(accentLook(359).chroma, 0.1223);
 });
 
-/** What the head script leaves on the page's root for what the browser remembers. */
-function painted(remembered: string | null) {
+/** What a head script leaves on the page's root for what the browser remembers. */
+function painted(remembered: string | null, script = ACCENT_HEAD_SCRIPT, name: string = REMEMBERED_ACCENT) {
 	const style: Record<string, unknown> = {};
 	const flags: Record<string, boolean> = {};
 	const dataset: Record<string, string> = {};
-	runInNewContext(ACCENT_HEAD_SCRIPT, {
-		localStorage: { getItem: (key: string) => (key === REMEMBERED_ACCENT ? remembered : null) },
+	runInNewContext(script, {
+		localStorage: { getItem: (key: string) => (key === name ? remembered : null) },
 		document: {
 			documentElement: {
 				dataset,
@@ -39,4 +40,10 @@ it("paints the remembered accent, a yellow with dark text and a palette by its n
 
 it("leaves the page alone when nothing readable is remembered", () => {
 	for (const remembered of [null, "{", "null", '{"hue":"red"}']) assert.deepEqual(painted(remembered).style, {});
+});
+
+it("shows the remembered text size, and leaves the default when it is unreadable", () => {
+	const size = (remembered: string | null) => painted(remembered, TEXT_SIZE_HEAD_SCRIPT, REMEMBERED_TEXT_SIZE).style;
+	assert.deepEqual(size("17"), { "--island-text-size": 17 });
+	for (const remembered of [null, "{", '"17"']) assert.deepEqual(size(remembered), {});
 });

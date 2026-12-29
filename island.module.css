@@ -276,11 +276,53 @@
 
 	[data-transcript-markdown] {
 		--semantic-typography-prose-primary-font-family: var(--semantic-font-family-ui);
+		--semantic-typography-prose-primary-font-size: var(--island-text);
+		--semantic-typography-prose-primary-line-height: 1.6;
+	}
+
+	[data-transcript-user] [class*="message-module_body"] {
+		font-size: var(--island-text);
 		line-height: 1.6;
 	}
 
 	[data-transcript-markdown] :is(h1, h2, h3, h4) {
 		font-weight: 700;
+	}
+
+	[data-transcript-markdown] h1 {
+		font-size: 1.4em;
+	}
+
+	[data-transcript-markdown] h2 {
+		font-size: 1.28em;
+	}
+
+	[data-transcript-markdown] h3 {
+		font-size: 1.15em;
+	}
+
+	[data-transcript-markdown] h4 {
+		font-size: 1.07em;
+	}
+
+	[data-transcript-markdown] :is(h5, h6) {
+		font-size: 1em;
+	}
+
+	/* A mention's chip in the text: its label, icon and height keep their share of the line. */
+	:is([data-transcript-markdown], [data-transcript-user]) [class*="chip-module_root"][data-density="compact"] {
+		--semantic-dimension-size-inline-element: calc(var(--island-text) * 10 / 7);
+		--semantic-dimension-size-x-small: calc(var(--island-text) * 8 / 7);
+	}
+
+	:is([data-transcript-markdown], [data-transcript-user]) [class*="chip-module_label"] {
+		font-size: var(--island-text);
+	}
+
+	/* The copy button's box takes its height from the same line as the code. */
+	[data-transcript-markdown] :is([class*="code-snippet-module_code"], [class*="code-snippet-module_actions"]) {
+		font-size: var(--island-text-code);
+		line-height: 1.5;
 	}
 
 	[data-transcript-markdown] li::marker {
