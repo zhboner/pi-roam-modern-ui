@@ -104,15 +104,6 @@
 	[data-pane-tab][data-active] [role="tab"] {
 		color: inherit;
 	}
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(3n + 1) {
-		--island-dot-fill: var(--island-dot-1);
-	}
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(3n + 2) {
-		--island-dot-fill: var(--island-dot-2);
-	}
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(3n) {
-		--island-dot-fill: var(--island-dot-3);
-	}
 	[data-coding-item-of="session"] > div [data-coding-row-name]::before {
 		background: var(--island-dot-fill);
 	}

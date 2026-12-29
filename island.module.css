@@ -155,29 +155,52 @@
 		font-weight: 650;
 	}
 
-	/* A session carries a dot in its project's colour. The colours go round in the order of the rail's top level. */
-	[data-coding-places] {
+	/* A session carries a dot in its project's colour, or outside a project in its own. The colour follows the last digit
+	 * of the id of the rail's top-level row, so it stays when the rows around it come, go or move. */
+	[data-coding-item]:not([data-coding-item] *):is(
+			[data-coding-item$="0"],
+			[data-coding-item$="6"],
+			[data-coding-item$="c"]
+		) {
 		--island-dot: 28;
+		--island-dot-fill: var(--island-dot-1);
 	}
 
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 2) {
+	[data-coding-item]:not([data-coding-item] *):is(
+			[data-coding-item$="1"],
+			[data-coding-item$="7"],
+			[data-coding-item$="d"]
+		) {
 		--island-dot: 232;
+		--island-dot-fill: var(--island-dot-2);
 	}
 
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 3) {
+	[data-coding-item]:not([data-coding-item] *):is(
+			[data-coding-item$="2"],
+			[data-coding-item$="8"],
+			[data-coding-item$="e"]
+		) {
 		--island-dot: 92;
+		--island-dot-fill: var(--island-dot-3);
 	}
 
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 4) {
+	[data-coding-item]:not([data-coding-item] *):is(
+			[data-coding-item$="3"],
+			[data-coding-item$="9"],
+			[data-coding-item$="f"]
+		) {
 		--island-dot: 185;
+		--island-dot-fill: var(--island-dot-1);
 	}
 
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 5) {
+	[data-coding-item]:not([data-coding-item] *):is([data-coding-item$="4"], [data-coding-item$="a"]) {
 		--island-dot: 320;
+		--island-dot-fill: var(--island-dot-2);
 	}
 
-	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 6) {
+	[data-coding-item]:not([data-coding-item] *):is([data-coding-item$="5"], [data-coding-item$="b"]) {
 		--island-dot: 145;
+		--island-dot-fill: var(--island-dot-3);
 	}
 
 	[data-coding-item-of="session"] > div [data-coding-row-name]::before {
