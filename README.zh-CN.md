@@ -1,0 +1,86 @@
+# Island
+
+[English](README.md) · 简体中文
+
+[Pi Roam](https://github.com/earendil-works/pi) 的界面插件。窗口带一层淡淡的底色，内容像一张圆角纸浮在上面，颜色由你来选，亮色和暗色都有。
+
+![Island，靛紫，亮色](screenshots/indigo-light.png)
+
+## 安装
+
+```sh
+pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
+```
+
+适用于 Pi Roam 1.12。以后要更新，运行 `pi-roam plugin update`。
+
+## 配色
+
+在**偏好设置 → 外观 → 主色**里选。亮色和暗色跟随 Roam 自己的**主题**设置。
+
+### 靛紫 · Indigo
+
+默认配色。另外七个色块，以及滑块上的任意色相，都用同样的方式给窗口上色。
+
+| 亮色 | 暗色 |
+| --- | --- |
+| ![靛紫，亮色](screenshots/indigo-light.png) | ![靛紫，暗色](screenshots/indigo-dark.png) |
+
+### 薄荷森林 · Mint forest
+
+奶油底色，配深绿和薄荷绿。
+
+| 亮色 | 暗色 |
+| --- | --- |
+| ![薄荷森林，亮色](screenshots/mint-light.png) | ![薄荷森林，暗色](screenshots/mint-dark.png) |
+
+### 麦浪青野 · Wheat field
+
+亚麻底色，配草绿和麦黄。
+
+| 亮色 | 暗色 |
+| --- | --- |
+| ![麦浪青野，亮色](screenshots/wheat-light.png) | ![麦浪青野，暗色](screenshots/wheat-dark.png) |
+
+### 自己选颜色
+
+![偏好设置里的主色选择器：八个色块、两套配色和一条色相滑块](screenshots/accent.png)
+
+## 手机上
+
+![手机宽度下的靛紫、薄荷森林和麦浪青野](screenshots/phones.png)
+
+## 改了什么
+
+- 标签栏显示会话名；账号在任何宽度下都是圆形头像。
+- 输入框是圆角卡片。模型和思考强度看得出是按钮，圆环显示上下文用了多少。
+- 你发的消息是彩色气泡，时间放在气泡下面。“复制回答”和“引用”是看得清的按钮。
+- 手机上，长代码可以横向滚动，复制按钮始终够得着。
+- 英文用 Allo，代码用 Maple Mono，中文用 MiSans。字体随插件附带，浏览器只加载页面用到的部分。Allo 没有的字母用 Inter 显示，少数生僻汉字用系统字体显示。
+
+## 实现方式
+
+- `theme.module.css` 给 Roam 的设计 token 换上新值，Roam 里用到这些 token 的地方都会跟着变。
+- `tab-bar.tsx`、`screen-title.tsx` 和 `composer-footer.tsx` 通过 Roam 的组件 token 替换了三个部件。
+- `palettes.module.css` 是两套配色，`accent.ts` 计算每个色相对应的外观。
+- `misans.module.css` 列出 MiSans 的各个切片。
+- `island.module.css` 负责窗口和各部件的布局。它靠 `data-` 属性和 Elanor 的类名找到元素，而 Roam 不保证这些名字不变。Roam 更新后请先检查这个文件：选择器失效的地方会变回 Roam 原来的样子。
+
+## 开发
+
+```sh
+npm install --ignore-scripts
+npm run format
+npm run check
+npm test
+```
+
+想试用自己的副本，运行 `pi-roam plugin install <文件夹>`。改完后运行 `pi-roam apply` 生效。
+
+## 许可证
+
+插件自己的代码采用 [MIT 许可证](LICENSE)。`fonts/` 里的字体不在其中，各有各的许可证。
+
+Allo、Inter 和 Maple Mono 采用 SIL Open Font License（`fonts/*-OFL.txt`）。
+
+本插件使用了小米的 MiSans 字体。它适用小米自己的[许可协议](fonts/misans/MiSans-License.pdf)，协议禁止改编字体，也禁止单独分发字体。字体文件原样取自 npm 包 [misans](https://github.com/dsrkafuu/misans) 5.0.0，切片由该包完成（`fonts/misans/npm-misans-LICENSE.txt`）。

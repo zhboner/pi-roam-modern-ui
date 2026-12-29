@@ -1,5 +1,7 @@
 # Island
 
+English · [简体中文](README.zh-CN.md)
+
 A UI plugin for [Pi Roam](https://github.com/earendil-works/pi). The window gets a soft tint, the content floats on it as a
 rounded sheet, and you choose the colour, in light and dark.
 
@@ -82,7 +84,9 @@ out.
 
 ## Licences
 
-The bundled fonts, Allo, Inter and Maple Mono, are under the SIL Open Font License (`fonts/*-OFL.txt`).
+The plugin's own code is under the [MIT licence](LICENSE). The fonts in `fonts/` are not: each keeps its own licence.
+
+Allo, Inter and Maple Mono are under the SIL Open Font License (`fonts/*-OFL.txt`).
 
 This plugin uses the MiSans font by Xiaomi, under Xiaomi's own
 [licence agreement](fonts/misans/MiSans-License.pdf), not the plugin's. It forbids adapting the font and passing it on by
