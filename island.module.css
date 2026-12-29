@@ -340,21 +340,20 @@
 		background: var(--island-code);
 	}
 
-	/* The copy button stays in sight, not only under a pointer. */
-	[class*="code-snippet-module_root"]:not(:hover) > [class*="code-snippet-module_actions"] {
+	/* The copy button stays in sight, not only under a pointer. So it gets its own room beside the code: over the code it
+	 * would hide the end of the first lines. */
+	[data-code-snippet][class*="code-snippet-module_root"] > [class*="code-snippet-module_actions"] {
+		position: static;
 		opacity: 1;
+		background: none;
 	}
 
-	/* A phone has no room for a line of code and nothing says it goes on, so there the lines wrap. */
-	@media (width < 48rem) {
-		[data-transcript-markdown] [class*="code-snippet-module_content"] {
-			min-inline-size: 0;
-		}
+	[data-code-snippet][class*="code-snippet-module_root"] > [class*="code-snippet-module_actions"]::before {
+		content: none;
+	}
 
-		[data-transcript-markdown] [class*="code-snippet-module_code"] {
-			white-space: pre-wrap;
-			overflow-wrap: anywhere;
-		}
+	[data-code-snippet][data-variant="block"] pre[class*="code-snippet-module_content"][class] {
+		padding-inline-end: 12px;
 	}
 
 	/* ---- The composer: one card, its footer inside ---- */
