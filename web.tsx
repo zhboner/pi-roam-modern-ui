@@ -18,6 +18,7 @@ import { TextSizeHold, TextSizePicker } from "./text-size-view.tsx";
 import "./misans.module.css";
 import "./theme.module.css";
 import "./island.module.css";
+import "./motion.module.css";
 import "./settings.module.css";
 import "./palettes.module.css";
 

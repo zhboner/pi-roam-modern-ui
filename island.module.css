@@ -478,7 +478,6 @@
 		border: 1px solid transparent;
 		border-radius: 24px;
 		background: var(--island-fill);
-		transition: border-color 150ms ease-out;
 	}
 
 	[data-composer]:focus-within {

@@ -1,0 +1,144 @@
+/* How the parts move: a press answers, a message arrives, the rail slides. It finds its parts the way island.module.css
+ * does. Switching sessions has no transition of its own, because people do it all day. */
+
+:root:root:root {
+	/* A session that opens fast shows no skeleton, which stands for a longer conversation than a new session has. */
+	--semantic-duration-loading-delay: 600ms;
+}
+
+/* The token holds back the skeleton's bars. This holds back the bubbles around them. */
+:root [class*="message-module_root"]:has([class*="skeleton-module"]) {
+	animation: wait 0s var(--semantic-duration-loading-delay) backwards;
+}
+
+@keyframes wait {
+	from {
+		visibility: hidden;
+	}
+}
+
+:root {
+	--island-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* ---- Opening a session, and the first message ---- */
+
+	/* Roam draws the composer 40px too high for a frame. It is still clear then. */
+	[data-composer] {
+		transition:
+			opacity 180ms ease-out,
+			border-color 150ms ease-out;
+
+		@starting-style {
+			opacity: 0;
+		}
+	}
+
+	[data-transcript-user="own"] {
+		transition:
+			opacity 160ms ease-out,
+			translate 260ms var(--island-ease);
+	}
+
+	/* Only a message on its way: the last row, or the one before the "Working" row. The rest were there before. */
+	[data-row-key]:is(:last-child, :has(+ [data-row-key^="act:"])) > [data-transcript-user="own"],
+	[data-transcript-handed] [data-transcript-user="own"] {
+		@starting-style {
+			opacity: 0;
+			translate: 0 14px;
+		}
+	}
+
+	/* ---- Presses ---- */
+
+	[data-coding-item] > div {
+		transition: background-color 140ms ease-out;
+	}
+
+	[data-coding-item] > div:active {
+		transition-duration: 0s;
+	}
+
+	[data-composer] :is([data-composer-send], [data-composer-stop]),
+	[data-coding-rail-actions] > div:has(> [data-coding-new]),
+	[data-providers-picker="pick"],
+	[data-transcript-answer-foot] > div > [data-icon-button],
+	[data-island-band] [data-pane-tab] {
+		transition:
+			scale 260ms var(--island-ease),
+			background-color 150ms ease-out,
+			color 150ms ease-out;
+	}
+
+	[data-composer] :is([data-composer-send], [data-composer-stop]):active:not(:disabled),
+	[data-providers-picker="pick"]:active,
+	[data-transcript-answer-foot] > div > [data-icon-button]:active,
+	[data-island-band] [data-pane-tab]:active {
+		scale: 0.95;
+		transition-duration: 80ms;
+	}
+
+	[data-coding-rail-actions] > div:has(> [data-coding-new]:active) {
+		scale: 0.98;
+		transition-duration: 80ms;
+	}
+
+	[data-composer] :is([data-composer-send], [data-composer-stop]) svg {
+		transition:
+			scale 220ms var(--island-ease),
+			opacity 120ms ease-out;
+
+		@starting-style {
+			scale: 0.5;
+			opacity: 0;
+		}
+	}
+
+	/* ---- Collapsing the rail ---- */
+
+	[data-coding-app="desktop"] > [data-coding-sidebar] {
+		overflow-x: clip;
+		transition:
+			inline-size 280ms var(--island-ease),
+			min-inline-size 280ms var(--island-ease);
+	}
+
+	/* Roam leaves this width to the content, and a transition needs a length. */
+	[data-coding-app="desktop"] > [data-coding-sidebar][data-collapsed] {
+		inline-size: 64px;
+		min-inline-size: 64px;
+	}
+
+	/* What is in the rail keeps its width while the rail opens over it, so no name is squeezed. */
+	[data-coding-app="desktop"] > [data-coding-sidebar]:not([data-collapsed]) > * {
+		box-sizing: border-box;
+		min-inline-size: var(--rail-width, calc(18rem + var(--semantic-dimension-space-padding-x-large)));
+	}
+
+	/* Dragged, the rail stays under the pointer. */
+	[data-coding-app="desktop"]:has(> [data-coding-splitter]:active) > [data-coding-sidebar] {
+		transition: none;
+	}
+
+	/* Only fades and colours stay. */
+	@media (prefers-reduced-motion: reduce) {
+		[data-coding-app="desktop"] > [data-coding-sidebar] {
+			transition: none;
+		}
+
+		[data-transcript-user="own"] {
+			transition-property: opacity;
+		}
+
+		[data-composer] :is([data-composer-send], [data-composer-stop]) svg {
+			transition-property: opacity;
+		}
+
+		[data-composer] :is([data-composer-send], [data-composer-stop]):active:not(:disabled),
+		[data-coding-rail-actions] > div:has(> [data-coding-new]:active),
+		[data-providers-picker="pick"]:active,
+		[data-transcript-answer-foot] > div > [data-icon-button]:active,
+		[data-island-band] [data-pane-tab]:active {
+			scale: none;
+		}
+	}
+}
