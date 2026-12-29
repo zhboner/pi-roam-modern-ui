@@ -233,12 +233,29 @@
 		border-radius: var(--semantic-dimension-radius-large);
 	}
 
-	/* ---- Menus: a session's, and every other list of actions ---- */
+	/* ---- What opens over the page: menus, dropdowns, suggestions and cards share one look ---- */
 
-	[class*="menu-module_popup"][role="menu"] {
-		padding: 5px;
+	[class*="menu-module_popup"][role="menu"],
+	[class*="dropdown-module_popup"],
+	[class*="suggestions-module_popup"],
+	[class*="popover-module_popup"] {
 		border-color: var(--island-line);
 		border-radius: var(--semantic-dimension-radius-medium);
+		background: var(--semantic-color-background-surface);
+	}
+
+	[class*="menu-module_popup"][role="menu"],
+	[class*="suggestions-module_popup"] {
+		padding: 5px;
+	}
+
+	/* A dropdown draws its border over its content, so its list's inset holds the border's pixel too. */
+	[class*="dropdown-module_popup"] [class*="dropdown-list-module_list"]:not([data-empty]) {
+		padding: 6px;
+	}
+
+	[data-figure-detail][class*="popover-module_popup"] {
+		padding: 13px 15px;
 	}
 
 	[class*="menu-module_popup"] [class*="menu-module_item"] {
@@ -246,15 +263,40 @@
 		padding-inline: 8px;
 	}
 
-	[class*="menu-module_popup"] [class*="menu-module_item"]:not([class*="danger"]) [class*="menu-module_icon"] {
+	/* A menu's text size under a mouse. The line keeps its height: the lists count their rows in it. */
+	@media not (pointer: coarse) {
+		:is([class*="dropdown-module_popup"], [class*="suggestions-module_popup"]),
+		[class*="dropdown-module_popup"]
+			:is(
+				[class*="searchable-dropdown-module_input_"],
+				[class*="searchable-dropdown-module_placeholder"],
+				[class*="searchable-dropdown-module_empty"]
+			) {
+			font-size: 0.875rem;
+			line-height: 1.5rem;
+		}
+
+		:is([class*="dropdown-list-module_groupLabel"], [class*="suggestions-module_groupLabel"]) {
+			font-size: 0.8125rem;
+		}
+	}
+
+	[class*="menu-module_popup"] [class*="menu-module_item"]:not([class*="danger"]) [class*="menu-module_icon"],
+	[class*="dropdown-list-module_check"] {
 		color: var(--island-accent-text);
 	}
 
-	[class*="menu-module_popup"] [class*="menu-module_item"][data-highlighted] {
+	:is(
+			[class*="menu-module_item"],
+			[class*="dropdown-list-module_item_"],
+			[class*="suggestions-module_item"]
+		)[data-highlighted] {
 		background: var(--semantic-color-background-fill-ghost-hover);
 	}
 
-	[class*="menu-module_popup"] [class*="menu-module_item"]:active:not([data-disabled]) {
+	[class*="menu-module_popup"] [class*="menu-module_item"]:active:not([data-disabled]),
+	[class*="suggestions-module_popup"] [class*="suggestions-module_item"]:active:not([data-stale], [data-disabled]),
+	[class*="dropdown-module_popup"] [class*="dropdown-list-module_item_"][data-selected] {
 		background: var(--semantic-color-background-fill-ghost-active);
 	}
 
