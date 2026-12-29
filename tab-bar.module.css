@@ -1,0 +1,109 @@
+/* The band of a pane: the session's name, then the tabs as pills. In the window's top row it fills the row over its
+ * group and keeps clear of the account, whose place the layout writes as `--band-clear-…`. */
+
+.band {
+	--app-region: drag;
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	min-inline-size: 0;
+	block-size: 48px;
+	padding-inline: 12px;
+}
+
+[data-title-row="up"] .band[data-top-band] {
+	box-sizing: border-box;
+	block-size: var(--title-row-block-size, 48px);
+	margin-block-start: calc(-1 * var(--title-row-block-size, 0px));
+	padding-inline: 0;
+	padding-left: calc(var(--band-clear-left, 0px) + 12px);
+	padding-right: calc(var(--band-clear-right, 0px) + 8px);
+}
+
+.name {
+	display: flex;
+	flex: 0 1 auto;
+	align-items: baseline;
+	gap: 10px;
+	min-inline-size: 0;
+	margin: 0;
+	padding-inline: 12px;
+	color: var(--semantic-color-text-primary);
+	font: 700 1.0625rem / 1.5 var(--semantic-font-family-ui);
+	white-space: nowrap;
+}
+
+.title {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.place {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.875rem;
+	font-weight: 400;
+}
+
+.tabs {
+	display: flex;
+	flex: 0 1 auto;
+	min-inline-size: 80px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.list {
+	flex: none;
+	flex-wrap: nowrap;
+	gap: 4px;
+	border: 0;
+}
+
+/* The built-in tab, drawn as a pill: its frame and the line along its top belong to a square band. */
+.list > [data-pane-tab] {
+	block-size: 32px;
+	min-inline-size: 0;
+	border-radius: 16px;
+}
+
+.list > [data-pane-tab]::before {
+	content: none;
+}
+
+.list > [data-pane-tab]:not([data-active]):hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.list > [data-pane-tab][data-active] {
+	background: var(--island-soft);
+	color: var(--semantic-color-text-secondary);
+	font-weight: 600;
+}
+
+.band[data-focused] .list > [data-pane-tab][data-active] {
+	color: var(--island-accent-text);
+}
+
+.list [role="tab"] {
+	padding-inline: 14px;
+	font-weight: inherit;
+}
+
+.insert {
+	flex: none;
+	align-self: center;
+	inline-size: 2px;
+	block-size: 20px;
+	border-radius: 1px;
+	background: var(--island-accent-text);
+}
+
+.end {
+	display: flex;
+	flex: none;
+	align-items: center;
+	margin-inline-end: auto;
+}

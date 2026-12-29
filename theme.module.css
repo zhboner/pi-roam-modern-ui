@@ -1,0 +1,164 @@
+/* The theme: Roam's own design tokens given new values, so everything built on them follows, also what Roam adds later.
+ * The `--island-` values say what the look is, for light and dark; the block after them hands those to Roam's
+ * tokens. Hue and chroma come from the accent (accent.ts). The window's tint keeps its own low chroma for every accent. */
+
+@font-face {
+	font-family: "Island Sans";
+	font-weight: 300 900;
+	font-display: swap;
+	src: url("./fonts/figtree-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Island Sans";
+	font-weight: 300 900;
+	font-display: swap;
+	src: url("./fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0;
+}
+
+@font-face {
+	font-family: "Island Mono";
+	font-weight: 100 800;
+	font-display: swap;
+	src: url("./fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Roam sets `color-scheme` with its Theme setting, so `light-dark()` follows it, on System too. */
+:root {
+	--island-hue: 285;
+	--island-chroma: 0.13;
+
+	--island-window: light-dark(oklch(0.91 0.022 var(--island-hue)), oklch(0.27 0.022 var(--island-hue)));
+	--island-paper: light-dark(#fff, oklch(0.21 0.007 var(--island-hue)));
+	--island-raised: light-dark(#fff, oklch(0.25 0.01 var(--island-hue)));
+	--island-ink: light-dark(oklch(0.24 0.012 var(--island-hue)), oklch(0.94 0.005 var(--island-hue)));
+	--island-muted: light-dark(oklch(0.49 0.012 var(--island-hue)), oklch(0.73 0.01 var(--island-hue)));
+	--island-fill: light-dark(oklch(0.965 0.005 var(--island-hue)), oklch(0.275 0.008 var(--island-hue)));
+	--island-fill-hover: light-dark(oklch(0.945 0.008 var(--island-hue)), oklch(0.31 0.01 var(--island-hue)));
+	--island-fill-active: light-dark(oklch(0.92 0.01 var(--island-hue)), oklch(0.35 0.012 var(--island-hue)));
+	--island-soft: light-dark(oklch(0.95 0.018 var(--island-hue)), oklch(0.31 0.025 var(--island-hue)));
+	--island-soft-hover: light-dark(oklch(0.93 0.025 var(--island-hue)), oklch(0.35 0.03 var(--island-hue)));
+	--island-line: light-dark(oklch(0.92 0.005 var(--island-hue)), oklch(0.31 0.008 var(--island-hue)));
+	--island-edge: light-dark(oklch(0.66 0.012 var(--island-hue)), oklch(0.52 0.012 var(--island-hue)));
+	--island-ring: light-dark(oklch(0.86 0.008 var(--island-hue)), oklch(0.4 0.01 var(--island-hue)));
+
+	--island-rail-active: light-dark(oklch(0.86 0.045 var(--island-hue)), oklch(0.37 0.05 var(--island-hue)));
+
+	--island-light-accent: oklch(0.53 var(--island-chroma) var(--island-hue));
+	--island-light-accent-hover: oklch(0.48 var(--island-chroma) var(--island-hue));
+	--island-light-on-accent: #fff;
+	--island-accent: light-dark(
+		var(--island-light-accent),
+		oklch(0.76 calc(var(--island-chroma) * 0.85) var(--island-hue))
+	);
+	--island-accent-hover: light-dark(
+		var(--island-light-accent-hover),
+		oklch(0.81 calc(var(--island-chroma) * 0.8) var(--island-hue))
+	);
+	--island-on-accent: light-dark(var(--island-light-on-accent), oklch(0.2 0.05 var(--island-hue)));
+	--island-accent-text: light-dark(
+		oklch(0.47 calc(var(--island-chroma) * 0.85) var(--island-hue)),
+		oklch(0.83 calc(var(--island-chroma) * 0.65) var(--island-hue))
+	);
+
+	--island-code: light-dark(oklch(0.97 0.004 var(--island-hue)), oklch(0.245 0.007 var(--island-hue)));
+	--island-code-keyword: light-dark(oklch(0.48 0.19 300), oklch(0.8 0.13 310));
+	--island-code-function: light-dark(oklch(0.47 0.15 250), oklch(0.82 0.11 235));
+	--island-code-type: light-dark(oklch(0.47 0.13 40), oklch(0.83 0.12 65));
+	--island-code-string: light-dark(oklch(0.45 0.11 150), oklch(0.83 0.12 150));
+	--island-code-number: light-dark(oklch(0.48 0.15 10), oklch(0.8 0.11 10));
+
+	--island-shadow:
+		0 2px 6px light-dark(oklch(0.3 0.03 var(--island-hue) / 0.08), oklch(0.1 0.01 var(--island-hue) / 0.4)), 0 12px
+		32px light-dark(oklch(0.3 0.03 var(--island-hue) / 0.14), oklch(0.1 0.01 var(--island-hue) / 0.5));
+}
+
+/* A yellow as deep as the other accents turns brown, so in the light theme it stays light with dark text on it. */
+:root[data-island-bright] {
+	--island-light-accent: oklch(0.83 var(--island-chroma) var(--island-hue));
+	--island-light-accent-hover: oklch(0.78 var(--island-chroma) var(--island-hue));
+	--island-light-on-accent: oklch(0.2 0.05 var(--island-hue));
+}
+
+/* Roam's dark tokens sit on `:root` with an attribute, so these need more weight than that to hold in both schemes. */
+:root:root:root {
+	--semantic-font-family-ui:
+		"Island Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code:
+		"Island Mono", ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+	--semantic-font-weight-ui-selected: 600;
+
+	--semantic-dimension-radius-small: 8px;
+	--semantic-dimension-radius-medium: 14px;
+	--semantic-dimension-radius-large: 22px;
+	--semantic-shadow-popup: var(--island-shadow);
+
+	--semantic-color-background-canvas: var(--island-paper);
+	--semantic-color-background-surface: var(--island-raised);
+	--semantic-color-background-skeleton: var(--island-fill-active);
+
+	--semantic-color-background-fill-primary: var(--island-accent);
+	--semantic-color-background-fill-primary-hover: var(--island-accent-hover);
+	--semantic-color-background-fill-primary-active: var(--island-accent-hover);
+	--semantic-color-background-fill-primary-information: var(--island-accent);
+	--semantic-color-background-fill-primary-information-hover: var(--island-accent-hover);
+	--semantic-color-background-fill-primary-information-active: var(--island-accent-hover);
+	--semantic-color-text-on-primary-fill: var(--island-on-accent);
+	--semantic-color-icon-on-primary-fill: var(--island-on-accent);
+
+	/* Checks, switches, focus and the like take the accent's text colour: a yellow accent's fill is too pale to see on
+	 * the paper. */
+	--semantic-color-background-fill-selected: var(--island-accent-text);
+	--semantic-color-background-fill-selected-hover: var(--island-accent-text);
+	--semantic-color-background-fill-selected-active: var(--island-accent-text);
+	--semantic-color-icon-on-selected-fill: var(--island-paper);
+	--semantic-color-background-switch-knob: var(--island-paper);
+	--semantic-color-border-information: var(--island-accent-text);
+	--semantic-color-focus-ring: var(--island-accent-text);
+	--semantic-color-focus-halo: color-mix(in oklab, var(--island-accent-text) 70%, transparent);
+
+	--semantic-color-background-fill-secondary: var(--island-fill);
+	--semantic-color-background-fill-secondary-hover: var(--island-fill-hover);
+	--semantic-color-background-fill-secondary-active: var(--island-fill-active);
+	--semantic-color-background-fill-secondary-information: var(--island-soft);
+	--semantic-color-background-fill-secondary-information-hover: var(--island-soft-hover);
+	--semantic-color-background-fill-secondary-information-active: var(--island-soft-hover);
+	--semantic-color-text-on-secondary-fill-information: var(--island-accent-text);
+
+	--semantic-color-background-fill-ghost-hover: color-mix(in oklab, var(--island-accent) 10%, transparent);
+	--semantic-color-background-fill-ghost-active: color-mix(in oklab, var(--island-accent) 17%, transparent);
+	--semantic-color-background-fill-ghost-information-hover: color-mix(in oklab, var(--island-accent) 10%, transparent);
+	--semantic-color-background-fill-ghost-information-active: color-mix(
+		in oklab,
+		var(--island-accent) 17%,
+		transparent
+	);
+	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in oklab, var(--island-ink) 6%, transparent);
+	--semantic-color-background-fill-ghost-neutral-active: color-mix(in oklab, var(--island-ink) 10%, transparent);
+
+	--semantic-color-text-primary: var(--island-ink);
+	--semantic-color-text-secondary: var(--island-muted);
+	--semantic-color-text-link: var(--island-accent-text);
+	--semantic-color-text-information: var(--island-accent-text);
+
+	--semantic-color-border-primary: var(--island-edge);
+	--semantic-color-border-secondary: var(--island-line);
+
+	--semantic-color-text-code: var(--island-ink);
+	--semantic-color-text-code-variable: var(--island-ink);
+	--semantic-color-text-code-punctuation: var(--island-muted);
+	--semantic-color-text-code-comment: var(--island-muted);
+	--semantic-color-text-code-keyword: var(--island-code-keyword);
+	--semantic-color-text-code-function: var(--island-code-function);
+	--semantic-color-text-code-type: var(--island-code-type);
+	--semantic-color-text-code-string: var(--island-code-string);
+	--semantic-color-text-code-number: var(--island-code-number);
+}
+
+/* Only the accent's fill turns light. A red, green, yellow or grey button keeps its dark fill and the white on it. */
+:is([data-semantic="negative"], [data-semantic="positive"], [data-semantic="warning"], [data-semantic="neutral"]) {
+	--semantic-color-text-on-primary-fill: #fff;
+	--semantic-color-icon-on-primary-fill: #fff;
+}

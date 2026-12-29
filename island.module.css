@@ -1,0 +1,547 @@
+/* The layout: a tinted window with the content on one rounded sheet, and the parts on that sheet. Roam documents no way
+ * to style these from a plugin, so each rule finds its part by the `data-` attribute Roam's own code marks it with, or,
+ * where there is none, by the readable part of an Elanor class name. A name that goes away in a new version drops its
+ * rule and leaves Roam's own look there. Everything sits in `:root` for its weight: Roam loads some of its own styles
+ * after a plugin's, and those would win a tie. */
+
+:root {
+	/* ---- The window and its sheet ---- */
+
+	[data-frame="app"] {
+		/* Only a browser leaves the top free. An app's window controls sit in the row, so the sheet starts at its edge there
+	 * (a shell sets the height, and the sum is then valid). */
+		--island-shell-top: calc(0px * var(--titlebar-area-height));
+		--island-top: var(--island-shell-top, 10px);
+		background: var(--island-window);
+	}
+
+	[data-frame="app"][data-bar="row"] {
+		--row-height: var(--titlebar-area-height, 60px);
+	}
+
+	[data-frame="app"] > header[data-title-bar] {
+		border: 0;
+		background: none;
+	}
+
+	[data-frame="app"] > header[data-top-bar="row"] {
+		margin-block-start: var(--island-top);
+	}
+
+	[data-coding-app="desktop"] > main {
+		margin: var(--island-top) 10px 10px 6px;
+		border-radius: 26px;
+		background: var(--island-paper);
+		overflow: clip;
+	}
+
+	/* The title row's hairline would cut the sheet in two where no tabs fill the row (Settings). */
+	[data-coding-app] > main [data-coding-title-row] {
+		border-color: transparent;
+	}
+
+	[data-coding-app="phone"] > main {
+		margin: 0 6px 6px;
+		border-radius: 24px;
+		background: var(--island-paper);
+		overflow: clip;
+	}
+
+	/* What else shows under the bar (Plugins, a thing opened alone) gets the same sheet. */
+	[data-frame="app"][data-area="main"]:not(:has([data-home-view], [data-coding-app])) > main {
+		margin: 0 10px 10px;
+		border-radius: 26px;
+		background: var(--island-paper);
+	}
+
+	/* ---- The account: the person's initial, at both widths ---- */
+
+	[data-title-bar] [data-account] {
+		padding: 0;
+		text-decoration: none;
+	}
+
+	/* The bar draws the whole name. All but its first letter shrinks to nothing; the link's label keeps the name. */
+	[data-title-bar]:not([data-top-bar="phone"]) [data-account] > span {
+		display: block;
+		inline-size: 32px;
+		block-size: 32px;
+		border-radius: 50%;
+		background: var(--island-accent);
+		color: var(--island-on-accent);
+		font-size: 0;
+		line-height: 32px;
+		text-align: center;
+		text-overflow: clip;
+	}
+
+	[data-title-bar]:not([data-top-bar="phone"]) [data-account] > span::first-letter {
+		font-size: 14px;
+		font-weight: 650;
+		text-transform: uppercase;
+	}
+
+	[data-person-initial][data-size] {
+		background: var(--island-accent);
+		color: var(--island-on-accent);
+		font-weight: 650;
+	}
+
+	/* ---- The rail ---- */
+
+	[data-coding-sidebar] {
+		border: 0;
+		background: none;
+	}
+
+	/* Collapsed beside tabs in the title row, Roam draws the row's band on the rail. The attribute repeats to outweigh
+	 * that rule. The fill is solid because the rail's sticky top inherits it and covers what scrolls under. */
+	[data-coding-app] [data-coding-sidebar][data-collapsed][data-collapsed] {
+		border-image: none;
+		background: var(--island-window);
+	}
+
+	[data-coding-drawer] {
+		border: 0;
+		background: var(--island-window);
+	}
+
+	[data-coding-splitter]:not(:hover, :focus-visible) {
+		background: none;
+	}
+
+	[data-coding-rail-foot] {
+		border: 0;
+	}
+
+	[data-coding-rail-actions] {
+		padding-block-start: 8px;
+	}
+
+	/* New is the rail's one filled action. */
+	[data-coding-rail-actions] [data-icon-start][data-hierarchy] {
+		color: var(--semantic-color-text-primary);
+	}
+
+	[data-coding-rail-actions] > div:has(> [data-coding-new]) {
+		margin-block-end: 4px;
+		border-radius: 20px;
+		background: var(--island-paper);
+		font-weight: 600;
+	}
+
+	[data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]) {
+		min-block-size: 38px;
+		border-radius: 20px;
+	}
+
+	[data-coding-item] > div,
+	[data-coding-archive] li > button {
+		min-block-size: 36px;
+		border-radius: 14px;
+	}
+
+	[data-coding-item] > div:has(> [data-coding-row][data-active]) {
+		background: var(--island-rail-active);
+		--semantic-color-text-secondary: color-mix(in oklab, var(--island-ink) 78%, var(--island-rail-active));
+	}
+
+	[data-coding-item] [data-coding-row] {
+		color: var(--semantic-color-text-primary);
+	}
+
+	/* A place reads as the heading of the sessions under it. */
+	[data-coding-item]:not([data-coding-item-of="session"]) > div > [data-coding-row] {
+		font-weight: 650;
+	}
+
+	/* A session carries a dot in its project's colour. The colours go round in the order of the rail's top level. */
+	[data-coding-places] {
+		--island-dot: 28;
+	}
+
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 2) {
+		--island-dot: 232;
+	}
+
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 3) {
+		--island-dot: 92;
+	}
+
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 4) {
+		--island-dot: 185;
+	}
+
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 5) {
+		--island-dot: 320;
+	}
+
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(6n + 6) {
+		--island-dot: 145;
+	}
+
+	[data-coding-item-of="session"] > div [data-coding-row-name]::before {
+		display: inline-block;
+		inline-size: 10px;
+		block-size: 10px;
+		margin-inline-end: 10px;
+		border-radius: 50%;
+		background: light-dark(oklch(0.66 0.1 var(--island-dot, 28)), oklch(0.76 0.1 var(--island-dot, 28)));
+		content: "";
+	}
+
+	/* A session outside a project stands in the column of the icons above it. */
+	[data-coding-places]
+		> [data-coding-level]
+		> ul
+		> [data-coding-item-of="session"]
+		> div
+		[data-coding-row-name]::before {
+		margin-inline: 5px 13px;
+	}
+
+	/* ---- Dialogs ---- */
+
+	[data-me-section][data-active] {
+		background: var(--island-soft);
+	}
+
+	[class*="modal-module_popup"] {
+		border-radius: var(--semantic-dimension-radius-large);
+	}
+
+	/* ---- Tabs on a phone ---- */
+
+	[data-coding-strip] {
+		padding: 6px 8px;
+		background: none;
+	}
+
+	[data-coding-strip]::after,
+	[data-coding-chip]::before {
+		content: none;
+	}
+
+	[data-coding-chip] {
+		block-size: 32px;
+		border-radius: 16px;
+	}
+
+	[data-coding-chip] [role="tab"] {
+		padding-inline: 14px;
+	}
+
+	[data-coding-chip][data-active] {
+		background: var(--island-soft);
+		color: var(--island-accent-text);
+		font-weight: 600;
+	}
+
+	/* ---- Messages ---- */
+
+	[data-transcript-user] > [class*="message-module_bubble"] {
+		position: relative;
+		padding: 11px 18px;
+		border-radius: 20px 20px 20px 6px;
+		background: var(--island-fill);
+	}
+
+	[data-transcript-user="own"] > [class*="message-module_bubble"] {
+		border-radius: 20px 20px 6px 20px;
+		background: var(--island-soft);
+	}
+
+	/* The time goes from inside the bubble to under it, and the words get back the room kept for it. */
+	[data-transcript-user][data-time] {
+		padding-block-end: 24px;
+	}
+
+	[data-transcript-user][data-time] [class*="message-module_info"] {
+		position: absolute;
+		inset-block: 100% auto;
+		inset-inline: 6px auto;
+	}
+
+	[data-transcript-user="own"][data-time] [class*="message-module_info"] {
+		inset-inline: auto 6px;
+	}
+
+	[data-transcript-user][data-time]
+		[class*="message-module_bubble"]
+		:is(p, li, h1, h2, h3, h4, h5, h6, button, div)::after {
+		content: none;
+	}
+
+	/* ---- Answers ---- */
+
+	[data-transcript-markdown] {
+		--semantic-typography-prose-primary-font-family: var(--semantic-font-family-ui);
+		line-height: 1.6;
+	}
+
+	[data-transcript-markdown] :is(h1, h2, h3, h4) {
+		font-weight: 700;
+	}
+
+	[data-transcript-markdown] li::marker {
+		color: var(--island-accent-text);
+		font-weight: 700;
+	}
+
+	[data-transcript-markdown] :not(pre) > code {
+		border-radius: 6px;
+		background: var(--island-soft);
+		color: var(--island-accent-text);
+	}
+
+	/* Copy and Quote as labelled pills. The label is the button's own name, so it comes in the reader's language. */
+	[data-transcript-answer-foot] {
+		margin-block-start: 12px;
+		gap: 14px;
+	}
+
+	[data-transcript-answer-foot] > div {
+		gap: 6px;
+		margin: 0;
+	}
+
+	[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy] {
+		opacity: 1;
+		display: inline-flex;
+		gap: 6px;
+		inline-size: auto;
+		block-size: 32px;
+		padding-inline: 12px;
+		border-radius: 16px;
+		background: var(--island-fill);
+		color: var(--semantic-color-text-primary);
+		font: 500 0.8125rem / 1 var(--semantic-font-family-ui);
+	}
+
+	[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy]:hover {
+		background: var(--island-fill-active);
+	}
+
+	[data-transcript-answer-foot] [data-icon-button]::after {
+		position: static;
+		content: attr(aria-label) / "";
+	}
+
+	[data-transcript-answer-foot] time {
+		color: var(--semantic-color-text-secondary);
+		font: 400 0.8125rem / 1 var(--semantic-font-family-ui);
+	}
+
+	/* ---- Code ---- */
+
+	[class*="code-snippet-module_root"] {
+		--semantic-color-background-fill-secondary: var(--island-code);
+		border-radius: 16px;
+		background: var(--island-code);
+	}
+
+	/* The copy button stays in sight, not only under a pointer. */
+	[class*="code-snippet-module_root"]:not(:hover) > [class*="code-snippet-module_actions"] {
+		opacity: 1;
+	}
+
+	/* A phone has no room for a line of code and nothing says it goes on, so there the lines wrap. */
+	@media (width < 48rem) {
+		[data-transcript-markdown] [class*="code-snippet-module_content"] {
+			min-inline-size: 0;
+		}
+
+		[data-transcript-markdown] [class*="code-snippet-module_code"] {
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	/* ---- The composer: one card, its footer inside ---- */
+
+	[data-composer] {
+		gap: 0;
+		padding: 6px;
+		border: 1px solid transparent;
+		border-radius: 24px;
+		background: var(--island-fill);
+		transition: border-color 150ms ease-out;
+	}
+
+	[data-composer]:focus-within {
+		border-color: color-mix(in oklab, var(--island-accent-text) 70%, transparent);
+	}
+
+	[data-composer] [data-composer-field],
+	[data-composer] [data-composer-field]:hover:not([data-disabled]) {
+		border-color: transparent;
+		background: none;
+	}
+
+	[data-composer-attach] {
+		border-radius: 50%;
+	}
+
+	[data-composer] :is([data-composer-send], [data-composer-stop]) {
+		inline-size: 38px;
+		block-size: 38px;
+		border-radius: 50%;
+		background: var(--island-accent);
+		color: var(--island-on-accent);
+		opacity: 1;
+	}
+
+	[data-composer] :is([data-composer-send], [data-composer-stop]):hover:not(:disabled) {
+		background: var(--island-accent-hover);
+	}
+
+	[data-composer] [data-composer-send]:disabled {
+		background: var(--island-fill-active);
+		color: var(--semantic-color-text-secondary);
+	}
+
+	[data-composer] [data-composer-footer] {
+		align-items: center;
+		margin-inline: 0;
+		padding: 2px 8px 4px;
+	}
+
+	/* With nothing but Attach and Send beside the text, the footer moves up between the two. The composer's other buttons
+ * (chat mode, a plugin's) need that room, and so do two pickers on a phone: then it keeps its own line. */
+	[data-composer]:has(
+			[data-composer-attach] + :is([data-composer-send], [data-composer-stop]),
+			[data-composer-attach] + * > :is([data-composer-send], [data-composer-stop])
+		)
+		[data-composer-footer] {
+		position: relative;
+		flex-wrap: nowrap;
+		box-sizing: border-box;
+		block-size: 38px;
+		margin-block-start: -44px;
+		margin-block-end: 6px;
+		margin-inline: 44px 54px;
+		padding: 0;
+		gap: 8px;
+		pointer-events: none;
+	}
+
+	[data-island-footer] > div {
+		flex-wrap: nowrap;
+	}
+
+	[data-composer] [data-composer-footer] > * > * {
+		align-items: center;
+		pointer-events: auto;
+	}
+
+	[data-island-footer] {
+		display: contents;
+	}
+
+	[data-composer-footer] div:has(> [data-providers-picker]) {
+		gap: 6px;
+	}
+
+	[data-providers-picker="pick"] {
+		padding: 6px 12px;
+		border-radius: 16px;
+		background: var(--island-paper);
+		font-weight: 600;
+	}
+
+	[data-providers-picker="pick"]:hover {
+		background: var(--island-fill-active);
+	}
+
+	/* The context as a ring and a share; tokens, cache and cost stay one press away, in its popover. */
+	[data-composer] [data-composer-figures] {
+		align-items: center;
+		font: 400 0.8125rem / 1 var(--semantic-font-family-ui);
+	}
+
+	[data-composer-figures] [data-figure="cache"] {
+		display: none;
+	}
+
+	/* A phone's one line has no room for the cost too. */
+	@media (width < 48rem) {
+		[data-composer-figures] [data-figure="cost"] {
+			display: none;
+		}
+	}
+
+	[data-figure="context"] [data-figure-value] {
+		display: none;
+	}
+
+	[data-figure="context"] [role="meter"] {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		font: 400 0.8125rem / 1 var(--semantic-font-family-ui);
+	}
+
+	[data-figure="context"] [role="meter"] > * {
+		display: none;
+	}
+
+	[data-figure="context"] [role="meter"]::before {
+		inline-size: 18px;
+		block-size: 18px;
+		border-radius: 50%;
+		background: conic-gradient(var(--island-accent-text) var(--island-context, 0%), var(--island-ring) 0);
+		mask: radial-gradient(circle, transparent 5px, #000 5.6px);
+		content: "";
+	}
+
+	[data-figure="context"] [role="meter"]::after {
+		content: attr(aria-valuetext);
+	}
+
+	/* ---- Home ---- */
+
+	[data-app-tile][data-state] {
+		min-block-size: 11rem;
+		padding: 24px 26px;
+		border: 0;
+		border-radius: 26px;
+		background: var(--island-paper);
+	}
+
+	[data-act-panel][data-act] {
+		padding: 24px 26px;
+		border-radius: 26px;
+		background: var(--island-paper);
+	}
+
+	[data-home-welcome] > div {
+		gap: 16px;
+	}
+
+	[data-home-welcome] :is(h1, h2) {
+		font-size: clamp(2rem, 6vw, 3.25rem);
+		font-weight: 750;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+	}
+
+	[data-home-models][data-hierarchy] {
+		min-block-size: 56px;
+		border: 0;
+		border-radius: 26px;
+		background: var(--island-paper);
+		box-shadow: none;
+		color: var(--semantic-color-text-primary);
+		font-weight: 600;
+	}
+
+	[data-home-models][data-hierarchy]::before,
+	[data-home-models][data-hierarchy]::after {
+		border-color: transparent;
+		box-shadow: none;
+	}
+
+	[data-title-bar-title] h1 {
+		font-weight: 650;
+	}
+}

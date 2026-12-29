@@ -1,0 +1,170 @@
+/* The palettes: sets of colours of their own, which the picker offers beside the accents. Each gives every `--island-`
+ * value of theme.module.css, and a few that only the rules at the end read. */
+
+/* 薄荷森林: deep green #1F5E4A, green #3AA17E, mint #B8E1C7, cream #F7F0D8, brown #7A6C5D. */
+:root[data-island-palette="mint"] {
+	--island-window: light-dark(#d3eadb, #1b4537);
+	--island-paper: light-dark(#fdfaef, #10231c);
+	--island-raised: light-dark(#fffdf6, #17301f);
+	--island-ink: light-dark(#1b2f27, #f7f0d8);
+	--island-muted: light-dark(#6a5d4f, #b9ae98);
+	--island-fill: light-dark(#f3f1e6, #203129);
+	--island-fill-hover: light-dark(#ecebe0, #293a31);
+	--island-fill-active: light-dark(#e2e2d7, #35443a);
+	--island-soft: light-dark(#f7f0d8, #1d3b30);
+	--island-soft-hover: light-dark(#eae4cd, #2a463a);
+	--island-line: light-dark(#e6e6db, #2e3e34);
+	--island-edge: light-dark(#979f95, #787f71);
+	--island-accent: light-dark(#1f5e4a, #3aa17e);
+	--island-accent-hover: light-dark(#1e5745, #54ac8b);
+	--island-on-accent: light-dark(#f7f0d8, #0b1f18);
+	--island-accent-text: light-dark(#1f5e4a, #b8e1c7);
+	--island-code: light-dark(#f5f3e8, #1c2d25);
+	--island-code-keyword: light-dark(#1f5e4a, #b8e1c7);
+	--island-code-function: light-dark(#1c7458, #6ccba8);
+	--island-code-type: light-dark(#7a5a34, #dcc39a);
+	--island-code-string: light-dark(#1c7458, #6ccba8);
+	--island-code-number: light-dark(#7a5a34, #dcc39a);
+	--island-ring: light-dark(#d4d5cb, #3a483e);
+	--island-shadow: 0 2px 6px light-dark(#1b2f2714, #0006), 0 12px 32px light-dark(#1b2f2724, #0008);
+	--island-new: light-dark(#1f5e4a, #b8e1c7);
+	--island-new-ink: light-dark(#f7f0d8, #143d30);
+	--island-rail-active: var(--island-paper);
+	--island-tile: #1f5e4a;
+	--island-tile-ink: #f7f0d8;
+	--island-bubble: light-dark(#b8e1c7, #1f5e4a);
+	--island-bubble-ink: light-dark(#143d30, #f7f0d8);
+	--island-soft-ink: light-dark(#1f5e4a, #b8e1c7);
+	--island-dot-1: #3aa17e;
+	--island-dot-2: light-dark(#7a6c5d, #c2ae98);
+	--island-dot-3: light-dark(#1f5e4a, #b8e1c7);
+}
+
+/* 麦浪青野: linen #F1ECE0, grass green #117C0D, wheat #FAC75E. */
+:root[data-island-palette="wheat"] {
+	--island-window: light-dark(#f1ece0, #213a1e);
+	--island-paper: light-dark(#fffefa, #141d12);
+	--island-raised: light-dark(#fffefa, #1e2a1b);
+	--island-ink: light-dark(#1f2a1b, #f1ece0);
+	--island-muted: light-dark(#5f6354, #b2b5a2);
+	--island-fill: light-dark(#f5f4f0, #232b20);
+	--island-fill-hover: light-dark(#eeeee9, #2c3429);
+	--island-fill-active: light-dark(#e4e5df, #373e33);
+	--island-soft: light-dark(#f1ece0, #263a22);
+	--island-soft-hover: light-dark(#e4e0d4, #32452d);
+	--island-line: light-dark(#e9e9e4, #31382d);
+	--island-edge: light-dark(#9a9f96, #777a6f);
+	--island-accent: light-dark(#117c0d, #fac75e);
+	--island-accent-hover: light-dark(#13710f, #f9cc70);
+	--island-on-accent: light-dark(#ffffff, #2c2205);
+	--island-accent-text: light-dark(#0f6e0b, #fac75e);
+	--island-code: light-dark(#f7f7f2, #1f271c);
+	--island-code-keyword: light-dark(#0f6e0b, #8fd586);
+	--island-code-function: light-dark(#85590a, #fac75e);
+	--island-code-type: light-dark(#2f6670, #9ccbd2);
+	--island-code-string: light-dark(#85590a, #fac75e);
+	--island-code-number: light-dark(#2f6670, #9ccbd2);
+	--island-ring: light-dark(#d7d8d2, #3c4237);
+	--island-shadow: 0 2px 6px light-dark(#1f2a1b14, #0006), 0 12px 32px light-dark(#1f2a1b24, #0008);
+	--island-new: light-dark(#117c0d, #fac75e);
+	--island-new-ink: light-dark(#ffffff, #2c2205);
+	--island-rail-active: var(--island-paper);
+	--island-tile: light-dark(#fac75e, #117c0d);
+	--island-tile-ink: light-dark(#2c2205, #ffffff);
+	--island-bubble: light-dark(#fac75e, #117c0d);
+	--island-bubble-ink: light-dark(#2c2205, #ffffff);
+	--island-soft-ink: light-dark(#0f6e0b, #a6db9b);
+	--island-dot-1: light-dark(#117c0d, #4db548);
+	--island-dot-2: light-dark(#c98d12, #fac75e);
+	--island-dot-3: light-dark(#8f8468, #c9be9f);
+	--island-fibre: light-dark(#8a7a5545, #f1e6d017);
+	--island-fibre-accent: light-dark(#117c0d36, #fac75e19);
+}
+
+/* What these palettes colour beyond the theme. */
+:root[data-island-palette] {
+	[data-coding-rail-actions] > div:has(> [data-coding-new]) {
+		background: var(--island-new);
+	}
+	[data-coding-rail-actions] > div:has(> [data-coding-new]) :is(button, a, span, svg) {
+		color: var(--island-new-ink);
+	}
+	[data-transcript-user="own"] > [class*="message-module_bubble"] {
+		background: var(--island-bubble);
+		color: var(--island-bubble-ink);
+		--semantic-color-text-primary: var(--island-bubble-ink);
+	}
+	[data-transcript-user="own"] > [class*="message-module_bubble"] [class*="message-module_info"] {
+		color: var(--island-muted);
+	}
+	[data-coding-chip][data-active],
+	[data-pane-tab][data-active][data-active],
+	[data-transcript-markdown] :not(pre) > code {
+		background: var(--island-soft);
+		color: var(--island-soft-ink);
+	}
+	[data-pane-tab][data-active] [role="tab"] {
+		color: inherit;
+	}
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(3n + 1) {
+		--island-dot-fill: var(--island-dot-1);
+	}
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(3n + 2) {
+		--island-dot-fill: var(--island-dot-2);
+	}
+	[data-coding-places] > [data-coding-level] > ul > li:nth-child(3n) {
+		--island-dot-fill: var(--island-dot-3);
+	}
+	[data-coding-item-of="session"] > div [data-coding-row-name]::before {
+		background: var(--island-dot-fill);
+	}
+	[data-app-tile] i[data-color] {
+		background: var(--island-dot-2);
+	}
+	[data-app-tile] i[data-color="coral"] {
+		background: var(--island-dot-1);
+	}
+	[data-app-tile] i[data-color="blue"] {
+		background: var(--island-dot-2);
+	}
+	[data-app-tile] i[data-color="yellow"] {
+		background: var(--island-dot-3);
+	}
+	[data-app-tile="coding"][data-state] {
+		background: var(--island-tile);
+		color: var(--island-tile-ink);
+	}
+	[data-app-tile="coding"] > span {
+		color: inherit;
+	}
+	[data-app-tile="coding"] i[data-color] {
+		background: currentColor;
+	}
+	[data-app-tile="coding"] i[data-color="yellow"] {
+		opacity: 0.55;
+	}
+}
+
+/* Wheat's window is paper with fibres: thin rings, cut by a mask of small spots so only short curved pieces show. No
+ * two tiles share a size, so the pattern does not visibly repeat. */
+:root[data-island-palette="wheat"] [data-frame="app"] {
+	position: relative;
+	isolation: isolate;
+}
+
+:root[data-island-palette="wheat"] [data-frame="app"]::before {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background:
+		radial-gradient(circle, #0000 17px, var(--island-fibre) 17.4px 18.1px, #0000 18.5px) 0 0 / 41px 47px,
+		radial-gradient(circle, #0000 29px, var(--island-fibre) 29.4px 30px, #0000 30.4px) 13px 29px / 67px 61px,
+		radial-gradient(circle, #0000 23px, var(--island-fibre-accent) 23.4px 24.2px, #0000 24.6px) 37px 7px / 157px 71px;
+	content: "";
+	mask:
+		radial-gradient(circle at 20% 30%, #000 5px, #0000 6.5px) 0 0 / 89px 137px,
+		radial-gradient(circle at 70% 60%, #000 7px, #0000 8.5px) 17px 31px / 149px 101px,
+		radial-gradient(circle at 40% 85%, #000 6px, #0000 7.5px) 53px 11px / 127px 173px,
+		radial-gradient(circle at 85% 10%, #000 4px, #0000 5.5px) 29px 67px / 107px 163px;
+	pointer-events: none;
+}
