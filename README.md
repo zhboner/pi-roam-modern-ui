@@ -1,28 +1,69 @@
 # Island
 
-A floating-island look for Pi Roam: a softly tinted window, light and dark, and an accent colour of your own.
+A UI plugin for [Pi Roam](https://github.com/earendil-works/pi). The window gets a soft tint, the content floats on it as a
+rounded sheet, and you choose the colour, in light and dark.
 
-- Light and dark follow Roam's own **Theme** setting.
-- **Preferences → Appearance → Accent colour** picks the accent: eight swatches, any hue on the slider, or
-  one of two palettes: **Mint forest** and **Wheat field**.
+![Island in indigo, light](screenshots/indigo-light.png)
 
 ## Install
 
 ```sh
-pi-roam plugin install <this folder>
+pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 ```
 
-Made for Pi Roam 1.12.
+Made for Pi Roam 1.12. To get a newer version later, run `pi-roam plugin update`.
 
-## Fonts
+## Colours
 
-The interface is set in Allo, with Inter for the rarer Latin letters Allo lacks, and code in Maple Mono. Chinese is set in
-MiSans. All of them come with the plugin; a few rare characters MiSans' web files lack show in the system's font.
+Pick one under **Preferences → Appearance → Accent colour**. Light and dark follow Roam's own **Theme** setting.
+
+### Indigo · 靛紫
+
+The default. The other seven swatches, and any hue on the slider, tint the window the same way.
+
+| Light | Dark |
+| --- | --- |
+| ![Indigo, light](screenshots/indigo-light.png) | ![Indigo, dark](screenshots/indigo-dark.png) |
+
+### Mint forest · 薄荷森林
+
+Deep green and mint on cream.
+
+| Light | Dark |
+| --- | --- |
+| ![Mint forest, light](screenshots/mint-light.png) | ![Mint forest, dark](screenshots/mint-dark.png) |
+
+### Wheat field · 麦浪青野
+
+Grass green and ripe wheat on linen.
+
+| Light | Dark |
+| --- | --- |
+| ![Wheat field, light](screenshots/wheat-light.png) | ![Wheat field, dark](screenshots/wheat-dark.png) |
+
+### Your own
+
+![The accent picker in Preferences: eight swatches, two palettes and a hue slider](screenshots/accent.png)
+
+## On a phone
+
+![Indigo, Mint forest and Wheat field at phone width](screenshots/phones.png)
+
+## What it changes
+
+- The tab bar shows the session's name, and the account is a round picture at every width.
+- The composer is a rounded card. The model and thinking level look like buttons, and a ring shows how full the context is.
+- Your messages are coloured bubbles with the time below them. Copy and Quote are buttons you can read.
+- Long lines of code scroll sideways on a phone, with the copy button always in reach.
+- Text is set in Allo, code in Maple Mono and Chinese in MiSans. The fonts come with the plugin, and a browser loads only
+  the parts a page needs. Letters Allo lacks show in Inter, and a few rare Chinese characters in the system's font.
 
 ## How it works
 
 - `theme.module.css` gives Roam's design tokens new values. Whatever Roam builds on its tokens follows.
 - `tab-bar.tsx`, `screen-title.tsx` and `composer-footer.tsx` replace three parts through Roam's component tokens.
+- `palettes.module.css` holds the two palettes, and `accent.ts` works out the look of a hue.
+- `misans.module.css` lists the slices of MiSans.
 - `island.module.css` lays out the window and its parts. It finds them by `data-` attributes and Elanor class names,
   which Roam does not promise to keep. After a Roam update, check this file first: a selector that no longer matches
   leaves Roam's own look in that place.
@@ -36,7 +77,8 @@ npm run check
 npm test
 ```
 
-After an edit, `pi-roam apply` rolls it out.
+To try your own copy, install its folder with `pi-roam plugin install <folder>`. After an edit, `pi-roam apply` rolls it
+out.
 
 ## Licences
 
