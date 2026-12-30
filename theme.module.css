@@ -210,8 +210,8 @@
 	--semantic-color-text-code-number: var(--island-code-number);
 }
 
-/* Only the accent's fill turns light. A red, green, yellow or grey button keeps its dark fill and the white on it. */
-:is([data-semantic="negative"], [data-semantic="positive"], [data-semantic="warning"], [data-semantic="neutral"]) {
+/* Only the accent's fill turns light. A red, green or yellow button keeps its dark fill and the white on it. */
+:is([data-semantic="negative"], [data-semantic="positive"], [data-semantic="warning"]) {
 	--semantic-color-text-on-primary-fill: #fff;
 	--semantic-color-icon-on-primary-fill: #fff;
 }
