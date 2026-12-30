@@ -71,6 +71,7 @@ Settings are grouped into cards, with icons in the accent colour.
 - Long lines of code scroll sideways on a phone, with the copy button always in reach.
 - In the rail each project is a card, with a fixed colour on its folder. Its name stays in sight while you scroll, and a
   folded project shows a mark when one of its sessions is unread. Search is a round button beside New.
+- The Plugins page keeps the rail, and a plugin opens beside the list. In a narrow window it opens in the list's place.
 - Archiving a session shows a note with Undo for 8 seconds.
 - The rail slides, your message rises into place, and buttons answer a press. With reduced motion only fades stay.
 - Text is set in Allo, code in Maple Mono and Chinese in MiSans. The fonts come with the plugin, and a browser loads only
@@ -90,6 +91,8 @@ Settings are grouped into cards, with icons in the accent colour.
 - `motion.module.css` holds the movement, and finds its parts the same way too.
 - `archive-notice.tsx` adds the note with Undo to the rail. It knows an archive by the menu item's `data-coding-action`.
 - `project-mark.tsx` draws the unread mark of a folded project, through Roam's registry for rail rows.
+- `plugins-beside.tsx` puts the rail and the plugins' list beside Roam's Plugins page, with both apps from Roam's registry
+  of apps. `plugins.module.css` lays them out. Check both after a Roam update.
 - `rail-slide.tsx` gives each pane its final width as the rail starts to slide, so lines break once.
 
 ## Develop

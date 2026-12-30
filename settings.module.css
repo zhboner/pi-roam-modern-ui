@@ -3,7 +3,7 @@
  * back. As in island.module.css, rules find their parts by `data-` attributes and the readable part of class names. */
 
 :root {
-	:is([data-things-settings], [data-me]) {
+	:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
 		--island-card: light-dark(
 			color-mix(in oklab, var(--island-window) var(--island-card-tint, 32%), var(--island-paper)),
 			color-mix(in oklab, var(--island-fill) 80%, var(--island-paper))
@@ -25,7 +25,7 @@
 	}
 
 	@media (width < 48rem) {
-		:is([data-things-settings], [data-me]) {
+		:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
 			--island-row-size: 52px;
 			--island-row-font: 16px;
 			--island-note-font: 14px;
@@ -40,14 +40,14 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		:is([data-things-settings], [data-me]) {
+		:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
 			--island-lean: 0px;
 		}
 	}
 
 	/* ---- A group: its heading, and its rows on a card ---- */
 
-	:is([data-things-settings], [data-me]) {
+	:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
 		h3[class*="_rows_heading"] {
 			padding-block: 28px 8px;
 			padding-inline: 16px;
@@ -138,7 +138,8 @@
 	}
 
 	@media (hover: hover) {
-		:is([data-things-settings], [data-me]) [class*="_rows_row"]:is(button:enabled, a):hover {
+		:is([data-things-settings], [data-me], [data-chrome-plugins-app])
+			[class*="_rows_row"]:is(button:enabled, a):hover {
 			&:not(:active) {
 				background: var(--island-row-hover);
 			}

@@ -14,6 +14,7 @@ import { ArchiveNotice } from "./archive-notice.tsx";
 import { IslandComposerFooter } from "./composer-footer.tsx";
 import { messages } from "./messages.ts";
 import { islandPlugin } from "./plugin.ts";
+import { PluginsBeside } from "./plugins-beside.tsx";
 import { ProjectMark } from "./project-mark.tsx";
 import { RailSlide } from "./rail-slide.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
@@ -46,6 +47,7 @@ export default defineFacet((_host, self) => {
 	self.contribute(CodingRailRows, [{ kind: Project.name, mark: ProjectMark }]);
 	pageHold(self, AccentHold);
 	pageHold(self, TextSizeHold);
+	pageHold(self, PluginsBeside);
 	preferenceView(self, {
 		preference: Accent,
 		title: messages.message("accent"),
