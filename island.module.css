@@ -118,13 +118,12 @@
 		padding-block-start: 8px;
 	}
 
-	/* New is the rail's one filled action. */
+	/* New is the rail's one filled action, with Search as a round button beside it. */
 	[data-coding-rail-actions] [data-icon-start][data-hierarchy] {
 		color: var(--semantic-color-text-primary);
 	}
 
 	[data-coding-rail-actions] > div:has(> [data-coding-new]) {
-		margin-block-end: 4px;
 		border-radius: 20px;
 		background: var(--island-paper);
 		font-weight: 600;
@@ -135,92 +134,182 @@
 		border-radius: 20px;
 	}
 
-	[data-coding-item] > div,
+	[data-coding-rail-actions]:has(> div > [data-coding-new]):has(> [data-command-menu-button]) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 4px 6px;
+
+		/* Another plugin's action keeps a line of its own. */
+		> :not([data-command-menu-button], :has(> [data-coding-new])) {
+			grid-column: 1 / -1;
+		}
+
+		> [data-command-menu-button] {
+			justify-content: center;
+			inline-size: 38px;
+			padding: 0;
+			background: var(--island-card);
+		}
+
+		> [data-command-menu-button]:hover {
+			background: var(--island-paper);
+		}
+
+		/* The button's label still names it. */
+		> [data-command-menu-button] > span:last-child {
+			display: none;
+		}
+
+		@media (width < 48rem) {
+			> [data-command-menu-button] {
+				inline-size: 40px;
+			}
+		}
+	}
+
+	/* The list fades into the window, which is what lies under it. */
+	[data-coding-sidebar] [class*="scroll-area-module_root"]::after {
+		background: linear-gradient(transparent, var(--island-window));
+	}
+
+	/* ---- The rail's cards: one for each project, one for the pinned sessions, one for those outside a project ---- */
+
+	:is([data-coding-pinned-label], [data-coding-things-label]) {
+		min-block-size: 28px;
+		padding-inline-start: 14px;
+		font-size: 0.8125rem;
+		font-weight: 600;
+	}
+
+	/* A row's text starts at the same place as New's icon, the card's own 4px included. */
+	[data-coding-pinned] ul,
+	[data-coding-places] > [data-coding-level] > ul > [data-coding-item] {
+		--rail-row-start: 10px;
+		padding-inline: 4px;
+		background: var(--island-card);
+	}
+
+	[data-coding-pinned] ul,
+	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] {
+		padding-block: 4px;
+		border-radius: 18px;
+	}
+
+	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"]:not(:first-child) {
+		margin-block-start: 8px;
+	}
+
+	/* What stands outside a project comes first, row after row, and shares one card. */
+	[data-coding-places] > [data-coding-level] > ul > [data-coding-item]:not([data-coding-item-of="place"]) {
+		&:first-child {
+			padding-block-start: 4px;
+			border-start-start-radius: 18px;
+			border-start-end-radius: 18px;
+		}
+
+		&:not(:has(+ [data-coding-item]:not([data-coding-item-of="place"]))) {
+			padding-block-end: 4px;
+			border-end-start-radius: 18px;
+			border-end-end-radius: 18px;
+		}
+	}
+
+	[data-coding-item] > div:first-child,
+	[data-coding-pinned-item] > div,
 	[data-coding-archive] li > button {
 		min-block-size: 36px;
 		border-radius: 14px;
 	}
 
-	[data-coding-item] > div:has(> [data-coding-row][data-active]) {
-		background: var(--island-rail-active);
-		--semantic-color-text-secondary: color-mix(in oklab, var(--island-ink) 78%, var(--island-rail-active));
+	@media (width >= 48rem) {
+		[data-coding-item-of="session"] > div:first-child,
+		[data-coding-pinned-item] > div {
+			min-block-size: 32px;
+		}
 	}
 
-	[data-coding-item] [data-coding-row] {
+	:is([data-coding-item], [data-coding-pinned-item]) [data-coding-row] {
 		color: var(--semantic-color-text-primary);
 	}
 
 	/* A place reads as the heading of the sessions under it. */
-	[data-coding-item]:not([data-coding-item-of="session"]) > div > [data-coding-row] {
+	[data-coding-item-of="place"] > div > [data-coding-row] {
 		font-weight: 650;
 	}
 
-	/* A session carries a dot in its project's colour, or outside a project in its own. The colour follows the last digit
-	 * of the id of the rail's top-level row, so it stays when the rows around it come, go or move. */
-	[data-coding-item]:not([data-coding-item] *):is(
-			[data-coding-item$="0"],
-			[data-coding-item$="6"],
-			[data-coding-item$="c"]
-		) {
-		--island-dot: 28;
-		--island-dot-fill: var(--island-dot-1);
+	/* A project's name stays in sight while its sessions scroll under it, so its fill is solid. */
+	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] > div:first-child {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 2;
+		background: var(--island-card);
 	}
 
-	[data-coding-item]:not([data-coding-item] *):is(
-			[data-coding-item$="1"],
-			[data-coding-item$="7"],
-			[data-coding-item$="d"]
-		) {
-		--island-dot: 232;
-		--island-dot-fill: var(--island-dot-2);
+	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] > div:first-child:hover {
+		background: color-mix(in oklab, var(--island-ink) 6%, var(--island-card));
 	}
 
-	[data-coding-item]:not([data-coding-item] *):is(
-			[data-coding-item$="2"],
-			[data-coding-item$="8"],
-			[data-coding-item$="e"]
-		) {
-		--island-dot: 92;
-		--island-dot-fill: var(--island-dot-3);
+	/* A session reached by the keyboard stops below that name. */
+	[data-coding-item] [data-coding-item] [data-coding-row] {
+		scroll-margin-block-start: 48px;
 	}
 
-	[data-coding-item]:not([data-coding-item] *):is(
-			[data-coding-item$="3"],
-			[data-coding-item$="9"],
-			[data-coding-item$="f"]
-		) {
-		--island-dot: 185;
-		--island-dot-fill: var(--island-dot-1);
-	}
-
-	[data-coding-item]:not([data-coding-item] *):is([data-coding-item$="4"], [data-coding-item$="a"]) {
-		--island-dot: 320;
-		--island-dot-fill: var(--island-dot-2);
-	}
-
-	[data-coding-item]:not([data-coding-item] *):is([data-coding-item$="5"], [data-coding-item$="b"]) {
-		--island-dot: 145;
-		--island-dot-fill: var(--island-dot-3);
-	}
-
-	[data-coding-item-of="session"] > div [data-coding-row-name]::before {
-		display: inline-block;
-		inline-size: 10px;
-		block-size: 10px;
-		margin-inline-end: 10px;
-		border-radius: 50%;
-		background: light-dark(oklch(0.66 0.1 var(--island-dot, 28)), oklch(0.76 0.1 var(--island-dot, 28)));
-		content: "";
-	}
-
-	/* A session outside a project stands in the column of the icons above it. */
+	:is([data-coding-item], [data-coding-pinned-item]) > div:first-child:has(> [data-coding-row][data-active]),
 	[data-coding-places]
 		> [data-coding-level]
 		> ul
-		> [data-coding-item-of="session"]
-		> div
-		[data-coding-row-name]::before {
-		margin-inline: 5px 13px;
+		> [data-coding-item-of="place"]
+		> div:first-child:has(> [data-coding-row][data-active]) {
+		background: var(--island-card-active);
+		--semantic-color-text-secondary: color-mix(in oklab, var(--island-ink) 78%, var(--island-card-active));
+	}
+
+	:is([data-coding-item], [data-coding-pinned-item]) [data-coding-row][data-active] {
+		color: var(--island-soft-ink, var(--island-accent-text));
+	}
+
+	/* An open project shows its sessions' own marks (project-mark.tsx). */
+	[data-coding-item-of="place"] > div:has(> [data-coding-fold][aria-expanded="true"]) [data-coding-status] {
+		display: none;
+	}
+
+	/* A project's folder has a colour of its own. It follows the last digit of the project's id, so it stays when the rows
+	 * around it come, go or move. */
+	[data-coding-item-of="place"]:is([data-coding-item$="0"], [data-coding-item$="6"], [data-coding-item$="c"]) {
+		--island-folder-hue: 28;
+		--island-folder: var(--island-dot-1);
+	}
+
+	[data-coding-item-of="place"]:is([data-coding-item$="1"], [data-coding-item$="7"], [data-coding-item$="d"]) {
+		--island-folder-hue: 232;
+		--island-folder: var(--island-dot-2);
+	}
+
+	[data-coding-item-of="place"]:is([data-coding-item$="2"], [data-coding-item$="8"], [data-coding-item$="e"]) {
+		--island-folder-hue: 92;
+		--island-folder: var(--island-dot-3);
+	}
+
+	[data-coding-item-of="place"]:is([data-coding-item$="3"], [data-coding-item$="9"], [data-coding-item$="f"]) {
+		--island-folder-hue: 185;
+		--island-folder: var(--island-dot-1);
+	}
+
+	[data-coding-item-of="place"]:is([data-coding-item$="4"], [data-coding-item$="a"]) {
+		--island-folder-hue: 320;
+		--island-folder: var(--island-dot-2);
+	}
+
+	[data-coding-item-of="place"]:is([data-coding-item$="5"], [data-coding-item$="b"]) {
+		--island-folder-hue: 145;
+		--island-folder: var(--island-dot-3);
+	}
+
+	[data-coding-item-of="place"] > div > [data-coding-fold] {
+		color: var(
+			--island-folder,
+			light-dark(oklch(0.58 0.11 var(--island-folder-hue)), oklch(0.76 0.1 var(--island-folder-hue)))
+		);
 	}
 
 	/* ---- Dialogs ---- */

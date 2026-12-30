@@ -50,11 +50,11 @@
 
 	/* ---- Presses ---- */
 
-	[data-coding-item] > div {
+	:is([data-coding-item], [data-coding-pinned-item]) > div {
 		transition: background-color 140ms ease-out;
 	}
 
-	[data-coding-item] > div:active {
+	:is([data-coding-item], [data-coding-pinned-item]) > div:active {
 		transition-duration: 0s;
 	}
 

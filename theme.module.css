@@ -85,6 +85,15 @@
 	--island-edge: light-dark(oklch(0.66 0.012 var(--island-hue)), oklch(0.57 0.012 var(--island-hue)));
 	--island-ring: light-dark(oklch(0.86 0.008 var(--island-hue)), oklch(0.43 0.012 var(--island-hue)));
 
+	/* A card on the window, and the row shown in it. */
+	--island-card: light-dark(
+		color-mix(in oklab, var(--island-paper) 62%, var(--island-window)),
+		color-mix(in oklab, var(--island-paper) 80%, var(--island-window))
+	);
+	--island-card-active: light-dark(
+		color-mix(in oklab, var(--island-accent) 15%, var(--island-paper)),
+		var(--island-soft-hover)
+	);
 	--island-rail-active: light-dark(oklch(0.86 0.045 var(--island-hue)), oklch(0.34 0.055 var(--island-hue)));
 
 	--island-light-accent: oklch(0.53 var(--island-chroma) var(--island-hue));

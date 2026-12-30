@@ -104,9 +104,6 @@
 	[data-pane-tab][data-active] [role="tab"] {
 		color: inherit;
 	}
-	[data-coding-item-of="session"] > div [data-coding-row-name]::before {
-		background: var(--island-dot-fill);
-	}
 	[data-app-tile] i[data-color] {
 		background: var(--island-dot-2);
 	}

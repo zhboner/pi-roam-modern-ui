@@ -1,9 +1,10 @@
 // The page's side: the theme's styles, the parts drawn anew, the accent and the text size.
 
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { Components, componentOf, pageHold } from "@earendil-works/pi-roam/v1/web";
 import { messages as chromeMessages } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingRailSections, CodingScreenTitle } from "@earendil-works/pi-roam/v1/web/coding";
+import { CodingRailRows, CodingRailSections, CodingScreenTitle } from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneTabBar } from "@earendil-works/pi-roam/v1/web/layout";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
 import { ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
@@ -13,6 +14,7 @@ import { ArchiveNotice } from "./archive-notice.tsx";
 import { IslandComposerFooter } from "./composer-footer.tsx";
 import { messages } from "./messages.ts";
 import { islandPlugin } from "./plugin.ts";
+import { ProjectMark } from "./project-mark.tsx";
 import { RailSlide } from "./rail-slide.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
@@ -41,6 +43,7 @@ export default defineFacet((_host, self) => {
 		},
 		{ slot: "body", part: islandPlugin.id("rail-slide"), order: 92, component: RailSlide },
 	]);
+	self.contribute(CodingRailRows, [{ kind: Project.name, mark: ProjectMark }]);
 	pageHold(self, AccentHold);
 	pageHold(self, TextSizeHold);
 	preferenceView(self, {
