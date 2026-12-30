@@ -2,4 +2,4 @@
 
 import { plugin } from "@earendil-works/pi-roam/v1";
 
-export const islandPlugin = plugin("island");
+export const islandPlugin = plugin("pi-roam-theme-island");
