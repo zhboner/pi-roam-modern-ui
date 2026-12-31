@@ -1,5 +1,5 @@
 // Presents Pi Settings and Plugins pages as a centered floating modal dialog on desktop (showing only the main body,
-// with a dimmed backdrop, a top-right close button, and Escape / backdrop-click to return to the previous page).
+// with a dimmed backdrop scrim, a top-right close button, and Escape / outside-click to return to the previous page).
 
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import { homePath, navigate, useMessages, useNarrowViewport, usePageView } from "@earendil-works/pi-roam/v1/web";
@@ -11,6 +11,10 @@ import { messages } from "./messages.ts";
 import styles from "./modal-page.module.css";
 
 const SETTINGS = "~settings";
+const MODAL_SELECTOR = {
+	standalone: '[data-frame="app"][data-area="main"] > main',
+	coding: '[data-coding-app="desktop"] [class*="_coding_belowTitleRow"] > :not([data-coding-title-row])',
+} as const;
 
 export function ModalPage() {
 	const { t } = useMessages(messages);
@@ -60,42 +64,52 @@ export function ModalPage() {
 		if (mode === undefined) return;
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key !== "Escape" || event.defaultPrevented) return;
-			// Let any nested dialog, menu, or popover close first.
+			if (document.querySelector('[role="dialog"], [role="menu"], [data-popup-open]') !== null) return;
+			event.preventDefault();
+			close();
+		};
+		const onPointerDown = (event: PointerEvent) => {
+			if (event.button !== 0 || !(event.target instanceof Element)) return;
+			const modal = document.querySelector(MODAL_SELECTOR[mode]);
+			if (modal === null || modal.contains(event.target)) return;
+			if (event.target.closest('[data-island-modal-close], [role="dialog"], [role="menu"], [data-popup-open]'))
+				return;
 			if (document.querySelector('[role="dialog"], [role="menu"], [data-popup-open]') !== null) return;
 			event.preventDefault();
 			close();
 		};
 		window.addEventListener("keydown", onKeyDown);
-		return () => window.removeEventListener("keydown", onKeyDown);
+		document.addEventListener("pointerdown", onPointerDown, true);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown);
+			document.removeEventListener("pointerdown", onPointerDown, true);
+		};
 	}, [mode, close]);
 
 	if (mode === undefined) return null;
 
 	return createPortal(
-		<>
-			<div aria-hidden="true" className={styles.backdrop} data-island-modal-backdrop="" onClick={close} />
-			<button
-				aria-label={t("close")}
-				className={styles.close}
-				data-island-modal-close=""
-				onClick={close}
-				title={t("close")}
-				type="button"
+		<button
+			aria-label={t("close")}
+			className={styles.close}
+			data-island-modal-close=""
+			onClick={close}
+			title={t("close")}
+			type="button"
+		>
+			<svg
+				aria-hidden="true"
+				fill="none"
+				height="15"
+				stroke="currentColor"
+				strokeLinecap="round"
+				strokeWidth="2"
+				viewBox="0 0 24 24"
+				width="15"
 			>
-				<svg
-					aria-hidden="true"
-					fill="none"
-					height="15"
-					stroke="currentColor"
-					strokeLinecap="round"
-					strokeWidth="2"
-					viewBox="0 0 24 24"
-					width="15"
-				>
-					<path d="M18 6 6 18M6 6l12 12" />
-				</svg>
-			</button>
-		</>,
+				<path d="M18 6 6 18M6 6l12 12" />
+			</svg>
+		</button>,
 		document.body,
 	);
 }
