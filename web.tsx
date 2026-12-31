@@ -24,6 +24,7 @@ import { ProjectMark } from "./project-mark.tsx";
 import { IslandRailFoot } from "./rail-foot.tsx";
 import { RailSlide } from "./rail-slide.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
+import { ScrollHide } from "./scroll-hide.ts";
 import { SessionArchive } from "./session-archive.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
 import { TextSize } from "./text-size.ts";
@@ -59,6 +60,7 @@ export default defineFacet((_host, self) => {
 	pageHold(self, AccentHold);
 	pageHold(self, TextSizeHold);
 	pageHold(self, PluginsBeside);
+	pageHold(self, ScrollHide);
 	preferenceView(self, {
 		preference: Accent,
 		title: messages.message("accent"),

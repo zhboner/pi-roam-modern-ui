@@ -51,6 +51,18 @@
 		overflow: clip;
 	}
 
+	/* Auto-hide scrollbars in panes and the transcript: invisible at rest, subtle thin thumb while scrolling. */
+	[data-pane-body],
+	[data-pane-body] *,
+	[data-frame="app"] > main {
+		scrollbar-width: thin;
+		scrollbar-color: transparent transparent;
+	}
+
+	:is([data-pane-body], [data-pane-body] *, [data-frame="app"] > main)[data-island-scrolling] {
+		scrollbar-color: color-mix(in oklab, var(--island-ink) 24%, transparent) transparent;
+	}
+
 	[data-coding-app="desktop"] [class*="_coding_belowTitleRow"] > :not([data-coding-title-row]),
 	[data-coding-app="desktop"] [class*="_coding_main"] > [class*="_coding_inset"] {
 		margin: 0 10px 10px 6px;
