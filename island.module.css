@@ -261,9 +261,23 @@
 
 		@media (width < 48rem) {
 			> [data-command-menu-button] {
-				inline-size: 36px;
-				block-size: 36px;
+				inline-size: 40px;
+				block-size: 40px;
+				border-radius: 50%;
 			}
+		}
+	}
+
+	/* A phone's row: the whole of New answers a press, in the size of Roam's own text there. */
+	@media (width < 48rem) {
+		[data-coding-rail-actions] > div:has(> [data-coding-new]) {
+			border-radius: 20px;
+		}
+
+		[data-coding-rail-actions] [data-coding-new][data-icon-start][data-hierarchy] {
+			min-block-size: 40px;
+			border-radius: 20px;
+			font-size: 1rem;
 		}
 	}
 
@@ -1083,7 +1097,7 @@
 		gap: 4px;
 	}
 
-	[data-providers-picker="pick"] {
+	[data-composer-footer] [data-providers-picker="pick"] {
 		padding: 2px 6px;
 		border-radius: 7px;
 		background: transparent;
@@ -1093,12 +1107,18 @@
 		line-height: 1.4;
 	}
 
-	[data-providers-picker="pick"]:hover {
+	@media (width < 48rem) {
+		[data-composer-footer] [data-providers-picker="pick"] {
+			font-size: 0.8125rem;
+		}
+	}
+
+	[data-composer-footer] [data-providers-picker="pick"]:hover {
 		background: var(--semantic-color-background-fill-ghost-neutral-hover);
 		color: var(--semantic-color-text-primary);
 	}
 
-	[data-providers-picker="pick"] svg {
+	[data-composer-footer] [data-providers-picker="pick"] svg {
 		inline-size: 10px;
 		block-size: 10px;
 		opacity: 0.6;

@@ -1,0 +1,71 @@
+/* The dock below a conversation (transcript-dock.tsx). `.dock` is Roam's own (its transcript/dock.module.css): compare
+ * them after a Roam update. */
+
+.slot {
+	flex: none;
+}
+
+.dock {
+	--dock-room: var(--semantic-dimension-space-padding-x-large);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block-end: max(
+		calc(var(--dock-room) - var(--semantic-dimension-space-padding-small)),
+		var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))
+	);
+}
+
+@container (inline-size <= 42rem) {
+	@media (pointer: coarse) {
+		.dock {
+			--dock-room: var(--semantic-dimension-space-padding-xx-large);
+		}
+	}
+}
+
+/* The keyboard is up: the field stands on it. */
+@media (pointer: coarse) and (not (any-pointer: fine)) {
+	.dock:has([data-composer][data-keyboard-up] [data-composer-field]:focus-within) {
+		padding-block-end: 0;
+	}
+}
+
+/* On a phone the list runs on under the dock, with room for it at its end. */
+[data-island-dock-view] {
+	overflow: clip;
+
+	> .slot {
+		position: relative;
+		z-index: 3;
+		background: var(--island-paper);
+	}
+
+	> :has([data-transcript-scroller]) {
+		margin-block-end: calc(-1 * var(--island-dock));
+	}
+
+	[data-transcript-scroller] > :first-child {
+		padding-block-end: calc(var(--island-dock) + var(--transcript-dock-overlap, 0px));
+	}
+
+	:has(> [data-transcript-to-end]) {
+		padding-block-end: calc(
+			var(--semantic-dimension-space-padding-small) +
+			var(--island-dock) +
+			var(--transcript-dock-overlap, 0px)
+		);
+	}
+
+	[data-island-settling] {
+		transition: translate 220ms var(--island-ease, cubic-bezier(0.22, 1, 0.36, 1));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-island-dock-view] [data-island-settling] {
+		transition: none;
+	}
+}

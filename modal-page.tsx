@@ -88,6 +88,38 @@ function holdDialog(mode: keyof typeof MODAL_SELECTOR): () => void {
 	};
 }
 
+/** Shows `fade` while the card has more below. The card scrolls itself or holds what does. */
+function holdFade(mode: keyof typeof MODAL_SELECTOR, fade: HTMLElement): () => void {
+	let frame = 0;
+	const check = () => {
+		frame = 0;
+		const card = document.querySelector<HTMLElement>(MODAL_SELECTOR[mode]);
+		const more =
+			card !== null &&
+			[card, ...card.querySelectorAll<HTMLElement>("*")].some(
+				(element) =>
+					element.clientHeight > card.clientHeight / 2 &&
+					element.scrollHeight - element.clientHeight - element.scrollTop > 8 &&
+					/auto|scroll/.test(getComputedStyle(element).overflowY),
+			);
+		fade.toggleAttribute("data-shown", more);
+	};
+	const later = () => {
+		if (frame === 0) frame = requestAnimationFrame(check);
+	};
+	check();
+	const observer = new MutationObserver(later);
+	observer.observe(document.body, { childList: true, subtree: true });
+	document.addEventListener("scroll", later, { capture: true, passive: true });
+	window.addEventListener("resize", later);
+	return () => {
+		cancelAnimationFrame(frame);
+		observer.disconnect();
+		document.removeEventListener("scroll", later, { capture: true });
+		window.removeEventListener("resize", later);
+	};
+}
+
 export function ModalPage() {
 	const { t } = useMessages(messages);
 	const narrow = useNarrowViewport();
@@ -130,6 +162,9 @@ export function ModalPage() {
 
 	useEffect(() => (mode === undefined ? undefined : holdDialog(mode)), [mode]);
 
+	const fade = useRef<HTMLDivElement>(null);
+	useEffect(() => (mode === undefined || fade.current === null ? undefined : holdFade(mode, fade.current)), [mode]);
+
 	const close = useCallback(() => {
 		navigate(returnTo.current);
 	}, []);
@@ -166,6 +201,7 @@ export function ModalPage() {
 	return (
 		<>
 			{frame !== null ? createPortal(<BackgroundRail />, frame) : null}
+			{createPortal(<div aria-hidden="true" className={styles.fade} ref={fade} />, document.body)}
 			{createPortal(
 				<button
 					aria-label={t("close")}

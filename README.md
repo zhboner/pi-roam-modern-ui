@@ -71,6 +71,7 @@ Settings are grouped into cards, with icons in the accent colour.
 - Long lines of code scroll sideways on a phone, with the copy button always in reach.
 - In the rail each project is a card, with a fixed colour on its folder. Its name stays in sight while you scroll, and a
   folded project shows a mark when one of its sessions is unread. Search is a round button beside New.
+- On a phone the composer moves out as you scroll down a conversation. It comes back as you scroll up or reach the end.
 - Settings and the Plugins page open as a card over the page. On a phone they fill it, as in Roam.
 - Archiving a session shows a note with Undo for 8 seconds.
 - The rail slides, your message rises into place, and buttons answer a press. With reduced motion only fades stay.
@@ -95,6 +96,8 @@ Settings are grouped into cards, with icons in the accent colour.
 - `motion.module.css` holds the movement, and finds its parts the same way too.
 - `archive-notice.tsx` adds the note with Undo to the rail. It knows an archive by the menu item's `data-coding-action`.
 - `project-mark.tsx` draws the unread mark of a folded project, through Roam's registry for rail rows.
+- `transcript-dock.tsx` draws the area that holds the composer, and on a phone moves it out as the reader scrolls on. Its
+  spacing is a copy of Roam's, so compare the two after a Roam update.
 - `modal-page.tsx` shows Settings and the Plugins page as a dialog over the page, with the coding rail behind it.
 - `rail-slide.tsx` gives each pane its final width as the rail starts to slide, so lines break once.
 

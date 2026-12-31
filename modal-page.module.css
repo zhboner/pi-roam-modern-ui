@@ -14,6 +14,37 @@
 	display: none;
 }
 
+/* More below: the card's last rows fade into it. Drawn over the card, whose own mask would cut its backdrop too. */
+.fade {
+	position: fixed;
+	z-index: 32;
+	inset-block-end: calc(50dvh - min(42dvh, 380px) + 1px);
+	inset-inline: calc(50vw - min(430px, calc(50vw - 24px)) + 1px);
+	block-size: 40px;
+	border-radius: 0 0 23px 23px;
+	background: linear-gradient(transparent, var(--island-paper));
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 140ms ease;
+}
+
+.fade[data-shown] {
+	opacity: 1;
+}
+
+/* The card may end between two groups, where there is nothing to fade. */
+.fade::after {
+	position: absolute;
+	inset-block-end: 12px;
+	inset-inline-start: calc(50% - 4px);
+	inline-size: 7px;
+	block-size: 7px;
+	border: solid var(--island-muted);
+	border-width: 0 1.5px 1.5px 0;
+	rotate: 45deg;
+	content: "";
+}
+
 .close {
 	position: fixed;
 	z-index: 32;
@@ -72,7 +103,7 @@
 		inline-size: min(860px, calc(100vw - 48px));
 		block-size: min(84dvh, 760px);
 		max-inline-size: none;
-		padding: 18px 24px 28px;
+		padding: 18px 24px 0;
 		border: 1px solid var(--island-line);
 		border-radius: 24px;
 		background: var(--island-paper);

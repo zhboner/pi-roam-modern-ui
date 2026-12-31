@@ -12,7 +12,7 @@ import {
 } from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneTabBar } from "@earendil-works/pi-roam/v1/web/layout";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
-import { ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
+import { ComposerFooterView, TranscriptDock } from "@earendil-works/pi-roam/v1/web/transcript";
 import { Accent } from "./accent.ts";
 import { AccentHold, AccentPicker } from "./accent-view.tsx";
 import { ArchiveNotice } from "./archive-notice.tsx";
@@ -31,6 +31,7 @@ import { IslandTabBar } from "./tab-bar.tsx";
 import { TextSize } from "./text-size.ts";
 import { TextSizeHold, TextSizePicker } from "./text-size-view.tsx";
 import { IslandTitleBar } from "./title-bar.tsx";
+import { IslandTranscriptDock } from "./transcript-dock.tsx";
 import "./misans.module.css";
 import "./theme.module.css";
 import "./island.module.css";
@@ -47,6 +48,7 @@ export default defineFacet((_host, self) => {
 		componentOf(PaneTabBar, IslandTabBar, { replaces: true }),
 		componentOf(CodingScreenTitle, IslandScreenTitle, { replaces: true }),
 		componentOf(ComposerFooterView, IslandComposerFooter, { replaces: true }),
+		componentOf(TranscriptDock, IslandTranscriptDock, { replaces: true }),
 	]);
 	self.contribute(CodingRailSections, [
 		{

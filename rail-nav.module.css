@@ -56,7 +56,7 @@
 
 @media (width < 48rem) {
 	.inboxBtn {
-		inline-size: 36px;
-		block-size: 36px;
+		inline-size: 40px;
+		block-size: 40px;
 	}
 }

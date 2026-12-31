@@ -124,7 +124,7 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 			) : null}
 
 			{/* The folded rail has no room for the Inbox at its top. */}
-			{!keepGlobal && collapsed ? inboxButton : null}
+			{collapsed ? inboxButton : null}
 
 			{!keepGlobal && hasSettings ? (
 				<Tooltip.Root>
@@ -174,8 +174,6 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 			{!keepGlobal ? <span className={styles.plugins} data-island-rail-plugins="" /> : null}
 
 			{!collapsed ? <span className={styles.spacer} /> : null}
-
-			{keepGlobal ? inboxButton : null}
 
 			{keepGlobal && settings !== undefined ? (
 				<IconButton
