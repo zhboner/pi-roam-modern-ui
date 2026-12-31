@@ -19,7 +19,7 @@ export function IslandTitleBar(model: TitleBarViewProps) {
 	if (!hasRail) return <BuiltIn {...model} />;
 	return (
 		<>
-			<BuiltIn {...model} home={null} plugins={null} />
+			<BuiltIn {...model} account={null} home={null} plugins={null} />
 			{slot !== null && plugins !== null && plugins !== undefined ? createPortal(plugins, slot) : null}
 		</>
 	);
