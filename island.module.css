@@ -150,9 +150,10 @@
 		border: 0;
 	}
 
-	/* Zero out Elanor's Sidebar.Footer wrapper padding so .foot's own 16px bottom offset aligns with the right composer footer. */
-	[data-coding-sidebar] > :has(> [data-coding-rail-foot]) {
-		padding: 0;
+	/* Roam pads the sidebar itself by 16px at its bottom. The foot has that room (rail-foot.module.css), which puts its
+	 * icons level with the composer's footer, so the sidebar must not add its own. */
+	[data-coding-sidebar] {
+		padding-block-end: 0;
 	}
 
 	/* Align the rail's top actions with the 44px top bar so the list below starts level with the white sheet. */
@@ -1011,6 +1012,11 @@
 
 	[data-island-footer] {
 		display: contents;
+	}
+
+	/* Roam lines these up by their text's baseline, which lifts the figures off the row's middle. */
+	[data-island-footer] > div {
+		align-items: center;
 	}
 
 	[data-composer-footer] div:has(> [data-providers-picker]) {
