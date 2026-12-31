@@ -108,8 +108,8 @@ export function RailNav() {
 
 			{person ? (
 				<a className={styles.row} data-island-account="" href={modalHref(MeModalRoute)}>
-					<span aria-hidden="true" className={styles.avatar}>
-						{initial}
+					<span aria-hidden="true" className={styles.icon}>
+						<span className={styles.avatar}>{initial}</span>
 					</span>
 					<span className={styles.label}>{displayName}</span>
 				</a>

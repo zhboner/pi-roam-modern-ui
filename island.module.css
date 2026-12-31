@@ -181,7 +181,7 @@
 	}
 
 	[data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
-		padding-inline-start: 14px;
+		padding-inline-start: 20px;
 	}
 
 	[data-coding-rail-actions] {

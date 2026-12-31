@@ -9,7 +9,7 @@
 .row {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: var(--semantic-dimension-space-control-gap-large);
 	min-block-size: 36px;
 	padding-inline: 12px;
 	border-radius: 11px;
@@ -48,8 +48,8 @@
 	flex: none;
 	align-items: center;
 	justify-content: center;
-	inline-size: 16px;
-	block-size: 16px;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
 	color: var(--semantic-color-text-secondary);
 }
 
