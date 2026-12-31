@@ -6,6 +6,7 @@ import { CodingApp, messages as codingMessages } from "@earendil-works/pi-roam/v
 import {
 	homePath,
 	InboxIcon,
+	PersonIcon,
 	SettingsIcon,
 	useAction,
 	useHeld,
@@ -68,7 +69,6 @@ export function RailNav() {
 	if (!person && info?.present !== true) return null;
 
 	const displayName = person && me.name.trim() !== "" ? me.name : chrome("me");
-	const initial = displayName.trim().charAt(0).toUpperCase();
 
 	return (
 		<nav aria-label={t("apps")} className={styles.nav} data-island-rail-nav="">
@@ -109,7 +109,7 @@ export function RailNav() {
 			{person ? (
 				<a className={styles.row} data-island-account="" href={modalHref(MeModalRoute)}>
 					<span aria-hidden="true" className={styles.icon}>
-						<span className={styles.avatar}>{initial}</span>
+						<PersonIcon />
 					</span>
 					<span className={styles.label}>{displayName}</span>
 				</a>
