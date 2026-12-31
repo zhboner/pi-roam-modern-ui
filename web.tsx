@@ -35,6 +35,7 @@ import "./misans.module.css";
 import "./theme.module.css";
 import "./island.module.css";
 import "./surfaces.module.css";
+import "./markdown.module.css";
 import "./motion.module.css";
 import "./settings.module.css";
 import "./palettes.module.css";

@@ -88,6 +88,8 @@ Settings are grouped into cards, with icons in the accent colour.
   leaves Roam's own look in that place.
 - `surfaces.module.css` gives the dialogs and lists Roam's pages share one shape: search and the pickers, Files, Terminals,
   Changes and the Inbox. Fix a list or dialog that looks out of place there, not page by page.
+- `markdown.module.css` sets rendered Markdown outside the conversation: files, documents, plugin texts and comments on
+  changes. Its sizes and spacing follow [Minimal](https://github.com/kepano/obsidian-minimal) for Obsidian.
 - `settings.module.css` styles the Settings pages and the person's own dialog. It finds its parts the same way, so check it
   after a Roam update too.
 - `motion.module.css` holds the movement, and finds its parts the same way too.
@@ -114,6 +116,9 @@ out.
 The plugin's own code is under the [MIT licence](LICENSE). The fonts in `fonts/` are not: each keeps its own licence.
 
 Allo, Inter and Maple Mono are under the SIL Open Font License (`fonts/*-OFL.txt`).
+
+The sizes and spacing in `markdown.module.css` come from [Minimal](https://github.com/kepano/obsidian-minimal) by Steph
+Ango, under the MIT licence (`licences/obsidian-minimal.txt`).
 
 This plugin uses the MiSans font by Xiaomi, under Xiaomi's own
 [licence agreement](fonts/misans/MiSans-License.pdf), not the plugin's. It forbids adapting the font and passing it on by

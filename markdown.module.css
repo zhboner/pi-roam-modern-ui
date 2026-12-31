@@ -1,0 +1,218 @@
+/* Rendered Markdown as a page to read: files, documents, a plugin's texts and comments on changes. The conversation keeps
+ * its own look (island.module.css).
+ *
+ * Sizes and spacing follow Minimal for Obsidian, https://github.com/kepano/obsidian-minimal, MIT licence, copyright (c)
+ * 2020-2024 Steph Ango (licences/obsidian-minimal.txt). Colours are Island's. */
+
+:root {
+	[class*="markdown-module_root"]:not(
+			[data-transcript-markdown],
+			[data-transcript-markdown] *,
+			[data-transcript-user] *
+		) {
+		/* Minimal's 16px where the conversation has its 14, and in step with it. */
+		--read-text: calc(var(--island-text) * 8 / 7);
+		--read-space: 1.75rem;
+		--read-line: light-dark(
+			color-mix(in oklab, var(--island-ink) 14%, var(--island-paper)),
+			color-mix(in oklab, var(--island-ink) 20%, var(--island-paper))
+		);
+		--read-faint: color-mix(in oklab, var(--island-muted) 65%, var(--island-paper));
+		--semantic-typography-primary: 400 var(--read-text) / 1.5 var(--semantic-font-family-ui);
+		--semantic-typography-prose-primary-font-family: var(--semantic-font-family-ui);
+		font: var(--semantic-typography-primary);
+
+		/* ---- Spacing ---- */
+
+		:is(p, ul, ol, pre, blockquote, hr, [role="separator"], [data-code-snippet], [class*="table-module_container"]) {
+			&:not(:first-child, li > *, blockquote > *) {
+				margin-block-start: var(--read-space);
+			}
+		}
+
+		blockquote > * + * {
+			margin-block-start: 1rem;
+		}
+
+		/* ---- Headings: hardly larger than the text, told apart by weight ---- */
+
+		:is(h1, h2, h3, h4, h5, h6) {
+			font-family: inherit;
+			font-weight: 500;
+			line-height: 1.4;
+			color: var(--island-ink);
+
+			&:not(:first-child) {
+				margin-block-start: 2.25rem;
+			}
+		}
+
+		:is(h1, h2, h3, h4) {
+			letter-spacing: -0.02em;
+		}
+
+		h1 {
+			font-size: 1.125em;
+			font-weight: 600;
+		}
+
+		h2 {
+			font-size: 1.05em;
+			font-weight: 600;
+		}
+
+		h3 {
+			font-size: 1em;
+		}
+
+		h4 {
+			font-size: 0.9em;
+		}
+
+		:is(h5, h6) {
+			font-size: 0.85em;
+			font-variant: small-caps;
+		}
+
+		h6 {
+			font-weight: 400;
+			color: var(--island-muted);
+		}
+
+		/* ---- Words ---- */
+
+		strong {
+			font-weight: 600;
+		}
+
+		a:not([class*="linked-heading-module"]) {
+			color: var(--island-accent-text);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
+		}
+
+		:not(pre) > code {
+			padding: 0.15em 0.3em;
+			border-radius: 4px;
+			background: var(--island-fill);
+			color: var(--island-ink);
+			font-size: 0.875em;
+		}
+
+		/* ---- Lists ---- */
+
+		li {
+			margin-inline-start: 2em;
+			margin-block-start: 0;
+			padding-block: 0.075em;
+
+			&::marker {
+				color: var(--read-faint);
+			}
+
+			> :is(ul, ol) {
+				margin-block-start: 0;
+			}
+		}
+
+		/* A task's box is round, and in the accent's colour once done. */
+		li > [role="checkbox"],
+		li > [role="checkbox"]::before {
+			border-radius: 50%;
+		}
+
+		/* ---- A quote: a hairline and quieter words ---- */
+
+		blockquote {
+			padding-inline-start: 1.1em;
+			border-inline-start: 1px solid var(--read-line);
+			color: var(--island-muted);
+
+			&::before {
+				content: none;
+			}
+
+			:is(p, li, ul, ol) {
+				color: inherit;
+			}
+		}
+
+		/* ---- Tables: smaller, with lines only between the cells ---- */
+
+		table {
+			font-size: 0.875em;
+			inline-size: auto;
+		}
+
+		tr:is(tr) {
+			border: 0;
+		}
+
+		:is(th, td) {
+			padding: 4px 10px;
+			border: 1px solid var(--read-line);
+
+			&:first-child {
+				padding-inline-start: 0;
+				border-inline-start: 0;
+			}
+
+			&:last-child {
+				padding-inline-end: 0;
+				border-inline-end: 0;
+			}
+		}
+
+		th {
+			border-block-start: 0;
+			font-weight: 600;
+		}
+
+		tr:last-child > td {
+			border-block-end: 0;
+		}
+
+		/* ---- The rest ---- */
+
+		:is(hr, [role="separator"]) {
+			block-size: 1px;
+			border: 0;
+			background: var(--read-line);
+		}
+
+		:is([class*="code-snippet-module_code"], [class*="code-snippet-module_actions"]) {
+			font-size: calc(var(--read-text) * 0.875);
+			line-height: 1.5;
+		}
+
+		:is(img, [class*="markdown-module_picture"]) {
+			border-radius: 4px;
+		}
+	}
+
+	/* A document's first block comes after a hidden mark, so it is not a first child. */
+	[data-markdown-documents-text]
+		[class*="markdown-module_root"][class]
+		> [data-markdown-documents-block]:first-child
+		+ * {
+		margin-block-start: 0;
+	}
+
+	/* A comment is a note in a list, not a page. */
+	[class*="_vcs_"] [class*="markdown-module_root"][class] {
+		--read-text: var(--island-text);
+		--read-space: 0.75rem;
+	}
+
+	/* ---- The page's column ---- */
+
+	[data-files-markdown],
+	[data-markdown-documents-text] {
+		box-sizing: border-box;
+		inline-size: 100%;
+		max-inline-size: 40rem;
+		margin-inline: auto;
+		padding-block: 16px 64px;
+	}
+}
