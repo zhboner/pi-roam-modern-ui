@@ -1,6 +1,19 @@
 /* Presents Pi Settings and Plugins pages as a centered floating modal card on desktop, showing only the main body
  * over a dimmed backdrop drawn by the modal card itself (avoiding stacking-context issues). */
 
+.bgRail {
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	background: var(--island-window);
+	pointer-events: none;
+}
+
+.bgRail [data-coding-app] > main {
+	display: none;
+}
+
 .close {
 	position: fixed;
 	z-index: 32;
