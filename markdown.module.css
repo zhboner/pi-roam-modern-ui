@@ -13,12 +13,14 @@
 		/* Minimal's 16px where the conversation has its 14, and in step with it. */
 		--read-text: calc(var(--island-text) * 8 / 7);
 		--read-space: 1.75rem;
+		/* Minimal has 1.5. Chinese fills its line, so it needs more air. */
+		--read-leading: 1.75;
 		--read-line: light-dark(
 			color-mix(in oklab, var(--island-ink) 14%, var(--island-paper)),
 			color-mix(in oklab, var(--island-ink) 20%, var(--island-paper))
 		);
 		--read-faint: color-mix(in oklab, var(--island-muted) 65%, var(--island-paper));
-		--semantic-typography-primary: 400 var(--read-text) / 1.5 var(--semantic-font-family-ui);
+		--semantic-typography-primary: 400 var(--read-text) / var(--read-leading) var(--semantic-font-family-ui);
 		--semantic-typography-prose-primary-font-family: var(--semantic-font-family-ui);
 		font: var(--semantic-typography-primary);
 
@@ -142,6 +144,7 @@
 
 		table {
 			font-size: 0.875em;
+			line-height: 1.6;
 			inline-size: auto;
 		}
 
@@ -203,6 +206,7 @@
 	[class*="_vcs_"] [class*="markdown-module_root"][class] {
 		--read-text: var(--island-text);
 		--read-space: 0.75rem;
+		--read-leading: 1.6;
 	}
 
 	/* ---- The page's column ---- */
