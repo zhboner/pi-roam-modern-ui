@@ -83,6 +83,8 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 				</Tooltip.Root>
 			) : null}
 
+			{!keepGlobal ? <span className={styles.plugins} data-island-rail-plugins="" /> : null}
+
 			{!collapsed ? <span className={styles.spacer} /> : null}
 
 			{keepGlobal && inbox !== undefined ? (

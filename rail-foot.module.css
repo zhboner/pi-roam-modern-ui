@@ -86,3 +86,62 @@
 .layers[data-lit="2"] path:nth-child(3) {
 	opacity: 0.32;
 }
+
+/* Plugin update/status badge portaled from the title bar: icon-only button, no text. */
+.plugins {
+	display: inline-flex;
+	align-items: center;
+}
+
+.plugins:empty {
+	display: none;
+}
+
+.plugins [data-plugins-link] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 28px;
+	block-size: 28px;
+	min-inline-size: 0;
+	min-block-size: 0;
+	padding: 0;
+	gap: 0;
+	border-radius: 9px;
+	font-size: 0;
+	line-height: 0;
+	color: var(--semantic-color-text-secondary);
+}
+
+.plugins [data-plugins-link]:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.plugins [data-plugins-chip] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	font-size: 0;
+}
+
+.plugins [data-plugins-chip] > :not(svg) {
+	display: none;
+}
+
+.plugins [data-plugins-chip] > svg {
+	inline-size: 15px;
+	block-size: 15px;
+}
+
+.plugins [data-plugins-chip="updates"] > svg,
+.plugins [data-plugins-chip="changed"] > svg,
+.plugins [data-plugins-chip="restart"] > svg {
+	color: var(--island-accent-text);
+}
+
+.plugins [data-plugins-chip="failed"] > svg,
+.plugins [data-plugins-chip="policy"] > svg {
+	color: var(--semantic-color-text-negative);
+}
