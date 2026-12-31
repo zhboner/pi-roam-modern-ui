@@ -56,6 +56,25 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 	const person = me?.kind === "person";
 	const displayName = person && me.name.trim() !== "" ? me.name : chrome("me");
 
+	const inboxButton =
+		inbox === undefined ? null : (
+			<IconButton
+				aria-current={inbox.pressed ? "page" : undefined}
+				aria-label={inbox.label}
+				aria-pressed={inbox.pressed}
+				className={styles.icon}
+				data-coding-inbox-entry=""
+				hierarchy="tertiary"
+				onClick={inbox.toggle}
+				title={inbox.tip}
+			>
+				<span className={styles.inbox}>
+					<InboxIcon />
+					{inbox.waiting ? <span aria-hidden="true" className={styles.dot} data-coding-inbox-badge="" /> : null}
+				</span>
+			</IconButton>
+		);
+
 	return (
 		<div className={styles.foot} data-coding-rail-foot="" data-collapsed={collapsed ? "" : undefined}>
 			{keepGlobal && !collapsed ? (
@@ -104,7 +123,10 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 				</Tooltip.Root>
 			) : null}
 
-			{!keepGlobal && !collapsed && hasSettings ? (
+			{/* The folded rail has no room for the Inbox at its top. */}
+			{!keepGlobal && collapsed ? inboxButton : null}
+
+			{!keepGlobal && hasSettings ? (
 				<Tooltip.Root>
 					<Tooltip.Trigger
 						render={
@@ -120,14 +142,14 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 						}
 					/>
 					<Tooltip.Portal>
-						<Tooltip.Positioner side="top">
+						<Tooltip.Positioner side={side}>
 							<Tooltip.Popup>{t("settings")}</Tooltip.Popup>
 						</Tooltip.Positioner>
 					</Tooltip.Portal>
 				</Tooltip.Root>
 			) : null}
 
-			{!keepGlobal && !collapsed && person ? (
+			{!keepGlobal && person ? (
 				<Tooltip.Root>
 					<Tooltip.Trigger
 						render={
@@ -142,7 +164,7 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 						}
 					/>
 					<Tooltip.Portal>
-						<Tooltip.Positioner side="top">
+						<Tooltip.Positioner side={side}>
 							<Tooltip.Popup>{displayName}</Tooltip.Popup>
 						</Tooltip.Positioner>
 					</Tooltip.Portal>
@@ -153,23 +175,7 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 
 			{!collapsed ? <span className={styles.spacer} /> : null}
 
-			{keepGlobal && inbox !== undefined ? (
-				<IconButton
-					aria-current={inbox.pressed ? "page" : undefined}
-					aria-label={inbox.label}
-					aria-pressed={inbox.pressed}
-					className={styles.icon}
-					data-coding-inbox-entry=""
-					hierarchy="tertiary"
-					onClick={inbox.toggle}
-					title={inbox.tip}
-				>
-					<span className={styles.inbox}>
-						<InboxIcon />
-						{inbox.waiting ? <span aria-hidden="true" className={styles.dot} data-coding-inbox-badge="" /> : null}
-					</span>
-				</IconButton>
-			) : null}
+			{keepGlobal ? inboxButton : null}
 
 			{keepGlobal && settings !== undefined ? (
 				<IconButton

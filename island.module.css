@@ -333,10 +333,24 @@
 			position: relative;
 		}
 
+		/* The ⋯ keeps its place unseen, since its menu opens from there, and shows to the keyboard. */
 		:is([data-coding-item-of="session"] > div:first-child, [data-coding-pinned-item] > div)
 			[class*="_rail_cell"]
-			> [class*="_rail_reveal"] {
-			display: none;
+			> [class*="_rail_reveal"][class] {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		:is([data-coding-item-of="session"] > div:first-child, [data-coding-pinned-item] > div):has(:focus-visible):not(
+				:hover
+			)
+			[class*="_rail_cell"]
+			> [class*="_rail_reveal"][class] {
+			opacity: 1;
+			pointer-events: auto;
 		}
 
 		:is([data-coding-item-of="session"] > div:first-child, [data-coding-pinned-item] > div):is(
@@ -369,6 +383,12 @@
 			inline-size: 14px;
 			block-size: 14px;
 		}
+	}
+
+	/* Roam pales the time once more, too much for its size on the tinted window. */
+	[data-coding-item] [data-coding-session-time],
+	[data-coding-pinned-item] [data-coding-session-time] {
+		color: var(--island-muted);
 	}
 
 	/* A place reads as the heading of the sessions under it. */
@@ -794,6 +814,16 @@
 		inset-inline: auto 6px;
 	}
 
+	/* What stands under a bubble (the question it answers) goes below the time. */
+	[data-transcript-user][data-time]:has(> [class*="message-module_footer"]) {
+		padding-block-end: 0;
+	}
+
+	[data-transcript-user][data-time] > [class*="message-module_footer"] {
+		margin-block-start: 24px;
+		padding-inline: 6px;
+	}
+
 	[data-transcript-user][data-time]
 		[class*="message-module_bubble"]
 		:is(p, li, h1, h2, h3, h4, h5, h6, button, div)::after {
@@ -811,6 +841,12 @@
 	[data-transcript-user] [class*="message-module_body"] {
 		font-size: var(--island-text);
 		line-height: 1.6;
+	}
+
+	/* Markdown in a bubble that is not the message's own text, such as sent review comments. */
+	[data-transcript-user] [class*="markdown-module_root"] {
+		--semantic-typography-primary: 400 var(--island-text) / 1.6 var(--semantic-font-family-ui);
+		font: var(--semantic-typography-primary);
 	}
 
 	[data-transcript-markdown] :is(h1, h2, h3, h4) {

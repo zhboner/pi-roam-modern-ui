@@ -28,6 +28,66 @@ const MODAL_SELECTOR = {
 	coding: '[data-coding-app="desktop"] [class*="_coding_belowTitleRow"] > :not([data-coding-title-row])',
 } as const;
 
+/** What the page behind the card still offers the keyboard. */
+const BEHIND =
+	'[data-coding-app="desktop"] [data-coding-sidebar], [data-coding-splitter], [data-coding-title-row], [data-frame="app"] > header';
+const CLOSE_ID = "island-modal-close";
+/** A dialog or menu open over the card, which then has Escape and the presses outside. */
+const OVER = '[role="dialog"]:not([data-island-modal]), [role="menu"], [data-popup-open]';
+
+/** Makes the page drawn as a card a dialog for the keyboard and assistive technology. Answers what undoes it. */
+function holdDialog(mode: keyof typeof MODAL_SELECTOR): () => void {
+	const opener = document.activeElement;
+	const behind = new Set<Element>();
+	let card: HTMLElement | undefined;
+	const release = () => {
+		for (const name of ["role", "aria-modal", "aria-label", "aria-owns", "tabindex", "data-island-modal"])
+			card?.removeAttribute(name);
+	};
+	// Roam may draw the page after this starts, and another one as the person moves within Settings.
+	const sync = () => {
+		for (const element of document.querySelectorAll(BEHIND)) {
+			if (behind.has(element)) continue;
+			behind.add(element);
+			element.toggleAttribute("inert", true);
+		}
+		const found = document.querySelector<HTMLElement>(MODAL_SELECTOR[mode]) ?? undefined;
+		if (found === undefined) return;
+		if (found !== card) {
+			release();
+			card = found;
+			card.setAttribute("role", "dialog");
+			card.setAttribute("aria-modal", "true");
+			card.setAttribute("aria-owns", CLOSE_ID);
+			card.tabIndex = -1;
+			card.dataset.islandModal = "";
+			const focused = document.activeElement;
+			if (focused === null || focused === document.body || focused.closest("[inert]") !== null)
+				card.focus({ preventScroll: true });
+		}
+		const title = card.querySelector("h1, h2")?.textContent ?? "";
+		if (card.getAttribute("aria-label") !== title) card.setAttribute("aria-label", title);
+	};
+	sync();
+	const observer = new MutationObserver(sync);
+	observer.observe(document.body, { childList: true, subtree: true });
+	return () => {
+		observer.disconnect();
+		release();
+		for (const element of behind) element.removeAttribute("inert");
+		requestAnimationFrame(() => {
+			const focused = document.activeElement;
+			if (focused !== null && focused !== document.body) return;
+			// The Plugins page draws the rail anew, so what opened it may be gone.
+			const back =
+				opener instanceof HTMLElement && opener !== document.body && opener.isConnected
+					? opener
+					: document.querySelector<HTMLElement>("[data-island-foot-settings]");
+			back?.focus({ preventScroll: true });
+		});
+	};
+}
+
 export function ModalPage() {
 	const { t } = useMessages(messages);
 	const narrow = useNarrowViewport();
@@ -68,6 +128,8 @@ export function ModalPage() {
 		};
 	}, [mode]);
 
+	useEffect(() => (mode === undefined ? undefined : holdDialog(mode)), [mode]);
+
 	const close = useCallback(() => {
 		navigate(returnTo.current);
 	}, []);
@@ -76,7 +138,7 @@ export function ModalPage() {
 		if (mode === undefined) return;
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key !== "Escape" || event.defaultPrevented) return;
-			if (document.querySelector('[role="dialog"], [role="menu"], [data-popup-open]') !== null) return;
+			if (document.querySelector(OVER) !== null) return;
 			event.preventDefault();
 			close();
 		};
@@ -84,9 +146,8 @@ export function ModalPage() {
 			if (event.button !== 0 || !(event.target instanceof Element)) return;
 			const modal = document.querySelector(MODAL_SELECTOR[mode]);
 			if (modal === null || modal.contains(event.target)) return;
-			if (event.target.closest('[data-island-modal-close], [role="dialog"], [role="menu"], [data-popup-open]'))
-				return;
-			if (document.querySelector('[role="dialog"], [role="menu"], [data-popup-open]') !== null) return;
+			if (event.target.closest("[data-island-modal-close]") !== null) return;
+			if (document.querySelector(OVER) !== null) return;
 			event.preventDefault();
 			close();
 		};
@@ -110,6 +171,7 @@ export function ModalPage() {
 					aria-label={t("close")}
 					className={styles.close}
 					data-island-modal-close=""
+					id={CLOSE_ID}
 					onClick={close}
 					title={t("close")}
 					type="button"
@@ -151,7 +213,7 @@ function BackgroundRail() {
 	if (coding === undefined || route === undefined) return null;
 	const Coding = coding.component;
 	return (
-		<div aria-hidden="true" className={styles.bgRail} data-island-modal-bg="">
+		<div aria-hidden="true" className={styles.bgRail} data-island-modal-bg="" inert>
 			<Coding {...HOME} route={route} />
 		</div>
 	);

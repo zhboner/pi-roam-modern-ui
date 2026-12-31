@@ -493,4 +493,54 @@
 			padding-inline-end: 0;
 		}
 	}
+
+	/* ---- The Plugins page, beside the cards it shares with Settings ---- */
+
+	[data-chrome-plugins-app] {
+		[class*="_plugins_page_head"]:has(> [class*="_plugins_page_icon"]) {
+			gap: 14px;
+			padding: 0 16px 12px;
+		}
+
+		[class*="_plugins_page_icon"] {
+			flex: none;
+			inline-size: 44px;
+			block-size: 44px;
+			border-radius: 14px;
+			background: var(--island-head-tile, var(--island-rail-active));
+			color: var(--island-accent-text);
+		}
+
+		[data-chrome-plugin-up] {
+			margin-block-end: 10px;
+		}
+
+		/* Words between the cards start where the rows' do. */
+		:is([class*="_plugins_page_root"], [class*="_plugins_page_markdown"], [class*="_plugins_page_lines"]) {
+			padding-inline: 16px;
+		}
+
+		[class*="_plugins_page_apply"] {
+			padding-inline: 0;
+		}
+
+		button[class*="button-module_root"]:not([data-icon-button], [data-chrome-plugin-up]) {
+			padding-inline: 12px;
+			border-radius: 12px;
+			font-size: calc(var(--island-row-font) - 1px);
+		}
+	}
+
+	/* Two lists under one heading are one card. */
+	[data-chrome-plugins-sources] > ul[class*="_rows_list"]:has(+ ul) {
+		padding-block-end: 0;
+		border-end-start-radius: 0;
+		border-end-end-radius: 0;
+	}
+
+	[data-chrome-plugins-sources] > ul[class*="_rows_list"] + ul[class*="_rows_list"] {
+		padding-block-start: 0;
+		border-start-start-radius: 0;
+		border-start-end-radius: 0;
+	}
 }

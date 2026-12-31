@@ -40,6 +40,16 @@
 	color: var(--semantic-color-text-primary);
 }
 
+.close:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+/* The card takes the focus as it opens, for the keyboard to start in it. It is no control. */
+[data-island-modal]:focus {
+	outline: none;
+}
+
 .close:active {
 	scale: 0.94;
 }

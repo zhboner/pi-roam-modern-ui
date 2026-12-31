@@ -112,6 +112,17 @@
 		background: var(--semantic-color-background-fill-ghost-hover);
 	}
 
+	/* A hunk's head is neutral: an accent of green would read as added lines. */
+	[data-vcs-hunk] {
+		background: var(--island-fill);
+		color: var(--island-muted);
+	}
+
+	/* On a phone Roam runs the pane to the screen's edge. Here it lies on a sheet with round corners. */
+	[data-coding-app="phone"] [class*="_vcs_changes"] {
+		padding-inline: 12px;
+	}
+
 	/* The last line's colour stays inside the card's round corners. `clip`, since `hidden` would stop its sticky head. */
 	[data-vcs-file] {
 		overflow: clip;
@@ -152,6 +163,15 @@
 
 	[data-coding-inbox-row]::after {
 		border-radius: inherit;
+	}
+
+	/* ---- Checkboxes: the theme's small radius would make them circles, as radio buttons are ---- */
+
+	[class*="checkbox-module_root"]:not([class*="markdown-module_checkbox"]) {
+		&,
+		&::before {
+			border-radius: 4px;
+		}
 	}
 
 	/* ---- Tabs within a page ---- */

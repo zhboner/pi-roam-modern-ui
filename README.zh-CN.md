@@ -67,7 +67,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 - 你发的消息是彩色气泡，时间放在气泡下面。“复制回答”和“引用”是看得清的按钮。
 - 手机上，长代码可以横向滚动，复制按钮始终够得着。
 - 侧栏里每个项目是一张卡片，文件夹图标有自己的固定颜色。滚动时项目名停在顶部；项目折叠时，里面有未读会话会显示标记。搜索是 New 旁边的圆按钮。
-- 插件页保留侧栏，点开插件时详情显示在列表旁边。窗口较窄时，详情会占用列表的位置。
+- 设置和插件页以居中弹窗打开。手机上仍占满整页，和 Roam 一样。
 - 归档会话后有 8 秒可以撤销。
 - 侧栏平滑收放，发出的消息升到位，按钮按下有反馈。系统开启“减弱动态效果”后只保留淡入淡出。
 - 英文用 Allo，代码用 Maple Mono，中文用 MiSans。字体随插件附带，浏览器只加载页面用到的部分。Allo 没有的字母用 Inter 显示，少数生僻汉字用系统字体显示。
@@ -85,7 +85,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 - `motion.module.css` 是全部动效，也用同样的方式找元素。
 - `archive-notice.tsx` 在侧栏加上归档提示和撤销。它靠菜单项的 `data-coding-action` 认出归档操作。
 - `project-mark.tsx` 给折叠的项目加未读标记，用的是 Roam 为侧栏行提供的注册表。
-- `plugins-beside.tsx` 把侧栏和插件列表放到 Roam 的插件页旁边，两个应用都取自 Roam 的应用注册表。`plugins.module.css` 负责排版。Roam 更新后两个文件都要检查。
+- `modal-page.tsx` 把设置和插件页显示为弹窗，后面衬着侧栏。
 - `rail-slide.tsx` 在侧栏开始滑动时就给每一栏定好最终宽度，文字只换行一次。
 
 ## 开发

@@ -91,6 +91,7 @@
 		background: var(--island-bubble);
 		color: var(--island-bubble-ink);
 		--semantic-color-text-primary: var(--island-bubble-ink);
+		--semantic-color-text-secondary: color-mix(in oklab, var(--island-bubble-ink) 90%, var(--island-bubble));
 	}
 	[data-transcript-user="own"] > [class*="message-module_bubble"] [class*="message-module_info"] {
 		color: var(--island-muted);

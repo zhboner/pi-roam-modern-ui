@@ -197,6 +197,16 @@
 	--semantic-color-background-backdrop: var(--island-scrim);
 	--semantic-dimension-blur-backdrop: 0px;
 
+	/* Added lines in a diff. Roam's own dark green is lost on a green paper. */
+	--semantic-color-background-fill-secondary-positive: light-dark(
+		var(--primitive-color-turquoise-green-60),
+		oklch(0.385 0.08 158)
+	);
+	--semantic-color-background-fill-secondary-positive-active: light-dark(
+		var(--primitive-color-turquoise-green-100),
+		oklch(0.52 0.1 158)
+	);
+
 	--semantic-color-text-primary: var(--island-ink);
 	--semantic-color-text-secondary: var(--island-muted);
 	--semantic-color-text-link: var(--island-accent-text);
