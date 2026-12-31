@@ -1,0 +1,85 @@
+.foot {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 8px 6px 10px 14px;
+}
+
+.foot[data-collapsed] {
+	flex-direction: column;
+	padding: 8px 0 10px;
+}
+
+.spacer {
+	flex: 1;
+}
+
+.mark,
+.collapse {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 30px;
+	block-size: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+	transition:
+		background-color 140ms ease,
+		color 140ms ease;
+}
+
+.mark:hover,
+.collapse:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.icon[class] {
+	inline-size: 30px;
+	block-size: 30px;
+	color: var(--semantic-color-text-secondary);
+}
+
+.icon[class]:hover {
+	color: var(--semantic-color-text-primary);
+}
+
+.collapse > svg,
+.icon > svg {
+	inline-size: 15px;
+	block-size: 15px;
+}
+
+.inbox {
+	position: relative;
+	display: inline-flex;
+}
+
+.dot {
+	position: absolute;
+	inset-block-start: -1px;
+	inset-inline-end: -2px;
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: var(--semantic-color-text-negative);
+}
+
+.layers {
+	inline-size: 15px;
+	block-size: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.layers[data-lit="1"] path:nth-child(n + 2),
+.layers[data-lit="2"] path:nth-child(3) {
+	opacity: 0.32;
+}

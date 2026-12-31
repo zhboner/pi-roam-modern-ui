@@ -16,7 +16,7 @@
 	}
 
 	[data-frame="app"][data-bar="row"] {
-		--row-height: var(--titlebar-area-height, 60px);
+		--row-height: var(--titlebar-area-height, 44px);
 	}
 
 	[data-frame="app"] > header[data-title-bar] {
@@ -25,17 +25,41 @@
 	}
 
 	[data-frame="app"] > header[data-top-bar="row"] {
-		margin-block-start: var(--island-top);
+		margin-block-start: 0;
 	}
 
+	/* On desktop, the top bar and pane tabs sit on the tinted window; only the pane bodies and non-session screens
+	 * float as rounded paper sheets below the 44px top row. */
 	[data-coding-app="desktop"] > main {
-		margin: var(--island-top) 10px 10px 6px;
+		margin: 0;
+		border-radius: 0;
+		background: transparent;
+		overflow: visible;
+	}
+
+	[data-coding-app="desktop"] [data-pane-layout] {
+		padding: 0 10px 10px 6px;
+	}
+
+	[data-coding-app="desktop"]:has(> [data-coding-sidebar][data-collapsed]) [data-pane-layout] {
+		padding-inline-start: 2px;
+	}
+
+	[data-coding-app="desktop"] [data-pane-body] {
 		border-radius: 26px;
 		background: var(--island-paper);
 		overflow: clip;
 	}
 
-	/* The title row's hairline would cut the sheet in two where no tabs fill the row (Settings). */
+	[data-coding-app="desktop"] [class*="_coding_belowTitleRow"] > :not([data-coding-title-row]),
+	[data-coding-app="desktop"] [class*="_coding_main"] > [class*="_coding_inset"] {
+		margin: 0 10px 10px 6px;
+		border-radius: 26px;
+		background: var(--island-paper);
+		overflow: clip;
+	}
+
+	/* The title row's hairline would cut the window in two where no tabs fill the row (Settings). */
 	[data-coding-app] > main [data-coding-title-row] {
 		border-color: transparent;
 	}
@@ -64,19 +88,19 @@
 	/* The bar draws the whole name. All but its first letter shrinks to nothing; the link's label keeps the name. */
 	[data-title-bar]:not([data-top-bar="phone"]) [data-account] > span {
 		display: block;
-		inline-size: 32px;
-		block-size: 32px;
+		inline-size: 26px;
+		block-size: 26px;
 		border-radius: 50%;
 		background: var(--island-accent);
 		color: var(--island-on-accent);
 		font-size: 0;
-		line-height: 32px;
+		line-height: 26px;
 		text-align: center;
 		text-overflow: clip;
 	}
 
 	[data-title-bar]:not([data-top-bar="phone"]) [data-account] > span::first-letter {
-		font-size: 14px;
+		font-size: 11.5px;
 		font-weight: 650;
 		text-transform: uppercase;
 	}
@@ -114,10 +138,19 @@
 		border: 0;
 	}
 
-	/* The room between parts says what belongs together: 16px between sections, 12px between cards, 6px in a card. */
+	/* Align the rail's top actions with the 44px top bar so the list below starts level with the white sheet. */
+	[data-coding-sidebar] {
+		--title-row-block-size: var(--titlebar-area-height, 0px);
+	}
+
+	[data-coding-sidebar] > [class*="_coding_railContent"] {
+		padding-block-start: 0;
+	}
+
+	/* The room between parts says what belongs together: 12px between sections, 10px between projects. */
 	[data-coding-rail],
 	[data-coding-browse] {
-		gap: 16px;
+		gap: 12px;
 	}
 
 	[data-coding-pinned] > div {
@@ -130,32 +163,42 @@
 	}
 
 	[data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
-		padding-inline-start: 24px;
+		padding-inline-start: 14px;
 	}
 
 	[data-coding-rail-actions] {
-		padding-block-start: 8px;
+		align-items: center;
+		block-size: 44px;
+		padding-block: 0;
 	}
 
 	/* New is the rail's one filled action, with Search as a round button beside it. */
 	[data-coding-rail-actions] [data-icon-start][data-hierarchy] {
 		color: var(--semantic-color-text-primary);
+		font-size: 0.78125rem;
 	}
 
 	[data-coding-rail-actions] > div:has(> [data-coding-new]) {
-		border-radius: 20px;
+		border-radius: 15px;
 		background: var(--island-paper);
 		font-weight: 600;
 	}
 
 	[data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]) {
-		min-block-size: 38px;
-		border-radius: 20px;
+		min-block-size: 30px;
+		border-radius: 15px;
+		font-size: 0.78125rem;
+	}
+
+	[data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]) svg {
+		inline-size: 13.5px;
+		block-size: 13.5px;
 	}
 
 	[data-coding-rail-actions]:has(> div > [data-coding-new]):has(> [data-command-menu-button]) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
 		gap: 4px 8px;
 
 		/* Another plugin's action keeps a line of its own. */
@@ -165,7 +208,8 @@
 
 		> [data-command-menu-button] {
 			justify-content: center;
-			inline-size: 38px;
+			inline-size: 30px;
+			block-size: 30px;
 			padding: 0;
 			background: var(--island-card);
 		}
@@ -181,7 +225,8 @@
 
 		@media (width < 48rem) {
 			> [data-command-menu-button] {
-				inline-size: 40px;
+				inline-size: 36px;
+				block-size: 36px;
 			}
 		}
 	}
@@ -192,64 +237,96 @@
 		background: linear-gradient(transparent, var(--island-window));
 	}
 
-	/* ---- The rail's cards: one for each project, one for the pinned sessions, one for those outside a project ---- */
+	/* ---- The rail's list: flat directly on the tinted window, compact typography, unread dot on the far left ---- */
 
 	:is([data-coding-pinned-label], [data-coding-things-label]) {
-		min-block-size: 28px;
-		padding-inline-start: 14px;
-		font-size: 0.8125rem;
+		min-block-size: 22px;
+		padding-inline-start: 12px;
+		font-size: 0.6875rem;
 		font-weight: 600;
 	}
 
-	/* A row's text starts at the same place as New's icon, the card's own 6px included. */
 	[data-coding-pinned] ul,
 	[data-coding-places] > [data-coding-level] > ul > [data-coding-item] {
-		--rail-row-start: 8px;
-		padding-inline: 6px;
-		background: var(--island-card);
-	}
-
-	[data-coding-pinned] ul,
-	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] {
-		padding-block: 6px;
-		border-radius: 20px;
+		--rail-row-start: 12px;
+		padding: 0;
+		border-radius: 0;
+		background: transparent;
 	}
 
 	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"]:not(:first-child) {
-		margin-block-start: 12px;
-	}
-
-	/* What stands outside a project comes first, row after row, and shares one card. */
-	[data-coding-places] > [data-coding-level] > ul > [data-coding-item]:not([data-coding-item-of="place"]) {
-		&:first-child {
-			padding-block-start: 6px;
-			border-start-start-radius: 20px;
-			border-start-end-radius: 20px;
-		}
-
-		&:not(:has(+ [data-coding-item]:not([data-coding-item-of="place"]))) {
-			padding-block-end: 6px;
-			border-end-start-radius: 20px;
-			border-end-end-radius: 20px;
-		}
+		margin-block-start: 10px;
 	}
 
 	[data-coding-item] > div:first-child,
 	[data-coding-pinned-item] > div,
 	[data-coding-archive] li > button {
-		min-block-size: 40px;
-		border-radius: 14px;
+		min-block-size: 36px;
+		border-radius: 11px;
 	}
 
 	@media (width >= 48rem) {
-		[data-coding-item-of="session"] > div:first-child,
-		[data-coding-pinned-item] > div {
-			min-block-size: 34px;
+		[data-coding-item] > div:first-child,
+		[data-coding-pinned-item] > div,
+		[data-coding-archive] li > button {
+			min-block-size: 29px;
+			font-size: 0.78125rem;
+		}
+
+		[data-coding-item] [data-coding-session-time],
+		[data-coding-pinned-item] [data-coding-session-time] {
+			font-size: 0.6875rem;
 		}
 	}
 
 	:is([data-coding-item], [data-coding-pinned-item]) [data-coding-row] {
 		color: var(--semantic-color-text-primary);
+		font-size: inherit;
+	}
+
+	/* On desktop, hovering a session row shows an Archive button in place of the ⋯ menu button (right-click still opens
+	 * the full menu). */
+	@media (hover: hover) and (width >= 48rem) {
+		:is([data-coding-item-of="session"] > div:first-child, [data-coding-pinned-item] > div) [class*="_rail_cell"] {
+			position: relative;
+		}
+
+		:is([data-coding-item-of="session"] > div:first-child, [data-coding-pinned-item] > div)
+			[class*="_rail_cell"]
+			> [class*="_rail_reveal"] {
+			display: none;
+		}
+
+		:is([data-coding-item-of="session"] > div:first-child, [data-coding-pinned-item] > div):is(
+				:hover,
+				:has(:focus-visible)
+			)
+			[class*="_rail_cell"]
+			> :is([data-coding-status], [class*="_rail_meta"]) {
+			visibility: hidden;
+		}
+
+		[data-island-archive][data-icon-button] {
+			position: absolute;
+			z-index: 2;
+			inset-block: 0;
+			inset-inline-end: 0;
+			margin-block: auto;
+			inline-size: 24px;
+			block-size: 24px;
+			border-radius: 7px;
+			color: var(--semantic-color-text-secondary);
+		}
+
+		[data-island-archive][data-icon-button]:hover {
+			background: var(--semantic-color-background-fill-ghost-neutral-hover);
+			color: var(--semantic-color-text-primary);
+		}
+
+		[data-island-archive][data-icon-button] > svg {
+			inline-size: 14px;
+			block-size: 14px;
+		}
 	}
 
 	/* A place reads as the heading of the sessions under it. */
@@ -257,16 +334,21 @@
 		font-weight: 650;
 	}
 
-	/* A project's name stays in sight while its sessions scroll under it, so its fill is solid. */
+	[data-coding-item-of="place"] > div > [data-coding-fold] svg {
+		inline-size: 14px;
+		block-size: 14px;
+	}
+
+	/* A project's name stays in sight while its sessions scroll under it, so its fill matches the tinted window. */
 	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] > div:first-child {
 		position: sticky;
 		inset-block-start: 0;
 		z-index: 2;
-		background: var(--island-card);
+		background: var(--island-window);
 	}
 
 	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] > div:first-child:hover {
-		background: color-mix(in oklab, var(--island-ink) 6%, var(--island-card));
+		background: color-mix(in oklab, var(--island-ink) 6%, var(--island-window));
 	}
 
 	/* A session reached by the keyboard stops below that name. */
@@ -741,50 +823,58 @@
 		color: var(--island-accent-text);
 	}
 
-	/* Copy and Quote as labelled pills. The label is the button's own name, so it comes in the reader's language. */
+	/* Copy and Quote as compact SVG icon buttons, hidden together with the timestamp until hovered. */
 	[data-transcript-answer-foot] {
-		margin-block-start: 12px;
-		gap: 14px;
+		margin-block-start: 6px;
+		gap: 6px;
+		opacity: 0;
+		transition: opacity 150ms ease;
+	}
+
+	[data-transcript-answer]:is(:hover, :focus-within) [data-transcript-answer-foot],
+	[data-transcript-answer-foot]:focus-within {
+		opacity: 1;
+	}
+
+	@media (pointer: coarse) {
+		[data-transcript-answer-foot] {
+			opacity: 1;
+		}
 	}
 
 	[data-transcript-answer-foot] > div {
-		gap: 6px;
+		gap: 2px;
 		margin: 0;
 	}
 
 	[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy] {
 		opacity: 1;
-		display: inline-flex;
-		gap: 0.5em;
-		inline-size: auto;
-		block-size: 2.4em;
-		padding-inline: 1em;
-		border-radius: 1.2em;
-		background: var(--island-fill);
-		color: var(--semantic-color-text-primary);
-		font: 500 var(--island-text-note) / 1 var(--semantic-font-family-ui);
+		display: inline-grid;
+		place-items: center;
+		inline-size: 22px;
+		block-size: 22px;
+		padding: 0;
+		border-radius: 6px;
+		background: transparent;
+		color: var(--semantic-color-text-secondary);
 	}
 
 	[data-transcript-answer-foot] [data-icon-button] svg {
-		inline-size: 1.25em;
-		block-size: 1.25em;
+		inline-size: 12.5px;
+		block-size: 12.5px;
 	}
 
-	/* A finger needs the height, however small the text. */
 	@media (pointer: coarse) {
 		[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy] {
-			min-block-size: 32px;
-			border-radius: 20px;
+			min-block-size: 30px;
+			min-inline-size: 30px;
+			border-radius: 8px;
 		}
 	}
 
 	[data-transcript-answer-foot] > div > [data-icon-button][data-hierarchy]:hover {
-		background: var(--island-fill-active);
-	}
-
-	[data-transcript-answer-foot] [data-icon-button]::after {
-		position: static;
-		content: attr(aria-label) / "";
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+		color: var(--semantic-color-text-primary);
 	}
 
 	[data-transcript-answer-foot] time {
@@ -816,24 +906,30 @@
 		padding-inline-end: 12px;
 	}
 
-	/* ---- The composer: one card, its footer inside ---- */
+	/* ---- The composer: rounded input card, with model pickers & context footer cleanly below it ---- */
 
 	[data-composer] {
-		gap: 0;
-		padding: 6px;
+		gap: 5px;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	[data-composer] [data-composer-field] {
+		padding: 8px 8px 6px 13px;
 		border: 1px solid transparent;
-		border-radius: 24px;
+		border-radius: 18px;
 		background: var(--island-fill);
 	}
 
-	[data-composer]:focus-within {
-		border-color: color-mix(in oklab, var(--island-accent-text) 70%, transparent);
-	}
-
-	[data-composer] [data-composer-field],
 	[data-composer] [data-composer-field]:hover:not([data-disabled]) {
 		border-color: transparent;
-		background: none;
+		background: var(--island-fill);
+	}
+
+	[data-composer] [data-composer-field]:focus-within {
+		border-color: color-mix(in oklab, var(--island-accent-text) 70%, transparent);
 	}
 
 	/* What is written is as large as what it becomes. The scroll area counts its ten rows in the same line. */
@@ -850,16 +946,28 @@
 	}
 
 	[data-composer-attach] {
+		inline-size: 26px;
+		block-size: 26px;
 		border-radius: 50%;
 	}
 
+	[data-composer-attach] svg {
+		inline-size: 13.5px;
+		block-size: 13.5px;
+	}
+
 	[data-composer] :is([data-composer-send], [data-composer-stop]) {
-		inline-size: 38px;
-		block-size: 38px;
+		inline-size: 26px;
+		block-size: 26px;
 		border-radius: 50%;
 		background: var(--island-accent);
 		color: var(--island-on-accent);
 		opacity: 1;
+	}
+
+	[data-composer] :is([data-composer-send], [data-composer-stop]) svg {
+		inline-size: 13.5px;
+		block-size: 13.5px;
 	}
 
 	[data-composer] :is([data-composer-send], [data-composer-stop]):hover:not(:disabled) {
@@ -874,42 +982,8 @@
 	[data-composer] [data-composer-footer] {
 		align-items: center;
 		margin-inline: 0;
-		padding: 2px 8px 4px;
-	}
-
-	/* A narrow composer's footer has one line for all of it, so there it stops growing before its parts meet. */
-	@container (inline-size <= 40rem) {
-		[data-composer-footer] {
-			--island-text-note: clamp(0.625rem, calc(var(--island-text) * 6 / 7), 0.8125rem);
-		}
-	}
-
-	/* With nothing but Attach and Send beside the text, the footer moves up between the two. The composer's other buttons
- * (chat mode, a plugin's) need that room, and so do two pickers on a phone: then it keeps its own line. */
-	[data-composer]:has(
-			[data-composer-attach] + :is([data-composer-send], [data-composer-stop]),
-			[data-composer-attach] + * > :is([data-composer-send], [data-composer-stop])
-		)
-		[data-composer-footer] {
-		position: relative;
-		flex-wrap: nowrap;
-		box-sizing: border-box;
-		block-size: 38px;
-		margin-block-start: -44px;
-		margin-block-end: 6px;
-		margin-inline: 44px 54px;
-		padding: 0;
-		gap: 8px;
-		pointer-events: none;
-	}
-
-	[data-island-footer] > div {
-		flex-wrap: nowrap;
-	}
-
-	[data-composer] [data-composer-footer] > * > * {
-		align-items: center;
-		pointer-events: auto;
+		padding: 0 6px;
+		gap: 6px;
 	}
 
 	[data-island-footer] {
@@ -917,31 +991,41 @@
 	}
 
 	[data-composer-footer] div:has(> [data-providers-picker]) {
-		gap: 6px;
+		gap: 4px;
 	}
 
 	[data-providers-picker="pick"] {
-		padding: 6px 12px;
-		border-radius: 16px;
-		background: var(--island-paper);
-		font-size: var(--island-text-note);
-		font-weight: 600;
+		padding: 2px 6px;
+		border-radius: 7px;
+		background: transparent;
+		color: var(--semantic-color-text-secondary);
+		font-size: 0.6875rem;
+		font-weight: 500;
 		line-height: 1.4;
 	}
 
 	[data-providers-picker="pick"]:hover {
-		background: var(--island-fill-active);
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+		color: var(--semantic-color-text-primary);
 	}
 
-	/* The context as a ring and a share; tokens, cache and cost stay one press away, in its popover. */
+	[data-providers-picker="pick"] svg {
+		inline-size: 10px;
+		block-size: 10px;
+		opacity: 0.6;
+	}
+
+	/* The context as a compact ring and a share; tokens, cache and cost stay one press away, in its popover. */
 	[data-composer] [data-composer-figures] {
 		align-items: center;
-		font: 400 var(--island-text-note) / 1 var(--semantic-font-family-ui);
+		gap: 6px;
+		font: 400 0.6875rem / 1 var(--semantic-font-family-ui);
+		color: var(--semantic-color-text-secondary);
 	}
 
 	[data-island-footer] [data-icon-button] svg {
-		inline-size: calc(var(--island-text-note) * 1.5);
-		block-size: calc(var(--island-text-note) * 1.5);
+		inline-size: 13px;
+		block-size: 13px;
 	}
 
 	[data-composer-figures] [data-figure="cache"] {
@@ -962,8 +1046,8 @@
 	[data-figure="context"] [role="meter"] {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.6em;
-		font: 400 var(--island-text-note) / 1 var(--semantic-font-family-ui);
+		gap: 5px;
+		font: 400 0.6875rem / 1 var(--semantic-font-family-ui);
 	}
 
 	[data-figure="context"] [role="meter"] > * {
@@ -971,8 +1055,8 @@
 	}
 
 	[data-figure="context"] [role="meter"]::before {
-		inline-size: 1.5em;
-		block-size: 1.5em;
+		inline-size: 13.5px;
+		block-size: 13.5px;
 		border-radius: 50%;
 		background: conic-gradient(var(--island-accent-text) var(--island-context, 0%), var(--island-ring) 0);
 		mask: radial-gradient(closest-side, transparent 56%, #000 62%);

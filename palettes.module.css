@@ -96,10 +96,13 @@
 		color: var(--island-muted);
 	}
 	[data-coding-chip][data-active],
-	[data-pane-tab][data-active][data-active],
 	[data-transcript-markdown] :not(pre) > code {
 		background: var(--island-soft);
 		color: var(--island-soft-ink);
+	}
+	[data-pane-tab][data-active][data-active] {
+		background: color-mix(in oklab, var(--island-ink) 7%, transparent);
+		color: var(--island-ink);
 	}
 	[data-pane-tab][data-active] [role="tab"] {
 		color: inherit;

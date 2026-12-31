@@ -8,16 +8,16 @@
 	align-items: center;
 	gap: 4px;
 	min-inline-size: 0;
-	block-size: 48px;
-	padding-inline: 12px;
+	block-size: 44px;
+	padding-inline: 10px;
 }
 
 [data-title-row="up"] .band[data-top-band] {
 	box-sizing: border-box;
-	block-size: var(--title-row-block-size, 48px);
+	block-size: var(--title-row-block-size, 44px);
 	margin-block-start: calc(-1 * var(--title-row-block-size, 0px));
 	padding-inline: 0;
-	padding-left: calc(var(--band-clear-left, 0px) + 12px);
+	padding-left: calc(var(--band-clear-left, 0px) + 10px);
 	padding-right: calc(var(--band-clear-right, 0px) + 8px);
 }
 
@@ -25,12 +25,12 @@
 	display: flex;
 	flex: 0 1 auto;
 	align-items: baseline;
-	gap: 10px;
+	gap: 7px;
 	min-inline-size: 0;
 	margin: 0;
-	padding-inline: 12px;
+	padding-inline: 4px 6px;
 	color: var(--semantic-color-text-primary);
-	font: 700 1.0625rem / 1.5 var(--semantic-font-family-ui);
+	font: 650 0.84375rem / 1.4 var(--semantic-font-family-ui);
 	white-space: nowrap;
 }
 
@@ -43,14 +43,14 @@
 .place {
 	flex: none;
 	color: var(--semantic-color-text-secondary);
-	font-size: 0.875rem;
+	font-size: 0.71875rem;
 	font-weight: 400;
 }
 
 .tabs {
 	display: flex;
 	flex: 0 1 auto;
-	min-inline-size: 80px;
+	min-inline-size: 0;
 	overflow-x: auto;
 	scrollbar-width: none;
 }
@@ -58,38 +58,56 @@
 .list {
 	flex: none;
 	flex-wrap: nowrap;
-	gap: 4px;
+	gap: 2px;
 	border: 0;
 }
 
-/* The built-in tab, drawn as a pill: its frame and the line along its top belong to a square band. */
-.list > [data-pane-tab] {
-	block-size: 32px;
+/* The built-in tab, kept light and subtle on the tinted window. Higher specificity outweighs Pi Roam's `.tabButton:last-child`. */
+.band .list > [data-pane-tab] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	block-size: 24px;
+	min-block-size: 0;
 	min-inline-size: 0;
-	border-radius: 16px;
+	border-radius: 12px;
+	font-size: 0.75rem;
 }
 
-.list > [data-pane-tab]::before {
+.band .list > [data-pane-tab]::before {
 	content: none;
 }
 
-.list > [data-pane-tab]:not([data-active]):hover {
+.band .list > [data-pane-tab]:not([data-active]):hover {
 	background: var(--semantic-color-background-fill-ghost-neutral-hover);
 }
 
-.list > [data-pane-tab][data-active] {
-	background: var(--island-soft);
+.band .list > [data-pane-tab][data-active] {
+	background: color-mix(in oklab, var(--island-ink) 7%, transparent);
 	color: var(--semantic-color-text-secondary);
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .band[data-focused] .list > [data-pane-tab][data-active] {
-	color: var(--island-accent-text);
+	color: var(--semantic-color-text-primary);
 }
 
-.list [role="tab"] {
-	padding-inline: 14px;
+.band .list > [data-pane-tab] > [role="tab"] {
+	display: inline-flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	block-size: 100%;
+	min-block-size: 0;
+	padding-block: 0;
+	padding-inline: 10px;
+	font-size: 0.75rem;
 	font-weight: inherit;
+	line-height: 1;
+}
+
+.band .list > [data-pane-tab] > [role="tab"]:not(:last-child) {
+	padding-inline-end: 4px;
 }
 
 .insert {

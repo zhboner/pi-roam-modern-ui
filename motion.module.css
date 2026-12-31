@@ -24,13 +24,15 @@
 
 	/* Roam draws the composer 40px too high for a frame. It is still clear then. */
 	[data-composer] {
-		transition:
-			opacity 180ms ease-out,
-			border-color 150ms ease-out;
+		transition: opacity 180ms ease-out;
 
 		@starting-style {
 			opacity: 0;
 		}
+	}
+
+	[data-composer] [data-composer-field] {
+		transition: border-color 150ms ease-out;
 	}
 
 	[data-transcript-user="own"] {
@@ -104,8 +106,8 @@
 
 	/* Roam leaves this width to the content, and a transition needs a length. */
 	[data-coding-app="desktop"] > [data-coding-sidebar][data-collapsed] {
-		inline-size: 64px;
-		min-inline-size: 64px;
+		inline-size: 44px;
+		min-inline-size: 44px;
 	}
 
 	/* What is in the rail keeps its width while the rail opens over it, so no name is squeezed. */

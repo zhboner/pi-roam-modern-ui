@@ -3,8 +3,13 @@
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { Components, componentOf, pageHold } from "@earendil-works/pi-roam/v1/web";
-import { messages as chromeMessages } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingRailRows, CodingRailSections, CodingScreenTitle } from "@earendil-works/pi-roam/v1/web/coding";
+import { messages as chromeMessages, TitleBarView } from "@earendil-works/pi-roam/v1/web/chrome";
+import {
+	CodingRailRows,
+	CodingRailSections,
+	CodingScreenTitle,
+	RailFootView,
+} from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneTabBar } from "@earendil-works/pi-roam/v1/web/layout";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
 import { ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
@@ -16,11 +21,14 @@ import { messages } from "./messages.ts";
 import { islandPlugin } from "./plugin.ts";
 import { PluginsBeside } from "./plugins-beside.tsx";
 import { ProjectMark } from "./project-mark.tsx";
+import { IslandRailFoot } from "./rail-foot.tsx";
 import { RailSlide } from "./rail-slide.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
+import { SessionArchive } from "./session-archive.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
 import { TextSize } from "./text-size.ts";
 import { TextSizeHold, TextSizePicker } from "./text-size-view.tsx";
+import { IslandTitleBar } from "./title-bar.tsx";
 import "./misans.module.css";
 import "./theme.module.css";
 import "./island.module.css";
@@ -30,6 +38,8 @@ import "./palettes.module.css";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [
+		componentOf(TitleBarView, IslandTitleBar, { replaces: true }),
+		componentOf(RailFootView, IslandRailFoot, { replaces: true }),
 		componentOf(PaneTabBar, IslandTabBar, { replaces: true }),
 		componentOf(CodingScreenTitle, IslandScreenTitle, { replaces: true }),
 		componentOf(ComposerFooterView, IslandComposerFooter, { replaces: true }),
@@ -43,6 +53,7 @@ export default defineFacet((_host, self) => {
 			component: ArchiveNotice,
 		},
 		{ slot: "body", part: islandPlugin.id("rail-slide"), order: 92, component: RailSlide },
+		{ slot: "body", part: islandPlugin.id("session-archive"), order: 93, component: SessionArchive },
 	]);
 	self.contribute(CodingRailRows, [{ kind: Project.name, mark: ProjectMark }]);
 	pageHold(self, AccentHold);
