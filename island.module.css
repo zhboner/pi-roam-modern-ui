@@ -232,10 +232,10 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
-		gap: 4px 8px;
+		gap: 4px 6px;
 
 		/* Another plugin's action keeps a line of its own. */
-		> :not([data-command-menu-button], :has(> [data-coding-new])) {
+		> :not([data-command-menu-button], [data-island-rail-inbox], :has(> [data-coding-new])) {
 			grid-column: 1 / -1;
 		}
 
@@ -262,6 +262,12 @@
 				block-size: 36px;
 			}
 		}
+	}
+
+	[data-coding-rail-actions]:has(> div > [data-coding-new]):has(> [data-island-rail-inbox]):has(
+			> [data-command-menu-button]
+		) {
+		grid-template-columns: minmax(0, 1fr) auto auto;
 	}
 
 	/* The list fades into the window, which is what lies under it. The fade covers the projects' sticky names too. */

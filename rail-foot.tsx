@@ -1,22 +1,30 @@
-// The coding rail's footer: on desktop, Home, Inbox and Settings live in the top bar's app switcher (title-bar.tsx),
-// so the rail foot stays minimal with just the things-layer switch and the collapse trigger. On phones and shared host
-// bars, it keeps Home, Inbox and Settings so nothing is lost.
+// The coding rail's footer: on desktop, compact icon-only buttons for Things layers, Pi Settings, Profile/Agents,
+// Plugin updates (portaled from TitleBar), and Collapse. On phones and shared host bars, keeps full mobile controls.
 
 import { IconButton, Sidebar, Tooltip } from "@earendil-works/elanor-react";
-import { messages as codingMessages } from "@earendil-works/pi-roam/v1/coding";
+import { PI_WORKSPACE } from "@earendil-works/pi-roam/v1";
+import { CodingApp, messages as codingMessages } from "@earendil-works/pi-roam/v1/coding";
 import {
 	DockToRightIcon,
 	homePath,
 	InboxIcon,
+	PersonIcon,
 	PiMark,
 	SettingsIcon,
 	useLinkHref,
+	useMe,
 	useMessages,
 	useNarrowViewport,
+	usePageView,
+	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
-import { useSharedPhoneBar } from "@earendil-works/pi-roam/v1/web/chrome";
+import { messages as chromeMessages, MeModalRoute, useSharedPhoneBar } from "@earendil-works/pi-roam/v1/web/chrome";
 import type { RailFootModel } from "@earendil-works/pi-roam/v1/web/coding";
+import { useModalRouteHref, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import styles from "./rail-foot.module.css";
+
+const SETTINGS = "~settings";
+const INFO = ["info"] as const;
 
 const TURN = {
 	none: { next: "content", label: "showContent", lit: 1 },
@@ -26,7 +34,9 @@ const TURN = {
 
 export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 	const { t } = useMessages(codingMessages);
+	const { t: chrome } = useMessages(chromeMessages);
 	const href = useLinkHref();
+	const modalHref = useModalRouteHref();
 	const narrow = useNarrowViewport();
 	const sharedPhoneBar = useSharedPhoneBar();
 	const keepGlobal = narrow || sharedPhoneBar;
@@ -34,6 +44,17 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 	const collapsed = frame.kind === "sidebar" && frame.collapsed;
 	const side = collapsed ? "inline-end" : "top";
 	const layer = TURN[things.shown];
+
+	const page = usePageView();
+	const route = useRoute();
+	const pi = useWorkspace(PI_WORKSPACE, INFO);
+	const hasSettings = pi.kind === "ready" && pi.held.data.info.present === true;
+	const settingsActive =
+		(page.kind === "app" && page.app.id === CodingApp && page.piece[0] === SETTINGS) ||
+		(route.kind === "target" && route.face.kind === "settings");
+	const me = useMe();
+	const person = me?.kind === "person";
+	const displayName = person && me.name.trim() !== "" ? me.name : chrome("me");
 
 	return (
 		<div className={styles.foot} data-coding-rail-foot="" data-collapsed={collapsed ? "" : undefined}>
@@ -78,6 +99,51 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 					<Tooltip.Portal>
 						<Tooltip.Positioner side="top">
 							<Tooltip.Popup>{t(layer.label)}</Tooltip.Popup>
+						</Tooltip.Positioner>
+					</Tooltip.Portal>
+				</Tooltip.Root>
+			) : null}
+
+			{!keepGlobal && !collapsed && hasSettings ? (
+				<Tooltip.Root>
+					<Tooltip.Trigger
+						render={
+							<a
+								aria-current={settingsActive ? "page" : undefined}
+								aria-label={t("settings")}
+								className={styles.linkIcon}
+								data-island-foot-settings=""
+								href={href(homePath([SETTINGS], CodingApp))}
+							>
+								<SettingsIcon />
+							</a>
+						}
+					/>
+					<Tooltip.Portal>
+						<Tooltip.Positioner side="top">
+							<Tooltip.Popup>{t("settings")}</Tooltip.Popup>
+						</Tooltip.Positioner>
+					</Tooltip.Portal>
+				</Tooltip.Root>
+			) : null}
+
+			{!keepGlobal && !collapsed && person ? (
+				<Tooltip.Root>
+					<Tooltip.Trigger
+						render={
+							<a
+								aria-label={displayName}
+								className={styles.linkIcon}
+								data-island-foot-account=""
+								href={modalHref(MeModalRoute)}
+							>
+								<PersonIcon />
+							</a>
+						}
+					/>
+					<Tooltip.Portal>
+						<Tooltip.Positioner side="top">
+							<Tooltip.Popup>{displayName}</Tooltip.Popup>
 						</Tooltip.Positioner>
 					</Tooltip.Portal>
 				</Tooltip.Root>

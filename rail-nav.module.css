@@ -1,88 +1,62 @@
-/* Navigation rows directly below "+ New" in the coding rail, matching the compact session rows below them. */
+/* Round Inbox icon button sitting between "+ New" and Search in the rail's top action row. */
 
-.nav {
-	display: flex;
-	flex-direction: column;
-	gap: 1px;
-}
-
-.row {
-	display: flex;
-	align-items: center;
-	gap: var(--semantic-dimension-space-control-gap-large);
-	min-block-size: 36px;
-	padding-inline: 12px;
-	border-radius: 11px;
+.inboxBtn {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	inline-size: 30px;
+	block-size: 30px;
+	border-radius: 50%;
+	background: var(--island-card);
 	color: var(--semantic-color-text-primary);
-	font-size: 0.875rem;
 	text-decoration: none;
 	transition:
-		background-color 140ms ease-out,
-		color 140ms ease-out;
+		background-color 140ms ease,
+		color 140ms ease,
+		scale 160ms var(--island-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-@media (width >= 48rem) {
-	.row {
-		min-block-size: 29px;
-		font-size: 0.78125rem;
-	}
+.inboxBtn:hover {
+	background: var(--island-paper);
 }
 
-.row:hover {
-	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+.inboxBtn:active {
+	scale: 0.94;
 }
 
-.row[aria-current="page"] {
-	background: var(--island-card-active);
-	color: var(--island-soft-ink, var(--island-accent-text));
-	font-weight: 600;
+.inboxBtn[aria-current="page"] {
+	background: var(--island-paper);
+	color: var(--island-accent-text);
 }
 
-.row:focus-visible {
+.inboxBtn:focus-visible {
 	outline: 2px solid var(--semantic-color-focus-ring);
 	outline-offset: -2px;
 }
 
-.icon {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	inline-size: var(--semantic-dimension-size-icon);
-	block-size: var(--semantic-dimension-size-icon);
-	color: var(--semantic-color-text-secondary);
+.inboxBtn > svg {
+	inline-size: 13.5px;
+	block-size: 13.5px;
 }
 
-.row[aria-current="page"] .icon {
-	color: inherit;
+.dot {
+	position: absolute;
+	inset-block-start: 5px;
+	inset-inline-end: 5px;
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: var(--semantic-color-text-negative);
+	box-shadow: 0 0 0 1.5px var(--island-card);
 }
 
-.icon > svg {
-	display: block;
-	inline-size: 14px;
-	block-size: 14px;
-	translate: 0 -1px;
+.inboxBtn:is(:hover, [aria-current="page"]) .dot {
+	box-shadow: 0 0 0 1.5px var(--island-paper);
 }
 
-.label {
-	flex: 1 1 auto;
-	min-inline-size: 0;
-	overflow: hidden;
-	line-height: 1.2;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.badge {
-	flex: none;
-	min-inline-size: 18px;
-	padding-inline: 5px;
-	border-radius: 999px;
-	background: var(--island-accent);
-	color: var(--island-on-accent);
-	font-size: 0.6875rem;
-	font-weight: 600;
-	line-height: 18px;
-	text-align: center;
-	font-variant-numeric: tabular-nums;
+@media (width < 48rem) {
+	.inboxBtn {
+		inline-size: 36px;
+		block-size: 36px;
+	}
 }

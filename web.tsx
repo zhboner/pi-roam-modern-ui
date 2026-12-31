@@ -22,7 +22,7 @@ import { ModalPage } from "./modal-page.tsx";
 import { islandPlugin } from "./plugin.ts";
 import { ProjectMark } from "./project-mark.tsx";
 import { IslandRailFoot } from "./rail-foot.tsx";
-import { RailNav } from "./rail-nav.tsx";
+import { RailInboxButton } from "./rail-nav.tsx";
 import { RailSlide } from "./rail-slide.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { ScrollHide } from "./scroll-hide.ts";
@@ -48,11 +48,11 @@ export default defineFacet((_host, self) => {
 	]);
 	self.contribute(CodingRailSections, [
 		{
-			slot: "body",
-			part: islandPlugin.id("rail-nav"),
-			// Directly under "+ New" and Search, before Pinned and Places.
+			slot: "header",
+			part: islandPlugin.id("rail-inbox"),
+			// Between "+ New" and Search (order 2).
 			order: 1,
-			component: RailNav,
+			component: RailInboxButton,
 		},
 		{
 			slot: "body",
