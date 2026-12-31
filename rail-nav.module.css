@@ -58,14 +58,17 @@
 }
 
 .icon > svg {
+	display: block;
 	inline-size: 14px;
 	block-size: 14px;
+	translate: 0 -1px;
 }
 
 .label {
 	flex: 1 1 auto;
 	min-inline-size: 0;
 	overflow: hidden;
+	line-height: 1.2;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
