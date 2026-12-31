@@ -150,6 +150,11 @@
 		border: 0;
 	}
 
+	/* Zero out Elanor's Sidebar.Footer wrapper padding so .foot's own 16px bottom offset aligns with the right composer footer. */
+	[data-coding-sidebar] > :has(> [data-coding-rail-foot]) {
+		padding: 0;
+	}
+
 	/* Align the rail's top actions with the 44px top bar so the list below starts level with the white sheet. */
 	[data-coding-sidebar] {
 		--title-row-block-size: var(--titlebar-area-height, 0px);
@@ -991,10 +996,16 @@
 		color: var(--semantic-color-text-secondary);
 	}
 
+	/* Keep the composer's bottom padding aligned with the left rail foot (sheet 10px + dock 6px + half of 28px = 30px). */
+	[data-coding-app="desktop"] [data-main-foot] {
+		padding-block-end: 6px;
+	}
+
 	[data-composer] [data-composer-footer] {
 		align-items: center;
+		min-block-size: 28px;
 		margin-inline: 0;
-		padding: 0 6px;
+		padding: 0 7px;
 		gap: 6px;
 	}
 

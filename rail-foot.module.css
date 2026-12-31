@@ -2,12 +2,15 @@
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	padding: 8px 6px 10px 14px;
+	box-sizing: content-box;
+	block-size: 28px;
+	padding: 0 6px 16px 14px;
 }
 
 .foot[data-collapsed] {
 	flex-direction: column;
-	padding: 8px 0 10px;
+	block-size: auto;
+	padding: 8px 0 16px;
 }
 
 .spacer {
@@ -19,11 +22,11 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	inline-size: 30px;
-	block-size: 30px;
+	inline-size: 28px;
+	block-size: 28px;
 	padding: 0;
 	border: 0;
-	border-radius: 10px;
+	border-radius: 9px;
 	background: transparent;
 	color: var(--semantic-color-text-secondary);
 	cursor: pointer;
@@ -39,8 +42,8 @@
 }
 
 .icon[class] {
-	inline-size: 30px;
-	block-size: 30px;
+	inline-size: 28px;
+	block-size: 28px;
 	color: var(--semantic-color-text-secondary);
 }
 
