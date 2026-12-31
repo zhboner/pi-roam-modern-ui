@@ -1,0 +1,101 @@
+// Presents Pi Settings and Plugins pages as a centered floating modal dialog on desktop (showing only the main body,
+// with a dimmed backdrop, a top-right close button, and Escape / backdrop-click to return to the previous page).
+
+import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
+import { homePath, navigate, useMessages, useNarrowViewport, usePageView } from "@earendil-works/pi-roam/v1/web";
+import { PluginsApp } from "@earendil-works/pi-roam/v1/web/chrome";
+import { useDrawnPage, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { messages } from "./messages.ts";
+import styles from "./modal-page.module.css";
+
+const SETTINGS = "~settings";
+
+export function ModalPage() {
+	const { t } = useMessages(messages);
+	const narrow = useNarrowViewport();
+	const page = useDrawnPage(usePageView());
+	const route = useRoute();
+
+	const isPlugins = page.kind === "app" && page.app.id === PluginsApp;
+	const isCodingSettings = page.kind === "app" && page.app.id === CodingApp && page.piece[0] === SETTINGS;
+	const isStandaloneSettings = route.kind === "target" && route.face.kind === "settings";
+
+	const mode: "standalone" | "coding" | undefined = narrow
+		? undefined
+		: isCodingSettings
+			? "coding"
+			: isPlugins || isStandaloneSettings
+				? "standalone"
+				: undefined;
+
+	const returnTo = useRef<string>(homePath([], CodingApp));
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: update return URL whenever the active page changes.
+	useEffect(() => {
+		if (mode !== undefined) return;
+		const asked = new URLSearchParams(window.location.search);
+		asked.delete("modal");
+		const qs = asked.toString();
+		returnTo.current = qs === "" ? window.location.pathname : `${window.location.pathname}?${qs}`;
+	}, [mode, page]);
+
+	useLayoutEffect(() => {
+		if (mode === undefined) {
+			delete document.documentElement.dataset.islandModalPage;
+			return;
+		}
+		document.documentElement.dataset.islandModalPage = mode;
+		return () => {
+			delete document.documentElement.dataset.islandModalPage;
+		};
+	}, [mode]);
+
+	const close = useCallback(() => {
+		navigate(returnTo.current);
+	}, []);
+
+	useEffect(() => {
+		if (mode === undefined) return;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key !== "Escape" || event.defaultPrevented) return;
+			// Let any nested dialog, menu, or popover close first.
+			if (document.querySelector('[role="dialog"], [role="menu"], [data-popup-open]') !== null) return;
+			event.preventDefault();
+			close();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [mode, close]);
+
+	if (mode === undefined) return null;
+
+	return createPortal(
+		<>
+			<div aria-hidden="true" className={styles.backdrop} data-island-modal-backdrop="" onClick={close} />
+			<button
+				aria-label={t("close")}
+				className={styles.close}
+				data-island-modal-close=""
+				onClick={close}
+				title={t("close")}
+				type="button"
+			>
+				<svg
+					aria-hidden="true"
+					fill="none"
+					height="15"
+					stroke="currentColor"
+					strokeLinecap="round"
+					strokeWidth="2"
+					viewBox="0 0 24 24"
+					width="15"
+				>
+					<path d="M18 6 6 18M6 6l12 12" />
+				</svg>
+			</button>
+		</>,
+		document.body,
+	);
+}

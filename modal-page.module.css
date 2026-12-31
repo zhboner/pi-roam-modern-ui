@@ -1,0 +1,112 @@
+/* Presents Pi Settings and Plugins pages as a centered floating modal card on desktop, showing only the main body
+ * over a dimmed backdrop. */
+
+.backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 30;
+	background: light-dark(rgb(20 24 18 / 0.22), rgb(0 0 0 / 0.54));
+	backdrop-filter: blur(3px);
+	animation: modal-fade 160ms ease-out;
+}
+
+.close {
+	position: fixed;
+	z-index: 32;
+	inset-block-start: calc(50dvh - min(42dvh, 380px) + 14px);
+	inset-inline-end: calc(50vw - min(430px, calc(50vw - 24px)) + 14px);
+	display: inline-grid;
+	place-items: center;
+	inline-size: 30px;
+	block-size: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--island-fill);
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+	transition:
+		background-color 140ms ease,
+		color 140ms ease,
+		scale 160ms var(--island-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.close:hover {
+	background: var(--island-fill-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.close:active {
+	scale: 0.94;
+}
+
+@media (width >= 48rem) {
+	:root[data-island-modal-page="standalone"] [data-frame="app"] > header[data-title-bar] {
+		display: none;
+	}
+
+	:root[data-island-modal-page="standalone"] [data-frame="app"][data-area="main"] > main {
+		position: fixed;
+		z-index: 31;
+		inset: 0;
+		margin: auto;
+		inline-size: min(860px, calc(100vw - 48px));
+		block-size: min(84dvh, 760px);
+		max-inline-size: none;
+		padding: 18px 24px 28px;
+		border: 1px solid var(--island-line);
+		border-radius: 24px;
+		background: var(--island-paper);
+		box-shadow: var(--island-shadow);
+		overflow: auto;
+		animation: modal-pop 180ms var(--island-ease, cubic-bezier(0.22, 1, 0.36, 1));
+	}
+
+	:root[data-island-modal-page="coding"]
+		[data-coding-app="desktop"]
+		[class*="_coding_belowTitleRow"]
+		> :not([data-coding-title-row]) {
+		position: fixed;
+		z-index: 31;
+		inset: 0;
+		margin: auto;
+		inline-size: min(860px, calc(100vw - 48px));
+		block-size: min(84dvh, 760px);
+		padding: 18px 24px 28px;
+		border: 1px solid var(--island-line);
+		border-radius: 24px;
+		background: var(--island-paper);
+		box-shadow: var(--island-shadow);
+		overflow: auto;
+		animation: modal-pop 180ms var(--island-ease, cubic-bezier(0.22, 1, 0.36, 1));
+	}
+
+	/* Keep the modal header clear of the top-right close button. */
+	:root[data-island-modal-page] :is([data-things-head], [class*="_plugins_page_head"]) {
+		padding-inline-end: 44px;
+	}
+}
+
+@keyframes modal-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes modal-pop {
+	from {
+		opacity: 0;
+		scale: 0.98;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.backdrop,
+	:root[data-island-modal-page="standalone"] [data-frame="app"][data-area="main"] > main,
+	:root[data-island-modal-page="coding"]
+		[data-coding-app="desktop"]
+		[class*="_coding_belowTitleRow"]
+		> :not([data-coding-title-row]) {
+		animation: none;
+	}
+}

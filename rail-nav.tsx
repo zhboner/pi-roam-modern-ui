@@ -23,6 +23,7 @@ import { messages } from "./messages.ts";
 import styles from "./rail-nav.module.css";
 
 const INBOX = "~inbox";
+const SETTINGS = "~settings";
 const INFO = ["info"] as const;
 const REVISION = ["revision"] as const;
 
@@ -30,6 +31,7 @@ function useGlobalPlace(): "inbox" | "settings" | undefined {
 	const page = usePageView();
 	const route = useRoute();
 	if (page.kind === "app" && page.app.id === CodingApp && page.piece[0] === INBOX) return "inbox";
+	if (page.kind === "app" && page.app.id === CodingApp && page.piece[0] === SETTINGS) return "settings";
 	return route.kind === "target" && route.face.kind === "settings" ? "settings" : undefined;
 }
 
@@ -97,7 +99,7 @@ export function RailNav() {
 					aria-current={now === "settings" ? "page" : undefined}
 					className={styles.row}
 					data-island-global="settings"
-					href={href(`/w/${info.workspace}/settings`)}
+					href={href(homePath([SETTINGS], CodingApp))}
 				>
 					<span aria-hidden="true" className={styles.icon}>
 						<SettingsIcon />

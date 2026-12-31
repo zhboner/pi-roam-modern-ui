@@ -18,8 +18,8 @@ import { AccentHold, AccentPicker } from "./accent-view.tsx";
 import { ArchiveNotice } from "./archive-notice.tsx";
 import { IslandComposerFooter } from "./composer-footer.tsx";
 import { messages } from "./messages.ts";
+import { ModalPage } from "./modal-page.tsx";
 import { islandPlugin } from "./plugin.ts";
-import { PluginsBeside } from "./plugins-beside.tsx";
 import { ProjectMark } from "./project-mark.tsx";
 import { IslandRailFoot } from "./rail-foot.tsx";
 import { RailNav } from "./rail-nav.tsx";
@@ -67,7 +67,7 @@ export default defineFacet((_host, self) => {
 	self.contribute(CodingRailRows, [{ kind: Project.name, mark: ProjectMark }]);
 	pageHold(self, AccentHold);
 	pageHold(self, TextSizeHold);
-	pageHold(self, PluginsBeside);
+	pageHold(self, ModalPage);
 	pageHold(self, ScrollHide);
 	preferenceView(self, {
 		preference: Accent,
