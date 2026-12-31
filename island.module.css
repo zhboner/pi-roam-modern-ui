@@ -165,8 +165,11 @@
 		padding-block-start: 0;
 	}
 
-	/* The room between parts says what belongs together: 12px between sections, 10px between projects. */
-	[data-coding-rail],
+	/* Zero gap between the 44px top actions and the list so the list starts level with the white sheet at y = 44px. */
+	[data-coding-rail] {
+		gap: 0;
+	}
+
 	[data-coding-browse] {
 		gap: 12px;
 	}
