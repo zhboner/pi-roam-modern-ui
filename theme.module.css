@@ -120,6 +120,7 @@
 	--island-code-string: light-dark(oklch(0.45 0.11 150), oklch(0.83 0.12 150));
 	--island-code-number: light-dark(oklch(0.48 0.15 10), oklch(0.8 0.11 10));
 
+	--island-scrim: light-dark(rgb(20 24 18 / 0.24), rgb(0 0 0 / 0.56));
 	--island-shadow:
 		0 2px 6px light-dark(oklch(0.3 0.03 var(--island-hue) / 0.08), oklch(0.1 0.01 var(--island-hue) / 0.4)), 0 12px
 		32px light-dark(oklch(0.3 0.03 var(--island-hue) / 0.14), oklch(0.1 0.01 var(--island-hue) / 0.5));
@@ -188,8 +189,13 @@
 		var(--island-accent) 17%,
 		transparent
 	);
-	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in oklab, var(--island-ink) 6%, transparent);
-	--semantic-color-background-fill-ghost-neutral-active: color-mix(in oklab, var(--island-ink) 10%, transparent);
+	/* Roam colours some rows by the accent (menus) and some by grey (search, files, the Inbox). Here all are the accent's. */
+	--semantic-color-background-fill-ghost-neutral-hover: var(--semantic-color-background-fill-ghost-hover);
+	--semantic-color-background-fill-ghost-neutral-active: var(--semantic-color-background-fill-ghost-active);
+
+	/* One scrim behind every dialog, the same as behind the Settings card (modal-page.module.css). */
+	--semantic-color-background-backdrop: var(--island-scrim);
+	--semantic-dimension-blur-backdrop: 0px;
 
 	--semantic-color-text-primary: var(--island-ink);
 	--semantic-color-text-secondary: var(--island-muted);
@@ -208,6 +214,17 @@
 	--semantic-color-text-code-type: var(--island-code-type);
 	--semantic-color-text-code-string: var(--island-code-string);
 	--semantic-color-text-code-number: var(--island-code-number);
+}
+
+/* Under a mouse Roam's interface text is the size of the menus' and the conversation's. A touch screen keeps Roam's 16px:
+ * Safari zooms the page in on a field with smaller text. */
+@media not (pointer: coarse) {
+	:root:root:root {
+		--semantic-typography-ui-primary-font-size: 0.875rem;
+		--semantic-typography-ui-label-font-size: 0.875rem;
+		--semantic-typography-ui-secondary-font-size: 0.8125rem;
+		--semantic-typography-ui-search-dialog-input-font-size: 1rem;
+	}
 }
 
 /* Only the accent's fill turns light. A red, green or yellow button keeps its dark fill and the white on it. */

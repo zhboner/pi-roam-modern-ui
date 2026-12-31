@@ -68,7 +68,7 @@
 		background: var(--island-paper);
 		box-shadow:
 			var(--island-shadow),
-			0 0 0 100vmax light-dark(rgb(20 24 18 / 0.24), rgb(0 0 0 / 0.56));
+			0 0 0 100vmax var(--island-scrim);
 		overflow: auto;
 		animation: modal-pop 180ms var(--island-ease, cubic-bezier(0.22, 1, 0.36, 1));
 	}

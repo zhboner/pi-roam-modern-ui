@@ -1,9 +1,10 @@
-/* The settings: a place's or a thing's Settings page, and the person's own dialog (Profile, Preferences and the rest).
- * Both are lists of Roam's rows. Each group becomes a card without hairlines. Names lead; icons, values and arrows step
- * back. As in island.module.css, rules find their parts by `data-` attributes and the readable part of class names. */
+/* The settings: a place's or a thing's Settings page, the person's own dialog (Profile, Preferences and the rest), and
+ * the dialog that makes a thing. All are lists of Roam's rows. Each group becomes a card without hairlines. Names lead;
+ * icons, values and arrows step back. As in island.module.css, rules find their parts by `data-` attributes and the
+ * readable part of class names. */
 
 :root {
-	:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
+	:is([data-things-settings], [data-me], [data-chrome-plugins-app], [data-things-make-step]) {
 		--island-card: light-dark(
 			color-mix(in oklab, var(--island-window) var(--island-card-tint, 32%), var(--island-paper)),
 			color-mix(in oklab, var(--island-fill) 80%, var(--island-paper))
@@ -25,7 +26,7 @@
 	}
 
 	@media (width < 48rem) {
-		:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
+		:is([data-things-settings], [data-me], [data-chrome-plugins-app], [data-things-make-step]) {
 			--island-row-size: 52px;
 			--island-row-font: 16px;
 			--island-note-font: 14px;
@@ -40,14 +41,14 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
+		:is([data-things-settings], [data-me], [data-chrome-plugins-app], [data-things-make-step]) {
 			--island-lean: 0px;
 		}
 	}
 
 	/* ---- A group: its heading, and its rows on a card ---- */
 
-	:is([data-things-settings], [data-me], [data-chrome-plugins-app]) {
+	:is([data-things-settings], [data-me], [data-chrome-plugins-app], [data-things-make-step]) {
 		h3[class*="_rows_heading"] {
 			padding-block: 28px 8px;
 			padding-inline: 16px;
@@ -138,7 +139,7 @@
 	}
 
 	@media (hover: hover) {
-		:is([data-things-settings], [data-me], [data-chrome-plugins-app])
+		:is([data-things-settings], [data-me], [data-chrome-plugins-app], [data-things-make-step])
 			[class*="_rows_row"]:is(button:enabled, a):hover {
 			&:not(:active) {
 				background: var(--island-row-hover);

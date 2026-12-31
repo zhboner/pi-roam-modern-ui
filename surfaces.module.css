@@ -1,0 +1,169 @@
+/* What Roam's pages share: the dialogs that open over them and the rows of their lists. Search, the pickers, Files,
+ * Terminals, Changes and the Inbox each bring their own; this file gives them one look, that of the menus and the rail.
+ * Colours and text sizes are the tokens' (theme.module.css). Only shape and spacing are here. A new list needs a line
+ * here only if it does not build on the parts below. */
+
+:root {
+	/* ---- Dialogs ---- */
+
+	:is([class*="modal-module_popup"], [class*="search-dialog-module_popup"]) {
+		border-color: var(--island-line);
+		border-radius: var(--semantic-dimension-radius-large);
+	}
+
+	:is([class*="tooltip-module_popup"], [class*="navigation-menu-module_popup"]) {
+		border-color: var(--island-line);
+	}
+
+	/* The rows above it are a card (settings.module.css), which already ends them. */
+	[data-things-make-step] > [class*="_make_step_foot"] {
+		border-block-start-color: transparent;
+	}
+
+	/* ---- The row being shown, in every list: the rail's colours ---- */
+
+	:is(
+			[class*="side-navigation-module_link"][aria-current="page"]:not([data-coding-row]),
+			[class*="_vcs_treeRow"][aria-current="true"],
+			[class*="_vcs_revision"][data-picked],
+			[class*="_rows_row"][data-current]
+		) {
+		border-radius: var(--semantic-dimension-radius-small);
+		background: var(--island-card-active);
+		color: var(--island-soft-ink, var(--island-accent-text));
+	}
+
+	/* The tree draws its fill itself, inset by the row's depth. */
+	[class*="file-tree-module_item"][data-current] {
+		--semantic-color-background-fill-ghost-neutral-active: var(--island-card-active);
+		color: var(--island-soft-ink, var(--island-accent-text));
+	}
+
+	/* ---- Search and the pickers in its dialog ---- */
+
+	[class*="search-dialog-module_result_"][data-highlighted],
+	[data-command-row][data-highlighted] {
+		background: var(--semantic-color-background-fill-ghost-hover);
+	}
+
+	/* A phone's rows stay as tall as a finger needs. */
+	@media (width >= 48rem) {
+		[class*="search-dialog-module_list"] {
+			gap: 6px;
+			padding: 6px;
+		}
+
+		[data-command-group] {
+			gap: 1px;
+		}
+
+		[class*="search-dialog-module_result_"] {
+			padding: 6px 16px;
+		}
+
+		[data-command-row] {
+			min-block-size: 34px;
+		}
+
+		[class*="search-dialog-module_popup"] [class*="_menu_parts_heading"] {
+			padding: 6px 16px 4px;
+			font-size: 0.75rem;
+		}
+
+		[class*="search-dialog-module_popup"] [class*="_menu_parts_icon"] {
+			inline-size: 16px;
+			block-size: 16px;
+		}
+	}
+
+	[data-command-row][data-highlighted] > [class*="_menu_parts_icon"] {
+		color: var(--island-accent-text);
+	}
+
+	/* ---- Files and Terminals ---- */
+
+	/* The variables, because the tree also draws its guides by them. */
+	@media not (pointer: coarse) {
+		[class*="file-tree-module_root"] {
+			--semantic-dimension-space-gap-x-small: 1px;
+		}
+
+		/* A folder's ⋯ is taller than its line. It must not make the row taller than a file's. */
+		[class*="file-tree-module_item"] > [data-icon-button] {
+			margin-block: -4px;
+		}
+	}
+
+	[class*="file-tree-module_icons"] {
+		color: var(--semantic-color-icon-secondary);
+	}
+
+	[class*="file-tree-module_item"][data-current] [class*="file-tree-module_icons"] {
+		color: inherit;
+	}
+
+	/* ---- Changes ---- */
+
+	:is(
+			[class*="_vcs_treeRow"]:not([aria-current="true"]),
+			[class*="_vcs_revision"]:not([class*="_vcs_revisionTitle"], [class*="_vcs_revisionMeta"], [data-picked]),
+			[class*="_vcs_navigatorBar"]
+		):hover {
+		background: var(--semantic-color-background-fill-ghost-hover);
+	}
+
+	/* The last line's colour stays inside the card's round corners. `clip`, since `hidden` would stop its sticky head. */
+	[data-vcs-file] {
+		overflow: clip;
+	}
+
+	[class*="_vcs_"] input[type="checkbox"] {
+		accent-color: var(--island-accent-text);
+	}
+
+	/* ---- The Inbox: each request a card, without lines between them ---- */
+
+	[data-coding-inbox-list] > ul {
+		display: grid;
+		gap: 8px;
+		border: 0;
+	}
+
+	[data-coding-inbox-item] {
+		padding: 12px 14px;
+		border: 0;
+		border-radius: var(--semantic-dimension-radius-medium);
+		background: var(--island-fill);
+	}
+
+	@media (hover: hover) {
+		[data-coding-inbox-item]:has([data-coding-inbox-row]):hover {
+			background: var(--island-soft);
+		}
+	}
+
+	[data-coding-inbox-item]:has([data-coding-inbox-row]:is([aria-current="true"], :active)) {
+		background: var(--island-card-active);
+	}
+
+	[data-coding-inbox-icon] {
+		background: var(--island-paper);
+	}
+
+	[data-coding-inbox-row]::after {
+		border-radius: inherit;
+	}
+
+	/* ---- Tabs within a page ---- */
+
+	[class*="tabs-module_indicator"] {
+		background: var(--island-accent-text);
+	}
+
+	/* ---- A pane with nothing in it ---- */
+
+	[data-pane-body] [class*="empty-state-module_title"] {
+		font-size: 1.125rem;
+		line-height: 1.5;
+	}
+}

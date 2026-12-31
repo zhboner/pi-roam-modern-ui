@@ -86,6 +86,8 @@ Settings are grouped into cards, with icons in the accent colour.
 - `island.module.css` lays out the window and its parts. It finds them by `data-` attributes and Elanor class names,
   which Roam does not promise to keep. After a Roam update, check this file first: a selector that no longer matches
   leaves Roam's own look in that place.
+- `surfaces.module.css` gives the dialogs and lists Roam's pages share one shape: search and the pickers, Files, Terminals,
+  Changes and the Inbox. Fix a list or dialog that looks out of place there, not page by page.
 - `settings.module.css` styles the Settings pages and the person's own dialog. It finds its parts the same way, so check it
   after a Roam update too.
 - `motion.module.css` holds the movement, and finds its parts the same way too.
