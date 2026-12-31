@@ -187,6 +187,7 @@
 	[data-coding-rail-actions] {
 		align-items: center;
 		block-size: 44px;
+		margin-inline-start: 12px;
 		padding-block: 0;
 	}
 
@@ -210,7 +211,7 @@
 
 	[data-coding-rail-actions] [data-coding-new] {
 		padding-inline-start: 12px;
-		gap: var(--semantic-dimension-space-control-gap-large);
+		gap: 6px;
 	}
 
 	[data-coding-rail-actions] [data-coding-new] > [class*="button-module_icon"] {
