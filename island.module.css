@@ -208,6 +208,20 @@
 		font-size: 0.78125rem;
 	}
 
+	[data-coding-rail-actions] [data-coding-new] {
+		padding-inline-start: 12px;
+		gap: var(--semantic-dimension-space-control-gap-large);
+	}
+
+	[data-coding-rail-actions] [data-coding-new] > [class*="button-module_icon"] {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		inline-size: var(--semantic-dimension-size-icon);
+		block-size: var(--semantic-dimension-size-icon);
+	}
+
 	[data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]) svg {
 		inline-size: 13.5px;
 		block-size: 13.5px;
