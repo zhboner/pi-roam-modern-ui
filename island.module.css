@@ -1128,8 +1128,7 @@
 	}
 
 	[data-subagents-list] [class*="_subagents_trayTitle"] {
-		padding: 2px var(--subagents-line) 8px;
-		border-block-end: 1px solid var(--island-line);
+		padding: 2px var(--subagents-line) 6px;
 		color: var(--semantic-color-text-primary);
 		font-size: 0.8125rem;
 		font-weight: 650;
