@@ -249,11 +249,10 @@
 :root {
 	--semantic-color-surface-primary: var(--semantic-color-background-canvas);
 	--semantic-color-surface-secondary: var(--semantic-color-background-fill-secondary);
-	--semantic-color-background-surface-primary: var(--semantic-color-background-canvas);
 	--semantic-color-accent-primary: var(--island-accent-text);
 	--semantic-color-text-tertiary: var(--semantic-color-text-secondary);
-	--semantic-color-border-neutral-subtle: var(--semantic-color-border-secondary);
-	--semantic-color-border-neutral-strong: var(--semantic-color-border-primary);
+	--semantic-color-border-focus: var(--semantic-color-focus-ring);
+	--semantic-color-text-error: var(--semantic-color-text-negative);
 	--primitive-font-family-monospace: var(--semantic-font-family-code);
 }
 
