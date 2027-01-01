@@ -1,0 +1,78 @@
+.slot {
+	display: contents;
+}
+
+/* As large as the button for the work location beside it. Its content is a copy of Roam's, which reads the height. */
+.share {
+	--share-height: 13.5px;
+
+	display: inline-flex;
+	flex: 0 1 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	box-sizing: border-box;
+	min-inline-size: 24px;
+	max-inline-size: 12rem;
+	block-size: 24px;
+	padding: 0 4px;
+	border: 0;
+	border-radius: 7px;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: 400 0.75rem / 1 var(--semantic-font-family-ui);
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 140ms ease,
+		color 140ms ease;
+}
+
+.share[hidden] {
+	display: none;
+}
+
+.share:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.share:active {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.share:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+
+.share [data-coding-here-glyph] {
+	flex: none;
+	color: inherit;
+}
+
+@media (width < 48rem) {
+	.share {
+		max-inline-size: 7rem;
+	}
+}
+
+/* ---- The line above the composer, while the footer has Share ---- */
+
+:root [data-main-foot]:has([data-island-share]) {
+	button[data-coding-here] {
+		display: none;
+	}
+
+	/* Nothing else in it: no line, and no room kept for one. */
+	> [class*="_dockLine"]:not(:has([data-subagents-bar], [class*="_elevatedButton"])) {
+		display: none;
+	}
+}
+
+:root
+	[class*="_coding_conversation"]:has([data-island-share]):not(
+		:has([data-subagents-bar], [class*="_dockLine"] [class*="_elevatedButton"])
+	) {
+	--transcript-dock-overlap: 0px;
+}

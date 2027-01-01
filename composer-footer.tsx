@@ -1,8 +1,9 @@
-// The composer's footer: the built-in row, its context meter redrawn as a ring (island.module.css). The page offers
-// the figure only as a drawn meter, so the ring's share is read from the meter.
+// The composer's footer: the built-in row, with Share before the work location (share-button.tsx) and the context meter
+// redrawn as a ring (island.module.css). The page offers the figure only as a drawn meter, so the ring's share is read from the meter.
 
 import type { ComposerFooterViewProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useLayoutEffect, useRef } from "react";
+import { ShareButton } from "./share-button.tsx";
 
 export function IslandComposerFooter({ BuiltIn, ...parts }: ComposerFooterViewProps) {
 	const row = useRef<HTMLSpanElement>(null);
@@ -20,7 +21,16 @@ export function IslandComposerFooter({ BuiltIn, ...parts }: ComposerFooterViewPr
 	}, []);
 	return (
 		<span data-island-footer="" ref={row}>
-			<BuiltIn {...parts} BuiltIn={BuiltIn} />
+			<BuiltIn
+				{...parts}
+				BuiltIn={BuiltIn}
+				location={
+					<>
+						<ShareButton />
+						{parts.location}
+					</>
+				}
+			/>
 		</span>
 	);
 }
