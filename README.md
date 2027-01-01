@@ -104,6 +104,10 @@ Settings are grouped into cards, with icons in the accent colour.
 - `third-party.module.css` fits other people's plugins to the theme, one block per plugin: Browser, Quote, and rcarmo's
   Office, Scheduler and icons. Check a plugin's block after you update it. Token names that plugins use but Roam does not
   have are mapped at the end of the tokens in `theme.module.css`.
+- `npm run check:plugins` finds where the plugins of the Pi on this machine leave the theme: token names Roam does not
+  have, colours and sizes written out, controls drawn by hand, and rules of `third-party.module.css` that no longer find
+  their plugin. Run it after you install or update a plugin. It shows what is new since `npm run check:plugins -- --accept`;
+  `-- --all` shows everything, and `-- <name>` checks one plugin, also one that is off. It changes no plugin.
 - `markdown.module.css` sets rendered Markdown outside the conversation: files, documents, plugin texts and comments on
   changes. Its sizes and spacing follow [Minimal](https://github.com/kepano/obsidian-minimal) for Obsidian.
 - `settings.module.css` styles the Settings pages and the person's own dialog. It finds its parts the same way, so check it
