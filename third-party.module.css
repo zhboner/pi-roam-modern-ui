@@ -15,6 +15,127 @@
 	--pmw-violet: currentColor;
 	--pmw-claw: currentColor;
 
+	/* ---- rolandk.quote: round buttons and a field without an edge. roam.artifact's comment card follows these looks ---- */
+
+	[data-annotation-popup] {
+		inline-size: min(410px, 100vw - 16px);
+		padding: 10px 12px 12px;
+		border-color: var(--island-line);
+		border-radius: var(--semantic-dimension-radius-medium);
+		background: var(--semantic-color-background-surface);
+		box-shadow: var(--semantic-shadow-popup);
+	}
+
+	[data-annotation-popup] blockquote {
+		margin: 8px 2px 10px;
+		font-size: var(--semantic-typography-ui-tertiary-font-size);
+		line-height: 1.5;
+	}
+
+	:is([data-annotation-popup] blockquote, [data-annotation-unsaved], [data-annotation-review] small) {
+		border-inline-start-color: var(--island-accent);
+	}
+
+	[data-annotation-popup] input[type="checkbox"] {
+		accent-color: var(--island-accent-text);
+	}
+
+	[data-annotation-toolbar] {
+		gap: 2px;
+	}
+
+	:is([data-annotation-review-button], [data-annotation-toolbar] button, [data-annotation-review] button) {
+		border-radius: var(--semantic-dimension-radius-full);
+		transition:
+			background-color 140ms ease,
+			color 140ms ease;
+	}
+
+	:is([data-annotation-review-button], [data-annotation-toolbar] button, [data-annotation-review] button):hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+		color: var(--semantic-color-text-primary);
+	}
+
+	[data-annotation-toolbar] button {
+		padding: 4px 10px;
+		color: var(--semantic-color-text-secondary);
+		font-size: var(--semantic-typography-ui-tertiary-font-size);
+		font-weight: 500;
+	}
+
+	[data-annotation-toolbar] button[aria-pressed="true"] {
+		background: var(--island-soft-hover);
+		color: var(--island-soft-ink, var(--island-accent-text));
+		font-weight: 600;
+	}
+
+	[data-annotation-editor] textarea {
+		min-block-size: 72px;
+		padding: 10px 12px;
+		border: 1px solid transparent;
+		border-radius: var(--semantic-dimension-radius-medium);
+		background: var(--semantic-color-background-fill-secondary);
+		box-shadow: none;
+		outline: none;
+		font-size: var(--semantic-typography-ui-secondary-font-size);
+		line-height: 1.55;
+		resize: none;
+		transition: border-color 140ms ease;
+	}
+
+	[data-annotation-editor] textarea:focus {
+		border-color: color-mix(in oklab, var(--semantic-color-border-information) 55%, transparent);
+		box-shadow: none;
+		outline: none;
+	}
+
+	[data-annotation-actions] {
+		align-items: center;
+	}
+
+	[data-annotation-actions] button[class*="button-module_root"] {
+		min-block-size: 28px;
+		padding-inline: 12px;
+		border-radius: var(--semantic-dimension-radius-full);
+		font-size: var(--semantic-typography-ui-secondary-font-size);
+		font-weight: 500;
+	}
+
+	[data-annotation-cancel][class*="button-module_root"] {
+		color: var(--semantic-color-text-secondary);
+	}
+
+	[data-annotation-cancel][class*="button-module_root"]:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+		color: var(--semantic-color-text-primary);
+	}
+
+	/* A passage in the list runs over several lines, which a round button cannot hold. */
+	[data-annotation-row] {
+		padding: 6px 2px;
+
+		button {
+			font-size: var(--semantic-typography-ui-secondary-font-size);
+		}
+
+		button:first-child {
+			border-radius: var(--semantic-dimension-radius-small);
+		}
+	}
+
+	[data-annotation-pill] {
+		border-radius: var(--semantic-dimension-radius-small);
+	}
+
+	::highlight(rolandk-annotations) {
+		text-decoration-color: var(--semantic-color-border-warning);
+	}
+
+	::highlight(rolandk-annotation-jump) {
+		background-color: var(--semantic-color-background-fill-secondary-warning);
+		color: var(--semantic-color-text-primary);
+	}
+
 	/* ---- rolandkakonyi.browser: its fields and buttons are bare elements. They take the shape of Elanor's small ones ---- */
 
 	[data-coding-view^="side:rolandkakonyi.browser."] [class*="_pane_pane"] {
@@ -43,48 +164,6 @@
 			border-color: var(--semantic-color-background-canvas);
 			color: var(--semantic-color-text-on-primary-fill);
 		}
-	}
-
-	/* ---- rolandk.quote ---- */
-
-	[data-annotation-popup] {
-		border-color: var(--island-line);
-		border-radius: var(--semantic-dimension-radius-medium);
-		background: var(--semantic-color-background-surface);
-		box-shadow: var(--semantic-shadow-popup);
-	}
-
-	:is([data-annotation-popup] blockquote, [data-annotation-unsaved], [data-annotation-review] small) {
-		border-inline-start-color: var(--island-accent);
-	}
-
-	[data-annotation-pill] {
-		border-radius: var(--semantic-dimension-radius-small);
-	}
-
-	:is([data-annotation-review-button], [data-annotation-toolbar] button, [data-annotation-review] button) {
-		border-radius: var(--semantic-dimension-radius-small);
-	}
-
-	:is([data-annotation-review-button], [data-annotation-toolbar] button, [data-annotation-review] button):hover {
-		background: var(--semantic-color-background-fill-ghost-hover);
-	}
-
-	[data-annotation-toolbar] button[aria-pressed="true"] {
-		background: var(--semantic-color-background-fill-ghost-active);
-	}
-
-	[data-annotation-popup] input[type="checkbox"] {
-		accent-color: var(--island-accent-text);
-	}
-
-	::highlight(rolandk-annotations) {
-		text-decoration-color: var(--semantic-color-border-warning);
-	}
-
-	::highlight(rolandk-annotation-jump) {
-		background-color: var(--semantic-color-background-fill-secondary-warning);
-		color: var(--semantic-color-text-primary);
 	}
 
 	/* ---- rcarmo.office: its viewers also open in Files, so by class ---- */
@@ -132,7 +211,7 @@
 		box-shadow: none;
 	}
 
-	[class*="_office_sheetTab_"][data-active] {
+	[class*="_office_sheetTabsBar"] [class*="_office_sheetTab"][data-active] {
 		border-color: var(--semantic-color-border-secondary);
 	}
 
