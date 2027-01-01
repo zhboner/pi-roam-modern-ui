@@ -1,6 +1,51 @@
 /* The palettes: sets of colours of their own, which the picker offers beside the accents. Each gives every `--island-`
  * value of theme.module.css, and a few that only the rules at the end read. */
 
+/* 陶土: ivory #FAF9F5, oat #F0EEE6, near-black #141413, clay #D97757. Large areas stay neutral; clay marks only what
+ * answers a press. */
+:root[data-island-palette="clay"] {
+	--island-window: light-dark(#f0eee6, #1f1e1d);
+	--island-paper: light-dark(#faf9f5, #2a2a28);
+	--island-raised: light-dark(#ffffff, #30302e);
+	--island-ink: light-dark(#141413, #faf9f5);
+	--island-muted: light-dark(#5e5d59, #b0aea5);
+	--island-fill: color-mix(in oklab, var(--island-ink) 4%, var(--island-paper));
+	--island-fill-hover: color-mix(in oklab, var(--island-ink) 7%, var(--island-paper));
+	--island-fill-active: color-mix(in oklab, var(--island-ink) 11%, var(--island-paper));
+	--island-soft: color-mix(in oklab, var(--island-ink) 7%, var(--island-paper));
+	--island-soft-hover: color-mix(in oklab, var(--island-ink) 11%, var(--island-paper));
+	--island-line: color-mix(in oklab, var(--island-ink) 11%, var(--island-paper));
+	--island-edge: color-mix(in oklab, var(--island-ink) 42%, var(--island-paper));
+	--island-accent: light-dark(#b85433, #d97757);
+	--island-accent-hover: light-dark(#a34929, #e08a6d);
+	--island-on-accent: light-dark(#ffffff, #1f1410);
+	--island-accent-text: light-dark(#9c4426, #e59a7f);
+	--island-code: color-mix(in oklab, var(--island-ink) 3.5%, var(--island-paper));
+	--island-code-keyword: light-dark(#9c4426, #e59a7f);
+	--island-code-function: light-dark(#3f6283, #9cc0e0);
+	--island-code-type: light-dark(#3f6283, #9cc0e0);
+	--island-code-string: light-dark(#55702c, #b5cc8a);
+	--island-code-number: light-dark(#55702c, #b5cc8a);
+	--island-ring: color-mix(in oklab, var(--island-ink) 17%, var(--island-paper));
+	--island-shadow: 0 2px 6px light-dark(#14141314, #0006), 0 12px 32px light-dark(#14141324, #0008);
+	--island-scrim: light-dark(rgb(22 21 18 / 0.28), rgb(0 0 0 / 0.56));
+	--island-card-active: color-mix(in oklab, var(--island-ink) 6.5%, var(--island-window));
+	--island-row-ink: var(--island-ink);
+	--island-ghost: color-mix(in oklab, var(--island-ink) 65%, transparent);
+	--island-new: light-dark(#ffffff, #3a3936);
+	--island-new-ink: var(--island-ink);
+	--island-new-mark: light-dark(#b85433, #d97757);
+	--island-rail-active: var(--island-paper);
+	--island-tile: light-dark(#e2ded1, #3a3936);
+	--island-tile-ink: var(--island-ink);
+	--island-bubble: light-dark(#e2ded1, #3a3936);
+	--island-bubble-ink: var(--island-ink);
+	--island-soft-ink: light-dark(#8f3a1f, #e59a7f);
+	--island-dot-1: light-dark(#b85433, #d97757);
+	--island-dot-2: light-dark(#3f6283, #9cc0e0);
+	--island-dot-3: light-dark(#7a7350, #c9be9f);
+}
+
 /* 薄荷森林: deep green #1F5E4A, green #3AA17E, mint #B8E1C7, cream #F7F0D8, brown #7A6C5D. */
 :root[data-island-palette="mint"] {
 	--island-window: light-dark(#d3eadb, #0e211a);
@@ -81,12 +126,6 @@
 
 /* What these palettes colour beyond the theme. */
 :root[data-island-palette] {
-	[data-coding-rail-actions] > div:has(> [data-coding-new]) {
-		background: var(--island-new);
-	}
-	[data-coding-rail-actions] > div:has(> [data-coding-new]) :is(button, a, span, svg) {
-		color: var(--island-new-ink);
-	}
 	[data-transcript-user="own"] > [class*="message-module_bubble"] {
 		background: var(--island-bubble);
 		color: var(--island-bubble-ink);

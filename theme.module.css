@@ -64,7 +64,7 @@
 	--island-chroma: 0.13;
 
 	/* The conversation's text, from the person's size in pixels (text-size.ts). In rem, so it also follows the browser's. */
-	--island-text-size: 14;
+	--island-text-size: 15;
 	--island-text: calc(var(--island-text-size) / 16 * 1rem);
 	--island-text-code: calc(var(--island-text) - 0.125rem);
 	/* What stands beside that text: an answer's buttons, times, the composer's footer. Never larger than the text, whose
@@ -124,6 +124,12 @@
 	--island-shadow:
 		0 2px 6px light-dark(oklch(0.3 0.03 var(--island-hue) / 0.08), oklch(0.1 0.01 var(--island-hue) / 0.4)), 0 12px
 		32px light-dark(oklch(0.3 0.03 var(--island-hue) / 0.14), oklch(0.1 0.01 var(--island-hue) / 0.5));
+
+	/* The composer floats over the paper. A dark paper swallows a shadow, so there the edge does more. */
+	--island-float-edge: light-dark(color-mix(in oklab, var(--island-ink) 9%, transparent), rgb(255 255 255 / 0.08));
+	--island-float:
+		0 1px 2px light-dark(color-mix(in oklab, var(--island-ink) 5%, transparent), rgb(0 0 0 / 0.33)), 0 10px 26px -8px
+		light-dark(color-mix(in oklab, var(--island-ink) 20%, transparent), rgb(0 0 0 / 0.6));
 }
 
 /* A yellow as deep as the other accents turns brown, so in the light theme it stays light with dark text on it. */
@@ -181,12 +187,24 @@
 	--semantic-color-background-fill-secondary-information-active: var(--island-soft-hover);
 	--semantic-color-text-on-secondary-fill-information: var(--island-accent-text);
 
-	--semantic-color-background-fill-ghost-hover: color-mix(in oklab, var(--island-accent) 10%, transparent);
-	--semantic-color-background-fill-ghost-active: color-mix(in oklab, var(--island-accent) 17%, transparent);
-	--semantic-color-background-fill-ghost-information-hover: color-mix(in oklab, var(--island-accent) 10%, transparent);
+	--semantic-color-background-fill-ghost-hover: color-mix(
+		in oklab,
+		var(--island-ghost, var(--island-accent)) 10%,
+		transparent
+	);
+	--semantic-color-background-fill-ghost-active: color-mix(
+		in oklab,
+		var(--island-ghost, var(--island-accent)) 17%,
+		transparent
+	);
+	--semantic-color-background-fill-ghost-information-hover: color-mix(
+		in oklab,
+		var(--island-ghost, var(--island-accent)) 10%,
+		transparent
+	);
 	--semantic-color-background-fill-ghost-information-active: color-mix(
 		in oklab,
-		var(--island-accent) 17%,
+		var(--island-ghost, var(--island-accent)) 17%,
 		transparent
 	);
 	/* Roam colours some rows by the accent (menus) and some by grey (search, files, the Inbox). Here all are the accent's. */

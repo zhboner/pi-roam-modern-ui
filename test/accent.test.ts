@@ -38,9 +38,9 @@ it("paints the remembered accent, a yellow with dark text and a palette by its n
 	assert.deepEqual(painted(JSON.stringify(accentLook("wheat"))).dataset, { islandPalette: "wheat" });
 });
 
-it("paints Wheat field when nothing readable is remembered", () => {
+it("paints Clay when nothing readable is remembered", () => {
 	for (const remembered of [null, "{", "null", '{"hue":"red"}'])
-		assert.deepEqual(painted(remembered).dataset, { islandPalette: "wheat" });
+		assert.deepEqual(painted(remembered).dataset, { islandPalette: "clay" });
 });
 
 it("shows the remembered text size, and leaves the default when it is unreadable", () => {

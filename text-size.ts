@@ -10,7 +10,7 @@ export const TEXT_SIZE_MAX = 20;
 export const TextSize = islandPlugin.preference("text-size", {
 	version: 1,
 	schema: int({ min: TEXT_SIZE_MIN, max: TEXT_SIZE_MAX }),
-	default: 14,
+	default: 15,
 });
 
 /** Where this browser keeps the size it last showed, for the next page's first paint. */

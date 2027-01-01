@@ -2,10 +2,10 @@
 
 English · [简体中文](README.zh-CN.md)
 
-A UI plugin for [Pi Roam](https://github.com/earendil-works/pi). The window gets a soft tint, the content floats on it as a
-rounded sheet, and you choose the colour, in light and dark.
+A UI plugin for [Pi Roam](https://github.com/earendil-works/pi). The rail lies on a soft tint, the conversation on paper
+beside it, the message field floats over that, and you choose the colour, in light and dark.
 
-![Island in Wheat field, light](screenshots/wheat-light.png)
+![Island in Clay, light](screenshots/clay-light.png)
 
 ## Install
 
@@ -19,9 +19,17 @@ Made for Pi Roam 1.12. To get a newer version later, run `pi-roam plugin update`
 
 Pick one under **Preferences → Appearance → Accent colour**. Light and dark follow Roam's own **Theme** setting.
 
+### Clay · 陶土
+
+The default. Near-black on ivory, with clay only on what you can press.
+
+| Light | Dark |
+| --- | --- |
+| ![Clay, light](screenshots/clay-light.png) | ![Clay, dark](screenshots/clay-dark.png) |
+
 ### Wheat field · 麦浪青野
 
-The default. Grass green and ripe wheat on linen.
+Grass green and ripe wheat on linen.
 
 | Light | Dark |
 | --- | --- |
@@ -45,31 +53,33 @@ Deep green and mint on cream.
 
 ### Your own
 
-![Preferences: the accent picker with eight swatches, two palettes and a hue slider, and the text size field below it](screenshots/accent.png)
+![Preferences: the accent picker with eight swatches, three palettes and a hue slider, and the text size field below it](screenshots/accent.png)
 
 ## Text size
 
 **Preferences → Appearance → Conversation text size** sets messages, answers and the message field from 10 to 20 px; headings,
-code and the buttons around them follow. It starts at 14. On an iPhone the message field stays at 16 px or more, or Safari
+code and the buttons around them follow. It starts at 15. On an iPhone the message field stays at 16 px or more, or Safari
 would zoom the page in.
 
 ## Settings
 
 Settings are grouped into cards, with icons in the accent colour.
 
-![The Settings page in indigo, with its rows grouped into cards](screenshots/settings.png)
+![The Settings page in Clay, with its rows grouped into cards](screenshots/settings.png)
 
 ## On a phone
 
-![Indigo, Mint forest and Wheat field at phone width](screenshots/phones.png)
+![Clay, Indigo and Mint forest at phone width](screenshots/phones.png)
 
 ## What it changes
 
+- Conversations lie on paper from edge to edge. The rail beside them is set off by its tint alone.
 - The tab bar shows the session's name, and the account is a round picture at every width.
 - The composer is a rounded card. The model and thinking level look like buttons, and a ring shows how full the context is.
+- Share is in the composer's footer, left of where the session works.
 - Your messages are coloured bubbles with the time below them. Copy and Quote are buttons you can read.
 - Long lines of code scroll sideways on a phone, with the copy button always in reach.
-- In the rail each project is a card, with a fixed colour on its folder. Its name stays in sight while you scroll, and a
+- In the rail each project has a fixed colour on its folder. Its name stays in sight while you scroll, and a
   folded project shows a mark when one of its sessions is unread. Search is a round button beside New.
 - On a phone the composer moves out as you scroll down a conversation. It comes back as you scroll up or reach the end.
 - Settings and the Plugins page open as a card over the page. On a phone they fill it, as in Roam.
@@ -82,7 +92,8 @@ Settings are grouped into cards, with icons in the accent colour.
 
 - `theme.module.css` gives Roam's design tokens new values. Whatever Roam builds on its tokens follows.
 - `tab-bar.tsx`, `screen-title.tsx` and `composer-footer.tsx` replace three parts through Roam's component tokens.
-- `palettes.module.css` holds the two palettes, and `accent.ts` works out the look of a hue. `text-size.ts` holds the text size.
+- `share-button.tsx` stands in for Roam's Share, whose button it presses.
+- `palettes.module.css` holds the three palettes, and `accent.ts` works out the look of a hue. `text-size.ts` holds the text size.
 - `misans.module.css` lists the slices of MiSans.
 - `island.module.css` lays out the window and its parts. It finds them by `data-` attributes and Elanor class names,
   which Roam does not promise to keep. After a Roam update, check this file first: a selector that no longer matches

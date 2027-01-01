@@ -2,9 +2,9 @@
 
 [English](README.md) · 简体中文
 
-[Pi Roam](https://github.com/earendil-works/pi) 的界面插件。窗口带一层淡淡的底色，内容像一张圆角纸浮在上面，颜色由你来选，亮色和暗色都有。
+[Pi Roam](https://github.com/earendil-works/pi) 的界面插件。窗口带一层淡淡的底色，侧栏铺在底色上，对话铺在旁边的纸色上，只有输入框浮起来，颜色由你来选，亮色和暗色都有。
 
-![Island，麦浪青野，亮色](screenshots/wheat-light.png)
+![Island，陶土，亮色](screenshots/clay-light.png)
 
 ## 安装
 
@@ -18,9 +18,17 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 在**偏好设置 → 外观 → 主色**里选。亮色和暗色跟随 Roam 自己的**主题**设置。
 
+### 陶土 · Clay
+
+默认配色。象牙白底，近黑的字，陶土色只用在能点的地方。
+
+| 亮色 | 暗色 |
+| --- | --- |
+| ![陶土，亮色](screenshots/clay-light.png) | ![陶土，暗色](screenshots/clay-dark.png) |
+
 ### 麦浪青野 · Wheat field
 
-默认配色。亚麻底色，配草绿和麦黄。
+亚麻底色，配草绿和麦黄。
 
 | 亮色 | 暗色 |
 | --- | --- |
@@ -44,29 +52,31 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 ### 自己选颜色
 
-![偏好设置：主色选择器有八个色块、两套配色和一条色相滑块，下面是对话字号输入框](screenshots/accent.png)
+![偏好设置：主色选择器有八个色块、三套配色和一条色相滑块，下面是对话字号输入框](screenshots/accent.png)
 
 ## 字号
 
-在**偏好设置 → 外观 → 对话字号**里，可以把消息、回答和输入框调到 10 到 20 px，标题、代码和周围的按钮会跟着变。默认 14 px。在 iPhone 上，输入框不会小于 16 px，否则 Safari 会放大整个页面。
+在**偏好设置 → 外观 → 对话字号**里，可以把消息、回答和输入框调到 10 到 20 px，标题、代码和周围的按钮会跟着变。默认 15 px。在 iPhone 上，输入框不会小于 16 px，否则 Safari 会放大整个页面。
 
 ## 设置页
 
 设置项按组放进卡片，图标用主色。
 
-![靛紫配色的设置页，设置项按组放在卡片里](screenshots/settings.png)
+![陶土配色的设置页，各行按组放进卡片](screenshots/settings.png)
 
 ## 手机上
 
-![手机宽度下的靛紫、薄荷森林和麦浪青野](screenshots/phones.png)
+![手机宽度下的陶土、靛紫和薄荷森林](screenshots/phones.png)
 
 ## 改了什么
 
+- 对话区是整块纸色，侧栏只靠底色和它分开。
 - 标签栏显示会话名；账号在任何宽度下都是圆形头像。
 - 输入框是圆角卡片。模型和思考强度看得出是按钮，圆环显示上下文用了多少。
+- 邀请按钮放在输入框下方，工作位置的左边。
 - 你发的消息是彩色气泡，时间放在气泡下面。“复制回答”和“引用”是看得清的按钮。
 - 手机上，长代码可以横向滚动，复制按钮始终够得着。
-- 侧栏里每个项目是一张卡片，文件夹图标有自己的固定颜色。滚动时项目名停在顶部；项目折叠时，里面有未读会话会显示标记。搜索是 New 旁边的圆按钮。
+- 侧栏里每个项目的文件夹图标有自己的固定颜色。滚动时项目名停在顶部；项目折叠时，里面有未读会话会显示标记。搜索是 New 旁边的圆按钮。
 - 手机上向下浏览对话时输入框会收起，往回滚或到底部时再出现。
 - 设置和插件页以居中弹窗打开。手机上仍占满整页，和 Roam 一样。
 - 归档会话后有 8 秒可以撤销。
@@ -77,7 +87,8 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 - `theme.module.css` 给 Roam 的设计 token 换上新值，Roam 里用到这些 token 的地方都会跟着变。
 - `tab-bar.tsx`、`screen-title.tsx` 和 `composer-footer.tsx` 通过 Roam 的组件 token 替换了三个部件。
-- `palettes.module.css` 是两套配色，`accent.ts` 计算每个色相对应的外观，`text-size.ts` 管字号。
+- `share-button.tsx` 代替 Roam 的邀请按钮，点它等于点原来的那个。
+- `palettes.module.css` 是三套配色，`accent.ts` 计算每个色相对应的外观，`text-size.ts` 管字号。
 - `misans.module.css` 列出 MiSans 的各个切片。
 - `island.module.css` 负责窗口和各部件的布局。它靠 `data-` 属性和 Elanor 的类名找到元素，而 Roam 不保证这些名字不变。Roam 更新后请先检查这个文件：选择器失效的地方会变回 Roam 原来的样子。
 - `surfaces.module.css` 统一各页面共用的弹窗和列表：搜索和选择器、文件、终端、Changes、收件箱。哪个列表或弹窗显得不协调，在这里改，不必逐页改。

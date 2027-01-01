@@ -17,7 +17,7 @@
 }
 
 .inboxBtn:hover {
-	background: var(--island-paper);
+	background: var(--island-fill-hover);
 }
 
 .inboxBtn:active {
@@ -25,7 +25,7 @@
 }
 
 .inboxBtn[aria-current="page"] {
-	background: var(--island-paper);
+	background: var(--island-card-active);
 	color: var(--island-accent-text);
 }
 
@@ -50,8 +50,8 @@
 	box-shadow: 0 0 0 1.5px var(--island-card);
 }
 
-.inboxBtn:is(:hover, [aria-current="page"]) .dot {
-	box-shadow: 0 0 0 1.5px var(--island-paper);
+.inboxBtn:hover .dot {
+	box-shadow: 0 0 0 1.5px var(--island-fill-hover);
 }
 
 @media (width < 48rem) {

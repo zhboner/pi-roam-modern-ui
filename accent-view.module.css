@@ -31,6 +31,7 @@
 }
 
 /* A palette's own colours, as stripes on the slant. */
+.clay,
 .mint,
 .wheat {
 	background: linear-gradient(120deg, #1f5e4a 38%, #3aa17e 38% 58%, #b8e1c7 58% 78%, #f7f0d8 78%);
@@ -40,7 +41,12 @@
 	background-image: linear-gradient(120deg, #117c0d 42%, #fac75e 42% 72%, #f1ece0 72%);
 }
 
+.clay {
+	background-image: linear-gradient(120deg, #d97757 42%, #e2ded1 42% 72%, #faf9f5 72%);
+}
+
 /* The palettes' pale end keeps an edge on the card. */
+.clay:not(:checked),
 .mint:not(:checked),
 .wheat:not(:checked) {
 	box-shadow: inset 0 0 0 1px light-dark(#0002, #fff2);
@@ -114,7 +120,7 @@
 @media (width < 48rem) {
 	.swatches {
 		display: grid;
-		grid-template-columns: repeat(5, auto);
+		grid-template-columns: repeat(6, auto);
 		justify-content: space-between;
 		gap: 16px;
 		padding-inline: 4px;

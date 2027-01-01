@@ -30,13 +30,13 @@
 		) {
 		border-radius: var(--semantic-dimension-radius-small);
 		background: var(--island-card-active);
-		color: var(--island-soft-ink, var(--island-accent-text));
+		color: var(--island-row-ink, var(--island-soft-ink, var(--island-accent-text)));
 	}
 
 	/* The tree draws its fill itself, inset by the row's depth. */
 	[class*="file-tree-module_item"][data-current] {
 		--semantic-color-background-fill-ghost-neutral-active: var(--island-card-active);
-		color: var(--island-soft-ink, var(--island-accent-text));
+		color: var(--island-row-ink, var(--island-soft-ink, var(--island-accent-text)));
 	}
 
 	/* ---- Search and the pickers in its dialog ---- */

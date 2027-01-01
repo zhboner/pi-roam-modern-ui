@@ -1,14 +1,14 @@
-/* The layout: a tinted window with the content on one rounded sheet, and the parts on that sheet. Roam documents no way
- * to style these from a plugin, so each rule finds its part by the `data-` attribute Roam's own code marks it with, or,
- * where there is none, by the readable part of an Elanor class name. A name that goes away in a new version drops its
- * rule and leaves Roam's own look there. Everything sits in `:root` for its weight: Roam loads some of its own styles
- * after a plugin's, and those would win a tie. */
+/* The layout: the rail on the window's tint, the conversation beside it on paper, and the composer floating over that.
+ * Roam documents no way to style these from a plugin, so each rule finds its part by the `data-` attribute Roam's own
+ * code marks it with, or, where there is none, by the readable part of an Elanor class name. A name that goes away in a
+ * new version drops its rule and leaves Roam's own look there. Everything sits in `:root` for its weight: Roam loads
+ * some of its own styles after a plugin's, and those would win a tie. */
 
 :root {
-	/* ---- The window and its sheet ---- */
+	/* ---- The window, and what lies on it ---- */
 
 	[data-frame="app"] {
-		/* Only a browser leaves the top free. An app's window controls sit in the row, so the sheet starts at its edge there
+		/* Only a browser leaves the top free. An app's window controls sit in the row, so a sheet starts at its edge there
 	 * (a shell sets the height, and the sum is then valid). */
 		--island-shell-top: calc(0px * var(--titlebar-area-height));
 		--island-top: var(--island-shell-top, 10px);
@@ -28,27 +28,25 @@
 		margin-block-start: 0;
 	}
 
-	/* On desktop, the top bar and pane tabs sit on the tinted window; only the pane bodies and non-session screens
-	 * float as rounded paper sheets below the 44px top row. */
+	/* Beside the rail all is paper, from edge to edge: the conversation, its panes and the app's other screens. */
 	[data-coding-app="desktop"] > main {
 		margin: 0;
 		border-radius: 0;
-		background: transparent;
+		background: var(--island-paper);
 		overflow: visible;
 	}
 
 	[data-coding-app="desktop"] [data-pane-layout] {
-		padding: 0 10px 10px 6px;
+		padding: 0 0 0 6px;
 	}
 
 	[data-coding-app="desktop"]:has(> [data-coding-sidebar][data-collapsed]) [data-pane-layout] {
 		padding-inline-start: 2px;
 	}
 
+	/* No `overflow` here: the body is what scrolls a long view, such as a document. */
 	[data-coding-app="desktop"] [data-pane-body] {
-		border-radius: 26px;
-		background: var(--island-paper);
-		overflow: clip;
+		background: none;
 	}
 
 	/* Auto-hide scrollbars in panes and the transcript: invisible at rest, subtle thin thumb while scrolling. */
@@ -65,9 +63,8 @@
 
 	[data-coding-app="desktop"] [class*="_coding_belowTitleRow"] > :not([data-coding-title-row]),
 	[data-coding-app="desktop"] [class*="_coding_main"] > [class*="_coding_inset"] {
-		margin: 0 10px 10px 6px;
-		border-radius: 26px;
-		background: var(--island-paper);
+		margin: 0 0 0 6px;
+		background: none;
 		overflow: clip;
 	}
 
@@ -76,14 +73,23 @@
 		border-color: transparent;
 	}
 
+	/* A phone has no rail beside it, so its bar is on the paper too. Settings keep their sheet on the tint. */
+	[data-frame="app"]:has([data-coding-app="phone"]):not(:has([data-things-settings])) {
+		background: var(--island-paper);
+	}
+
 	[data-coding-app="phone"] > main {
+		background: none;
+	}
+
+	[data-coding-app="phone"]:has([data-things-settings]) > main {
 		margin: 0 6px 6px;
 		border-radius: 24px;
 		background: var(--island-paper);
 		overflow: clip;
 	}
 
-	/* What else shows under the bar (Plugins, a thing opened alone) gets the same sheet. */
+	/* What else shows under the bar (Plugins, a thing opened alone) gets a paper sheet. */
 	[data-frame="app"][data-area="main"]:not(:has([data-home-view], [data-coding-app])) > main {
 		margin: 0 10px 10px;
 		border-radius: 26px;
@@ -125,9 +131,12 @@
 
 	/* ---- The rail ---- */
 
-	[data-coding-sidebar] {
+	/* The tint alone sets the rail off from the paper. Its round buttons are a shade deeper than it. */
+	:is([data-coding-sidebar], [data-coding-drawer]) {
+		--island-card: color-mix(in oklab, var(--island-ink) 5%, var(--island-window));
+		--island-fill-hover: color-mix(in oklab, var(--island-ink) 9%, var(--island-window));
 		border: 0;
-		background: none;
+		background: var(--island-window);
 	}
 
 	/* Collapsed beside tabs in the title row, Roam draws the row's band on the rail. The attribute repeats to outweigh
@@ -137,9 +146,9 @@
 		background: var(--island-window);
 	}
 
-	[data-coding-drawer] {
-		border: 0;
-		background: var(--island-window);
+	/* New starts level with the tabs beside it. */
+	[data-coding-app] [data-coding-sidebar][data-collapsed][data-collapsed] > [class*="_coding_compactTop"] {
+		margin-block-start: 8px;
 	}
 
 	[data-coding-splitter]:not(:hover, :focus-visible) {
@@ -156,7 +165,6 @@
 		padding-block-end: 0;
 	}
 
-	/* Align the rail's top actions with the 44px top bar so the list below starts level with the white sheet. */
 	[data-coding-sidebar] {
 		--title-row-block-size: var(--titlebar-area-height, 0px);
 	}
@@ -165,7 +173,7 @@
 		padding-block-start: 0;
 	}
 
-	/* Zero gap between the 44px top actions and the list so the list starts level with the white sheet at y = 44px. */
+	/* The top actions bring the room above the list. */
 	[data-coding-rail] {
 		gap: 0;
 	}
@@ -178,38 +186,44 @@
 		margin-block-end: 0;
 	}
 
-	/* As far from the window's edge as from its top. The sheet's own margin adds to the other side. */
 	[data-coding-sidebar] [data-coding-rail] {
 		padding-inline-start: 12px;
 	}
 
 	[data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
-		padding-inline-start: 20px;
+		padding-inline-start: 12px;
 	}
 
 	[data-coding-rail-actions] {
 		align-items: center;
-		block-size: 44px;
-		margin-inline-start: 12px;
+		block-size: 52px;
 		padding-block: 0;
 	}
 
 	/* New is the rail's one filled action, with Search as a round button beside it. */
 	[data-coding-rail-actions] [data-icon-start][data-hierarchy] {
 		color: var(--semantic-color-text-primary);
-		font-size: 0.78125rem;
+		font-size: 0.84375rem;
 	}
 
 	[data-coding-rail-actions] > div:has(> [data-coding-new]) {
 		border-radius: 15px;
-		background: var(--island-paper);
+		background: var(--island-new, var(--island-accent));
 		font-weight: 600;
+	}
+
+	[data-coding-rail-actions] > div:has(> [data-coding-new]) :is(button, a, span, svg) {
+		color: var(--island-new-ink, var(--island-on-accent));
+	}
+
+	[data-coding-rail-actions] > div > [data-coding-new] > [class*="button-module_icon"] :is(svg, span) {
+		color: var(--island-new-mark, inherit);
 	}
 
 	[data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]) {
 		min-block-size: 30px;
 		border-radius: 15px;
-		font-size: 0.78125rem;
+		font-size: 0.84375rem;
 	}
 
 	[data-coding-rail-actions] [data-coding-new] {
@@ -251,7 +265,7 @@
 		}
 
 		> [data-command-menu-button]:hover {
-			background: var(--island-paper);
+			background: var(--island-fill-hover);
 		}
 
 		/* The button's label still names it. */
@@ -287,13 +301,13 @@
 		grid-template-columns: minmax(0, 1fr) auto auto;
 	}
 
-	/* The list fades into the window, which is what lies under it. The fade covers the projects' sticky names too. */
+	/* The list fades into the tint, which is what lies under it. The fade covers the projects' sticky names too. */
 	[data-coding-sidebar] [class*="scroll-area-module_root"]::after {
 		z-index: 3;
 		background: linear-gradient(transparent, var(--island-window));
 	}
 
-	/* ---- The rail's list: flat directly on the tinted window, compact typography, unread dot on the far left ---- */
+	/* ---- The rail's list: flat directly on the rail's tint, compact typography, unread dot on the far left ---- */
 
 	:is([data-coding-pinned-label], [data-coding-things-label]) {
 		min-block-size: 22px;
@@ -325,13 +339,17 @@
 		[data-coding-item] > div:first-child,
 		[data-coding-pinned-item] > div,
 		[data-coding-archive] li > button {
-			min-block-size: 29px;
-			font-size: 0.78125rem;
+			min-block-size: 34px;
+			font-size: 0.84375rem;
+		}
+
+		[data-coding-item] + [data-coding-item] {
+			margin-block-start: 1px;
 		}
 
 		[data-coding-item] [data-coding-session-time],
 		[data-coding-pinned-item] [data-coding-session-time] {
-			font-size: 0.6875rem;
+			font-size: 0.75rem;
 		}
 	}
 
@@ -399,7 +417,7 @@
 		}
 	}
 
-	/* Roam pales the time once more, too much for its size on the tinted window. */
+	/* Roam pales the time once more, too much for its size. */
 	[data-coding-item] [data-coding-session-time],
 	[data-coding-pinned-item] [data-coding-session-time] {
 		color: var(--island-muted);
@@ -415,7 +433,7 @@
 		block-size: 14px;
 	}
 
-	/* A project's name stays in sight while its sessions scroll under it, so its fill matches the tinted window. */
+	/* A project's name stays in sight while its sessions scroll under it, so its fill matches the rail's tint. */
 	[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] > div:first-child {
 		position: sticky;
 		inset-block-start: 0;
@@ -443,7 +461,7 @@
 	}
 
 	:is([data-coding-item], [data-coding-pinned-item]) [data-coding-row][data-active] {
-		color: var(--island-soft-ink, var(--island-accent-text));
+		color: var(--island-row-ink, var(--island-soft-ink, var(--island-accent-text)));
 	}
 
 	/* An open project shows its sessions' own marks (project-mark.tsx). */
@@ -814,6 +832,7 @@
 
 	/* The time goes from inside the bubble to under it, and the words get back the room kept for it. */
 	[data-transcript-user][data-time] {
+		margin-block-end: 12px;
 		padding-block-end: 24px;
 	}
 
@@ -849,12 +868,56 @@
 	[data-transcript-markdown] {
 		--semantic-typography-prose-primary-font-family: var(--semantic-font-family-ui);
 		--semantic-typography-prose-primary-font-size: var(--island-text);
-		--semantic-typography-prose-primary-line-height: 1.6;
+		--semantic-typography-prose-primary-line-height: 1.75;
+	}
+
+	/* Chinese fills its line's height, so it needs more of it than Latin letters do. */
+	[data-transcript-markdown] :is(p, li, th, td) {
+		line-height: 1.75;
 	}
 
 	[data-transcript-user] [class*="message-module_body"] {
 		font-size: var(--island-text);
-		line-height: 1.6;
+		line-height: 1.7;
+	}
+
+	/* ---- The space in an answer: a heading stands off from what it ends and close to what it opens ---- */
+
+	[data-transcript-markdown] [class*="markdown-module_root"] {
+		> * + * {
+			margin-block-start: 16px;
+		}
+
+		> :is([class*="code-snippet"], [class*="table-module"]),
+		> :is([class*="code-snippet"], [class*="table-module"]) + * {
+			margin-block-start: 20px;
+		}
+
+		> :is(h1, h2, h3, h4, h5, h6) {
+			margin-block: 32px 0;
+			line-height: 1.35;
+		}
+
+		> :is(h1, h2, h3, h4, h5, h6):first-child {
+			margin-block-start: 0;
+		}
+
+		> :is(h1, h2, h3, h4, h5, h6) + * {
+			margin-block-start: 10px;
+		}
+	}
+
+	[data-transcript-markdown] li + li {
+		margin-block-start: 6px;
+	}
+
+	[data-transcript-markdown] :is(th, td) {
+		padding-block: 10px;
+	}
+
+	[data-transcript-markdown] th {
+		color: var(--island-muted);
+		font-weight: 500;
 	}
 
 	/* Markdown in a bubble that is not the message's own text, such as sent review comments. */
@@ -864,7 +927,7 @@
 	}
 
 	[data-transcript-markdown] :is(h1, h2, h3, h4) {
-		font-weight: 700;
+		font-weight: 650;
 	}
 
 	[data-transcript-markdown] h1 {
@@ -901,12 +964,13 @@
 	/* The copy button's box takes its height from the same line as the code. */
 	[data-transcript-markdown] :is([class*="code-snippet-module_code"], [class*="code-snippet-module_actions"]) {
 		font-size: var(--island-text-code);
-		line-height: 1.5;
+		line-height: 1.65;
 	}
 
+	/* The accent is for what answers a press, and a list's number does not. */
 	[data-transcript-markdown] li::marker {
-		color: var(--island-accent-text);
-		font-weight: 700;
+		color: var(--island-muted);
+		font-weight: 500;
 	}
 
 	[data-transcript-markdown] :not(pre) > code {
@@ -995,7 +1059,7 @@
 	}
 
 	[data-code-snippet][data-variant="block"] pre[class*="code-snippet-module_content"][class] {
-		padding-inline-end: 12px;
+		padding: 14px 12px 14px 18px;
 	}
 
 	/* ---- The composer: rounded input card, with model pickers & context footer cleanly below it ---- */
@@ -1009,15 +1073,19 @@
 	}
 
 	[data-composer] [data-composer-field] {
-		padding: 8px 8px 6px 13px;
-		border: 1px solid transparent;
-		border-radius: 18px;
-		background: var(--island-fill);
+		padding: 12px 10px 8px 16px;
+		border: 1px solid var(--island-float-edge);
+		border-radius: 20px;
+		background: var(--island-raised);
+		box-shadow: var(--island-float);
 	}
 
 	[data-composer] [data-composer-field]:hover:not([data-disabled]) {
-		border-color: transparent;
-		background: var(--island-fill);
+		background: var(--island-raised);
+	}
+
+	[data-composer] [data-composer-field]:hover:not([data-disabled], :focus-within) {
+		border-color: var(--island-float-edge);
 	}
 
 	[data-composer] [data-composer-field]:focus-within {
@@ -1071,9 +1139,9 @@
 		color: var(--semantic-color-text-secondary);
 	}
 
-	/* Keep the composer's bottom padding aligned with the left rail foot (sheet 10px + dock 6px + half of 28px = 30px). */
+	/* Keep the composer's bottom padding aligned with the left rail foot (dock 16px + half of 28px = 30px). */
 	[data-coding-app="desktop"] [data-main-foot] {
-		padding-block-end: 6px;
+		padding-block-end: 16px;
 	}
 
 	[data-composer] [data-composer-footer] {
@@ -1102,7 +1170,7 @@
 		border-radius: 7px;
 		background: transparent;
 		color: var(--semantic-color-text-secondary);
-		font-size: 0.6875rem;
+		font-size: 0.75rem;
 		font-weight: 500;
 		line-height: 1.4;
 	}
@@ -1128,7 +1196,7 @@
 	[data-composer] [data-composer-figures] {
 		align-items: center;
 		gap: 6px;
-		font: 400 0.6875rem / 1 var(--semantic-font-family-ui);
+		font: 400 0.75rem / 1 var(--semantic-font-family-ui);
 		color: var(--semantic-color-text-secondary);
 	}
 
@@ -1156,7 +1224,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 5px;
-		font: 400 0.6875rem / 1 var(--semantic-font-family-ui);
+		font: 400 0.75rem / 1 var(--semantic-font-family-ui);
 	}
 
 	[data-figure="context"] [role="meter"] > * {

@@ -3,10 +3,10 @@
 import { int, oneOf, type Static, union } from "@earendil-works/pi-roam/v1";
 import { islandPlugin } from "./plugin.ts";
 
-const AccentSchema = union([int({ min: 0, max: 359 }), oneOf("mint", "wheat")]);
+const AccentSchema = union([int({ min: 0, max: 359 }), oneOf("clay", "mint", "wheat")]);
 
-/** The person's accent: a hue in degrees of oklch, or a palette (palettes.module.css). The default is Wheat field. */
-export const Accent = islandPlugin.preference("accent", { version: 1, schema: AccentSchema, default: "wheat" });
+/** The person's accent: a hue in degrees of oklch, or a palette (palettes.module.css). The default is Clay. */
+export const Accent = islandPlugin.preference("accent", { version: 1, schema: AccentSchema, default: "clay" });
 
 export type AccentChoice = Static<typeof AccentSchema>;
 
@@ -30,8 +30,9 @@ export type AccentLook = {
 	readonly palette?: PaletteName;
 };
 
-/** The palettes, each with the hue of its green: where the slider stands while the palette shows. */
+/** The palettes, each with the hue of its accent: where the slider stands while the palette shows. */
 export const PALETTES = [
+	{ name: "clay", hue: 38, chroma: 0.13 },
 	{ name: "mint", hue: 167, chroma: 0.075 },
 	{ name: "wheat", hue: 142, chroma: 0.17 },
 ] as const;
