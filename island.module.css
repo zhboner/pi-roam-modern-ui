@@ -49,16 +49,28 @@
 		background: none;
 	}
 
-	/* Auto-hide scrollbars in panes and the transcript: invisible at rest, subtle thin thumb while scrolling. */
+	/* Auto-hide scrollbars in panes and the transcript: the browser's own, only clear at rest (scroll-hide.ts). */
 	[data-pane-body],
 	[data-pane-body] *,
 	[data-frame="app"] > main {
-		scrollbar-width: thin;
 		scrollbar-color: transparent transparent;
 	}
 
+	/* `auto` has to be said: the property inherits, so a scroller would else take its clear parent's. */
 	:is([data-pane-body], [data-pane-body] *, [data-frame="app"] > main)[data-island-scrolling] {
-		scrollbar-color: color-mix(in oklab, var(--island-ink) 24%, transparent) transparent;
+		scrollbar-color: auto;
+	}
+
+	/* `auto` can't fade, so the bar leaves in the colours Chromium draws it in. Its shape stays the browser's. The
+	 * colours are said here, not in the keyframes: Chromium jumps between keyframes that hold `light-dark()`. */
+	:is([data-pane-body], [data-pane-body] *, [data-frame="app"] > main)[data-island-scrolling="leaving"] {
+		scrollbar-color: light-dark(#8b8b8b, #9f9f9f) light-dark(#fcfcfc, #2c2c2c);
+		animation: scrollbar-leave 300ms ease-out forwards;
+
+		@media (prefers-reduced-motion: reduce) {
+			scrollbar-color: transparent transparent;
+			animation: none;
+		}
 	}
 
 	[data-coding-app="desktop"] [class*="_coding_belowTitleRow"] > :not([data-coding-title-row]),
@@ -1432,5 +1444,11 @@
 
 	[data-title-bar-title] h1 {
 		font-weight: 650;
+	}
+}
+
+@keyframes scrollbar-leave {
+	to {
+		scrollbar-color: transparent transparent;
 	}
 }
