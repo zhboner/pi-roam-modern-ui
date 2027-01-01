@@ -87,6 +87,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 
 - `theme.module.css` 给 Roam 的设计 token 换上新值，Roam 里用到这些 token 的地方都会跟着变。
 - `tab-bar.tsx`、`screen-title.tsx` 和 `composer-footer.tsx` 通过 Roam 的组件 token 替换了三个部件。
+- `scroll-keep.ts` 在打开或关闭侧边面板时保住对话的阅读位置，Roam 自己会丢掉它。
 - `share-button.tsx` 代替 Roam 的邀请按钮，点它等于点原来的那个。
 - `palettes.module.css` 是三套配色，`accent.ts` 计算每个色相对应的外观，`text-size.ts` 管字号。
 - `misans.module.css` 列出 MiSans 的各个切片。

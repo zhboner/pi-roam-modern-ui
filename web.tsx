@@ -26,6 +26,7 @@ import { RailInboxButton } from "./rail-nav.tsx";
 import { RailSlide } from "./rail-slide.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { ScrollHide } from "./scroll-hide.ts";
+import { ScrollKeep } from "./scroll-keep.ts";
 import { SessionArchive } from "./session-archive.tsx";
 import { IslandTabBar } from "./tab-bar.tsx";
 import { TextSize } from "./text-size.ts";
@@ -73,6 +74,7 @@ export default defineFacet((_host, self) => {
 	pageHold(self, TextSizeHold);
 	pageHold(self, ModalPage);
 	pageHold(self, ScrollHide);
+	pageHold(self, ScrollKeep);
 	preferenceView(self, {
 		preference: Accent,
 		title: messages.message("accent"),

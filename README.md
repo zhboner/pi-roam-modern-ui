@@ -92,6 +92,7 @@ Settings are grouped into cards, with icons in the accent colour.
 
 - `theme.module.css` gives Roam's design tokens new values. Whatever Roam builds on its tokens follows.
 - `tab-bar.tsx`, `screen-title.tsx` and `composer-footer.tsx` replace three parts through Roam's component tokens.
+- `scroll-keep.ts` keeps your place in the conversation as a side pane opens or closes, where Roam loses it.
 - `share-button.tsx` stands in for Roam's Share, whose button it presses.
 - `palettes.module.css` holds the three palettes, and `accent.ts` works out the look of a hue. `text-size.ts` holds the text size.
 - `misans.module.css` lists the slices of MiSans.
