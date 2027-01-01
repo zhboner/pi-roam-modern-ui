@@ -244,6 +244,19 @@
 	--semantic-color-text-code-number: var(--island-code-number);
 }
 
+/* Names some plugins write that Roam does not have. Without a fallback such a declaration is dropped: a bar loses its
+ * fill, a card its border. Here each stands for the token it means. Drop one should Roam come to define it. */
+:root {
+	--semantic-color-surface-primary: var(--semantic-color-background-canvas);
+	--semantic-color-surface-secondary: var(--semantic-color-background-fill-secondary);
+	--semantic-color-background-surface-primary: var(--semantic-color-background-canvas);
+	--semantic-color-accent-primary: var(--island-accent-text);
+	--semantic-color-text-tertiary: var(--semantic-color-text-secondary);
+	--semantic-color-border-neutral-subtle: var(--semantic-color-border-secondary);
+	--semantic-color-border-neutral-strong: var(--semantic-color-border-primary);
+	--primitive-font-family-monospace: var(--semantic-font-family-code);
+}
+
 /* Under a mouse Roam's interface text is the size of the menus' and the conversation's. A touch screen keeps Roam's 16px:
  * Safari zooms the page in on a field with smaller text. */
 @media not (pointer: coarse) {

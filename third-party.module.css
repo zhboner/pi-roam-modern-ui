@@ -1,0 +1,165 @@
+/* Other people's plugins that draw controls of their own or write fixed sizes and colours, brought to the theme's look.
+ * One block per plugin. A side pane is found by its plugin's id (`data-coding-view`), the rest by class names and `data-`
+ * attributes, which a plugin may change: after an update of one, check its block. A selector that no longer matches
+ * leaves the plugin's own look. Misnamed tokens are not for here but for the end of the tokens in theme.module.css. */
+
+:root {
+	/* ---- rcarmo's icons: one colour, as Roam's own are ---- */
+
+	--pmw-wire: currentColor;
+	--pmw-coral: currentColor;
+	--pmw-yellow: currentColor;
+	--pmw-green: currentColor;
+	--pmw-cyan: currentColor;
+	--pmw-blue: currentColor;
+	--pmw-violet: currentColor;
+	--pmw-claw: currentColor;
+
+	/* ---- rolandkakonyi.browser: its fields and buttons are bare elements. They take the shape of Elanor's small ones ---- */
+
+	[data-coding-view^="side:rolandkakonyi.browser."] [class*="_pane_pane"] {
+		:is(button, input, textarea, select):not([class*="_pane_anchor"] > *) {
+			min-block-size: 1.8125rem;
+			border-radius: var(--semantic-dimension-radius-small);
+			font: var(--semantic-typography-ui-primary);
+		}
+
+		:is(input, textarea, select) {
+			padding-inline: var(--semantic-dimension-space-control-padding-inline-small);
+			border-color: var(--semantic-color-border-edge);
+		}
+
+		:is(button, input, textarea, select):focus-visible {
+			outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+			outline-offset: -1px;
+		}
+
+		[class*="_pane_tabs"] > div {
+			border-radius: var(--semantic-dimension-radius-small);
+		}
+
+		/* A comment's pin lies on the accent, which a light accent needs dark text on. */
+		[class*="_pane_anchor"] > button {
+			border-color: var(--semantic-color-background-canvas);
+			color: var(--semantic-color-text-on-primary-fill);
+		}
+	}
+
+	/* ---- rolandk.quote ---- */
+
+	[data-annotation-popup] {
+		border-color: var(--island-line);
+		border-radius: var(--semantic-dimension-radius-medium);
+		background: var(--semantic-color-background-surface);
+		box-shadow: var(--semantic-shadow-popup);
+	}
+
+	:is([data-annotation-popup] blockquote, [data-annotation-unsaved], [data-annotation-review] small) {
+		border-inline-start-color: var(--island-accent);
+	}
+
+	[data-annotation-pill] {
+		border-radius: var(--semantic-dimension-radius-small);
+	}
+
+	:is([data-annotation-review-button], [data-annotation-toolbar] button, [data-annotation-review] button) {
+		border-radius: var(--semantic-dimension-radius-small);
+	}
+
+	:is([data-annotation-review-button], [data-annotation-toolbar] button, [data-annotation-review] button):hover {
+		background: var(--semantic-color-background-fill-ghost-hover);
+	}
+
+	[data-annotation-toolbar] button[aria-pressed="true"] {
+		background: var(--semantic-color-background-fill-ghost-active);
+	}
+
+	[data-annotation-popup] input[type="checkbox"] {
+		accent-color: var(--island-accent-text);
+	}
+
+	::highlight(rolandk-annotations) {
+		text-decoration-color: var(--semantic-color-border-warning);
+	}
+
+	::highlight(rolandk-annotation-jump) {
+		background-color: var(--semantic-color-background-fill-secondary-warning);
+		color: var(--semantic-color-text-primary);
+	}
+
+	/* ---- rcarmo.office: its viewers also open in Files, so by class ---- */
+
+	[class*="_office_viewerRoot"] {
+		font-family: var(--semantic-font-family-ui);
+	}
+
+	:is(
+			[class*="_office_badge"],
+			[class*="_office_metaSummary"],
+			[class*="_office_zoomLabel"],
+			[class*="_office_gridHeaderCell"],
+			[class*="_office_rowNumberCell"],
+			[class*="_office_pptxOutlineHeader"],
+			[class*="_office_sidePanePath"]
+		) {
+		font-size: 0.75rem;
+	}
+
+	:is([class*="_office_gridTable"], [class*="_office_emptyState"], [class*="_office_slideInput"]) {
+		font-size: var(--semantic-typography-ui-secondary-font-size);
+	}
+
+	/* Exporting is no page's main act, and a column's name is no link. */
+	[class*="_office_toolbar"] {
+		--semantic-color-background-fill-primary: var(--semantic-color-background-fill-secondary-active);
+		--semantic-color-background-fill-primary-hover: var(--semantic-color-background-fill-ghost-active);
+		--semantic-color-background-fill-primary-active: var(--semantic-color-background-fill-ghost-active);
+		--semantic-color-text-on-primary-fill: var(--semantic-color-text-primary);
+		--semantic-color-icon-on-primary-fill: var(--semantic-color-text-primary);
+	}
+
+	[class*="_office_gridHeaderCell"] [class*="_office_sortHeaderBtn"] {
+		color: inherit;
+	}
+
+	[class*="_office_slideInput"] {
+		border-color: var(--semantic-color-border-edge);
+		border-radius: var(--semantic-dimension-radius-small);
+	}
+
+	[class*="_office_pptxOutlineCard"] {
+		border-radius: var(--semantic-dimension-radius-medium);
+		box-shadow: none;
+	}
+
+	[class*="_office_sheetTab_"][data-active] {
+		border-color: var(--semantic-color-border-secondary);
+	}
+
+	[class*="_office_matchMark"] {
+		background: var(--semantic-color-background-fill-secondary-warning);
+	}
+
+	/* ---- local.plugins-by-source: the card's edge and its head's line are enough, without the list's own two ---- */
+
+	[class*="_plugins_by_source_groupBody"] > ul {
+		border-block: 0;
+	}
+
+	/* ---- rcarmo.scheduler: built on the tokens but for five sizes of small text ---- */
+
+	:is(
+			[class*="_scheduler_specBadge"],
+			[class*="_scheduler_modeBadge"],
+			[class*="_scheduler_metaLine"],
+			[class*="_scheduler_codeExcerpt"],
+			[class*="_scheduler_runRow"],
+			[class*="_scheduler_runOutput"]
+		) {
+		font-size: 0.75rem;
+	}
+
+	[class*="_scheduler_promptExcerpt"]:not([class*="_scheduler_codeExcerpt"]) {
+		font-size: var(--semantic-typography-ui-secondary-font-size);
+	}
+}

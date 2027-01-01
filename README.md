@@ -101,6 +101,9 @@ Settings are grouped into cards, with icons in the accent colour.
   leaves Roam's own look in that place.
 - `surfaces.module.css` gives the dialogs and lists Roam's pages share one shape: search and the pickers, Files, Terminals,
   Changes and the Inbox. Fix a list or dialog that looks out of place there, not page by page.
+- `third-party.module.css` fits other people's plugins to the theme, one block per plugin: Browser, Quote, and rcarmo's
+  Office, Scheduler and icons. Check a plugin's block after you update it. Token names that plugins use but Roam does not
+  have are mapped at the end of the tokens in `theme.module.css`.
 - `markdown.module.css` sets rendered Markdown outside the conversation: files, documents, plugin texts and comments on
   changes. Its sizes and spacing follow [Minimal](https://github.com/kepano/obsidian-minimal) for Obsidian.
 - `settings.module.css` styles the Settings pages and the person's own dialog. It finds its parts the same way, so check it

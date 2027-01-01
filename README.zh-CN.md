@@ -93,6 +93,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 - `misans.module.css` 列出 MiSans 的各个切片。
 - `island.module.css` 负责窗口和各部件的布局。它靠 `data-` 属性和 Elanor 的类名找到元素，而 Roam 不保证这些名字不变。Roam 更新后请先检查这个文件：选择器失效的地方会变回 Roam 原来的样子。
 - `surfaces.module.css` 统一各页面共用的弹窗和列表：搜索和选择器、文件、终端、Changes、收件箱。哪个列表或弹窗显得不协调，在这里改，不必逐页改。
+- `third-party.module.css` 让第三方插件贴合主题，每个插件一段：Browser、Quote，以及 rcarmo 的 Office、Scheduler 和图标。更新某个插件后，检查它那一段。插件用了、Roam 却没有的 token 名，在 `theme.module.css` 的 token 末尾统一映射。
 - `markdown.module.css` 是对话以外的 Markdown 排版：文件、文档、插件说明和改动评论。尺寸和间距取自 Obsidian 的 [Minimal](https://github.com/kepano/obsidian-minimal) 主题（MIT 许可，见 `licences/obsidian-minimal.txt`）。
 - `settings.module.css` 是设置页和个人设置弹窗的样式。它用同样的方式找元素，Roam 更新后也要检查。
 - `motion.module.css` 是全部动效，也用同样的方式找元素。
