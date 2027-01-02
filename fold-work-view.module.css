@@ -1,0 +1,59 @@
+/* A folded row keeps its place in the list with no height. Roam's list and scroll-keep.ts look for the reader's row by
+ * the rows' positions, and a row with `display: none` has none. A row someone followed a link to always shows. */
+:root [data-row-key][data-island-work="folded"]:not([data-reveal-entry]):not(:has(> [data-island-fold])) {
+	block-size: 0;
+	padding-block: 0;
+	overflow: hidden;
+	visibility: hidden;
+}
+
+:root [data-row-key][data-island-work="folded"]:not([data-reveal-entry]) > [data-island-fold] ~ * {
+	display: none;
+}
+
+.line {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-block-size: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+	transition: color 150ms ease-out;
+}
+
+.line:hover {
+	color: var(--semantic-color-text-primary);
+}
+
+.line:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.line svg {
+	inline-size: 16px;
+	block-size: 16px;
+	transition: rotate 200ms var(--island-ease);
+}
+
+.line[aria-expanded="true"] svg {
+	rotate: 90deg;
+}
+
+@media (pointer: coarse) {
+	.line {
+		min-block-size: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.line svg {
+		transition: none;
+	}
+}

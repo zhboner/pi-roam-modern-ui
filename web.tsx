@@ -13,11 +13,13 @@ import {
 } from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneTabBar } from "@earendil-works/pi-roam/v1/web/layout";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
-import { ComposerFooterView, TranscriptDock } from "@earendil-works/pi-roam/v1/web/transcript";
+import { AnswerFoot, ComposerFooterView, TranscriptDock } from "@earendil-works/pi-roam/v1/web/transcript";
 import { Accent } from "./accent.ts";
 import { AccentHold, AccentPicker } from "./accent-view.tsx";
 import { ArchiveNotice } from "./archive-notice.tsx";
 import { IslandComposerFooter } from "./composer-footer.tsx";
+import { FoldWork } from "./fold-work.ts";
+import { FoldWorkPicker, IslandAnswerFoot } from "./fold-work-view.tsx";
 import { messages } from "./messages.ts";
 import { ModalPage } from "./modal-page.tsx";
 import { islandPlugin } from "./plugin.ts";
@@ -53,6 +55,7 @@ export default defineFacet((_host, self) => {
 		componentOf(PaneTabBar, IslandTabBar, { replaces: true }),
 		componentOf(CodingScreenTitle, IslandScreenTitle, { replaces: true }),
 		componentOf(ComposerFooterView, IslandComposerFooter, { replaces: true }),
+		componentOf(AnswerFoot, IslandAnswerFoot, { replaces: true }),
 		componentOf(TranscriptDock, IslandTranscriptDock, { replaces: true }),
 	]);
 	self.contribute(CodingRailSections, [
@@ -93,6 +96,13 @@ export default defineFacet((_host, self) => {
 		description: messages.message("textSizeHint"),
 		group: chromeMessages.message("appearance"),
 		component: TextSizePicker,
+	});
+	preferenceView(self, {
+		preference: FoldWork,
+		title: messages.message("foldWork"),
+		description: messages.message("foldWorkHint"),
+		group: chromeMessages.message("appearance"),
+		component: FoldWorkPicker,
 	});
 	self.contribute(Translations, messages.translations);
 });

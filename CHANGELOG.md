@@ -1,3 +1,10 @@
+## [Unreleased]
+
+### Added
+
+- Once the agent has answered, its notes, thinking and tool calls fold into one line. Turn it off under Preferences →
+  Appearance → Fold finished work.
+
 ## [0.2.1]
 
 ### Changed

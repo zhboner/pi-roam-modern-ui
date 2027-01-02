@@ -79,6 +79,9 @@ Settings are grouped into cards, with icons in the accent colour.
 - The composer is a rounded card. The model and thinking level look like buttons, and a ring shows how full the context is.
 - Share is in the composer's footer, left of where the session works.
 - Your messages are coloured bubbles with the time below them. Copy and Quote are buttons you can read.
+- Once the agent has answered, its notes, thinking and tool calls fold into one line, which opens them again. Pictures,
+  files and cards stay in sight, and so does all of a run that stopped or failed. Turn it off under **Preferences →
+  Appearance → Fold finished work**.
 - Long lines of code scroll sideways on a phone, with the copy button always in reach.
 - In the rail each project has a fixed colour on its folder. Its name stays in sight while you scroll, and a
   folded project shows a mark when one of its sessions is unread. Search is a round button beside New.
@@ -97,6 +100,8 @@ Settings are grouped into cards, with icons in the accent colour.
 - `theme.module.css` gives Roam's design tokens new values. Whatever Roam builds on its tokens follows.
 - `tab-bar.tsx`, `screen-title.tsx` and `composer-footer.tsx` replace three parts through Roam's component tokens.
 - `scroll-keep.ts` keeps your place in the conversation as a side pane opens or closes, where Roam loses it.
+- `fold-work-view.tsx` folds a finished turn from the foot of its answer, which it draws through Roam's component token.
+  `fold-work.ts` picks the rows by Roam's row keys, so check it after a Roam update.
 - `share-button.tsx` stands in for Roam's Share, whose button it presses.
 - `palettes.module.css` holds the three palettes, and `accent.ts` works out the look of a hue. `text-size.ts` holds the text size.
 - `misans.module.css` lists the slices of MiSans.

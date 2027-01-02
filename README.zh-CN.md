@@ -75,6 +75,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 - 输入框是圆角卡片。模型和思考强度看得出是按钮，圆环显示上下文用了多少。
 - 邀请按钮放在输入框下方，工作位置的左边。
 - 你发的消息是彩色气泡，时间放在气泡下面。“复制回答”和“引用”是看得清的按钮。
+- 回答完成后，中间说明、思考和工具调用收成一行，点一下可以展开。图片、文件和卡片照常显示，中途停止或出错的那一轮也不收起。可以在**偏好设置 → 外观 → 收起已完成的过程**里关闭。
 - 手机上，长代码可以横向滚动，复制按钮始终够得着。
 - 侧栏里每个项目的文件夹图标有自己的固定颜色。滚动时项目名停在顶部；项目折叠时，里面有未读会话会显示标记。搜索是 New 旁边的圆按钮。
 - 一天没有动静的会话会移到「未活跃」分组，各个项目的都在里面。未读、运行中、失败和置顶的会话留在原处。「未活跃」和
@@ -90,6 +91,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 - `theme.module.css` 给 Roam 的设计 token 换上新值，Roam 里用到这些 token 的地方都会跟着变。
 - `tab-bar.tsx`、`screen-title.tsx` 和 `composer-footer.tsx` 通过 Roam 的组件 token 替换了三个部件。
 - `scroll-keep.ts` 在打开或关闭侧边面板时保住对话的阅读位置，Roam 自己会丢掉它。
+- `fold-work-view.tsx` 替换 Roam 的答案页脚组件，在答案完成时收起这一轮的过程。`fold-work.ts` 按 Roam 的行 key 判断收起哪些行，Roam 更新后要检查。
 - `share-button.tsx` 代替 Roam 的邀请按钮，点它等于点原来的那个。
 - `palettes.module.css` 是三套配色，`accent.ts` 计算每个色相对应的外观，`text-size.ts` 管字号。
 - `misans.module.css` 列出 MiSans 的各个切片。
