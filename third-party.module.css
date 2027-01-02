@@ -134,13 +134,17 @@
 		border-radius: var(--semantic-dimension-radius-small);
 	}
 
-	::highlight(rolandk-annotations) {
-		text-decoration-color: var(--semantic-color-border-warning);
-	}
+	/* Quote marks answer text. Match its descendants too, so the plugin's global highlight rules don't take
+	 * precedence there and the browser can skip these styles on every row of the rail. */
+	:is([data-transcript-markdown], [data-transcript-markdown] *) {
+		&::highlight(rolandk-annotations) {
+			text-decoration-color: var(--semantic-color-border-warning);
+		}
 
-	::highlight(rolandk-annotation-jump) {
-		background-color: var(--semantic-color-background-fill-secondary-warning);
-		color: var(--semantic-color-text-primary);
+		&::highlight(rolandk-annotation-jump) {
+			background-color: var(--semantic-color-background-fill-secondary-warning);
+			color: var(--semantic-color-text-primary);
+		}
 	}
 
 	/* ---- rolandkakonyi.browser: its fields and buttons are bare elements. They take the shape of Elanor's small ones ---- */
