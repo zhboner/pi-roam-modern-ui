@@ -12,7 +12,7 @@ import {
 	usePageView,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { type RefObject, useEffect, useEffectEvent, useRef, useState } from "react";
 import styles from "./archive-notice.module.css";
 import { messages } from "./messages.ts";
 
@@ -52,25 +52,8 @@ export function ArchiveNotice({ root }: { readonly root: WorkspaceId }) {
 		return () => clearTimeout(timer);
 	}, [press, held]);
 
-	// Keep the last row through its exit. A new archive takes its place immediately.
 	const output = useRef<HTMLOutputElement>(null);
-	const [last, setLast] = useState<ArchivedRow>();
-	useEffect(() => {
-		if (row !== undefined) {
-			setLast(row);
-			return;
-		}
-		if (!last) return;
-		let cancelled = false;
-		const transitions = output.current?.firstElementChild?.getAnimations() ?? [];
-		void Promise.allSettled(transitions.map((animation) => animation.finished)).then(() => {
-			if (!cancelled) setLast(undefined);
-		});
-		return () => {
-			cancelled = true;
-		};
-	}, [row, last]);
-	const visible = row ?? last;
+	const visible = useLeaving(row, output);
 	return (
 		<output
 			ref={output}
@@ -89,6 +72,30 @@ export function ArchiveNotice({ root }: { readonly root: WorkspaceId }) {
 			)}
 		</output>
 	);
+}
+
+/**
+ * What the note in `output` shows: `value`, and once that is gone the last one through its exit. A new one takes its
+ * place at once.
+ */
+export function useLeaving<T>(value: T | undefined, output: RefObject<HTMLElement | null>): T | undefined {
+	const [last, setLast] = useState<T>();
+	useEffect(() => {
+		if (value !== undefined) {
+			setLast(() => value);
+			return;
+		}
+		if (last === undefined) return;
+		let cancelled = false;
+		const transitions = output.current?.firstElementChild?.getAnimations() ?? [];
+		void Promise.allSettled(transitions.map((animation) => animation.finished)).then(() => {
+			if (!cancelled) setLast(undefined);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [value, last, output]);
+	return value ?? last;
 }
 
 /** The note on `row`. Undo opens it again where the page showed it (`reopen`). */

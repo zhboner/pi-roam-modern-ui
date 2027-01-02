@@ -33,10 +33,12 @@ import {
 	useEffectEvent,
 	useLayoutEffect,
 	useMemo,
+	useRef,
 	useState,
 	useSyncExternalStore,
 } from "react";
 import notice from "./archive-notice.module.css";
+import { useLeaving } from "./archive-notice.tsx";
 import type { Asks } from "./asks.ts";
 import { allSeen, type Item, itemsOf, type Kept, needOf, type Reason, type Seen } from "./attention.ts";
 import { AsksCleared, FailureSeen } from "./attention-marks.ts";
@@ -381,6 +383,8 @@ export function AttentionNotice({ attention: { batch, undo, commit } }: { readon
 	const { t } = useMessages(messages);
 	const [held, setHeld] = useState(false);
 	const done = useEffectEvent(commit);
+	const output = useRef<HTMLOutputElement>(null);
+	const shown = useLeaving(batch, output);
 	useEffect(() => {
 		if (batch === undefined || held) return;
 		const timer = setTimeout(() => done(), STAYS);
@@ -388,15 +392,16 @@ export function AttentionNotice({ attention: { batch, undo, commit } }: { readon
 	}, [batch, held]);
 	return (
 		<output
+			ref={output}
 			onBlur={() => setHeld(false)}
 			onFocus={() => setHeld(true)}
 			onPointerEnter={() => setHeld(true)}
 			onPointerLeave={() => setHeld(false)}
 		>
-			{batch === undefined ? null : (
-				<div className={notice.notice} data-island-cleared={batch.size}>
+			{shown === undefined ? null : (
+				<div className={notice.notice} data-island-cleared={shown.size} inert={batch === undefined}>
 					<div className={notice.line}>
-						<span className={notice.text}>{t("cleared", batch.size)}</span>
+						<span className={notice.text}>{t("cleared", shown.size)}</span>
 						<button
 							className={notice.undo}
 							onClick={() => {
