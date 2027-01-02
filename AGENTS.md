@@ -1,4 +1,7 @@
-# Island
+# Modern UI
+
+It was called Island, so its code still says `island`, and its stored names keep `pi-roam-theme-island`: settings are
+kept under that name.
 
 A UI plugin for Pi Roam. `README.md` says which file does what.
 

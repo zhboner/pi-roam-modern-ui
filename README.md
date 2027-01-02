@@ -1,11 +1,11 @@
-# Island
+# Modern UI
 
 English · [简体中文](README.zh-CN.md)
 
 A UI plugin for [Pi Roam](https://github.com/earendil-works/pi). The rail lies on a soft tint, the conversation on paper
 beside it, the message field floats over that, and you choose the colour, in light and dark.
 
-![Island in Clay, light](screenshots/clay-light.png)
+![Modern UI in Clay, light](screenshots/clay-light.png)
 
 ## Install
 

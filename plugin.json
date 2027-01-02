@@ -2,6 +2,6 @@
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "pi-roam-theme-island",
 	"version": "0.2.0",
-	"title": "Island",
-	"description": "A floating-island look for Pi Roam: a softly tinted window, light and dark, and an accent colour of your own"
+	"title": "Modern UI",
+	"description": "A calm, paper-like look for Pi Roam: conversations from edge to edge, a softly tinted rail, light and dark, and an accent colour of your own"
 }

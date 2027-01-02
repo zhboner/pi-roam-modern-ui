@@ -1,7 +1,7 @@
 {
 	"name": "pi-roam-theme-island",
 	"version": "0.2.0",
-	"description": "A floating-island look for Pi Roam: a softly tinted window, light and dark, and an accent colour of your own",
+	"description": "A calm, paper-like look for Pi Roam: conversations from edge to edge, a softly tinted rail, light and dark, and an accent colour of your own",
 	"keywords": [
 		"pi-roam-plugin"
 	],

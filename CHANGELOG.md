@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Changed
+
+- The plugin is now called Modern UI, once Island. Your settings stay.
+
 ## [0.2.0]
 
 ### Added

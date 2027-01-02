@@ -1,10 +1,10 @@
-# Island
+# Modern UI
 
 [English](README.md) · 简体中文
 
 [Pi Roam](https://github.com/earendil-works/pi) 的界面插件。窗口带一层淡淡的底色，侧栏铺在底色上，对话铺在旁边的纸色上，只有输入框浮起来，颜色由你来选，亮色和暗色都有。
 
-![Island，陶土，亮色](screenshots/clay-light.png)
+![Modern UI，陶土，亮色](screenshots/clay-light.png)
 
 ## 安装
 
