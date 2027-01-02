@@ -1,4 +1,4 @@
-## [Unreleased]
+## [0.4.0]
 
 ### Added
 
@@ -10,6 +10,15 @@
 - On a desktop too the message field is one line until you press it or write.
 - The rail's list slides whenever its lines move: as a group comes, goes or folds, or a session arrives, leaves or changes
   place. Rows that leave fade out under the line that takes their place.
+- Folders in Files open and close smoothly.
+- An unread session has a red dot.
+- The note after an archive slides in and out from the left.
+- A long Inactive group opens and scrolls faster. The browser's Find sees only the rows in sight.
+
+### Fixed
+
+- The Settings card's close button and scroll hint no longer show over menus and dialogs.
+- The styles for Quote's highlights no longer reach the rail.
 
 ## [0.3.0]
 
