@@ -144,7 +144,11 @@ it("starts from the right place when a shorter list scrolls by itself", async ()
 	await frame();
 	await frame();
 	const before = top("s9");
+	// Something else asks for the layout first, so the scroll event comes before the lines are looked at.
+	const early = new MutationObserver(() => scroller.scrollHeight);
+	early.observe(scroller, { childList: true, subtree: true });
 	await change({ group: [], project: many });
+	early.disconnect();
 	near(top("s9"), before);
 });
 
@@ -166,6 +170,21 @@ it("takes the rows of a folding project in under the line below it", async () =>
 	}
 	for (const animation of document.getAnimations()) animation.finish();
 	await waitFor(() => assert.deepEqual(ghosts(), []));
+});
+
+it("takes rows in where they were when the list also scrolls", async () => {
+	const many = Array.from({ length: 10 }, (_, at) => `s${at}`);
+	await rail({ group: many, project: ["a", "b"], after: "next" });
+	const scroller = document.querySelector("#scroller")!;
+	scroller.scrollTop = scroller.scrollHeight;
+	await frame();
+	await frame();
+	const before = { s9: top("s9"), a: top("a"), b: top("b"), next: top("next") };
+	await change({ group: many, project: [], after: "next" });
+	near(top("s9"), before.s9);
+	near(top("a"), before.a);
+	near(top("b"), before.b);
+	near(top("next"), before.next);
 });
 
 it("brings rows back that had not left yet, each once", async () => {

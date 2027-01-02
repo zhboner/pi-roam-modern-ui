@@ -94,6 +94,8 @@ function rootOf(element: HTMLElement): HTMLElement {
 /** Slides the lines of `list` from now on. Answers how to stop. */
 export function moveLines(list: HTMLElement): () => void {
 	const scroller = scrollerOf(list);
+	// Rows that leave are placed in the list, and have to scroll with it.
+	list.style.position = "relative";
 	let before: Layout = { lines: new Map(), start: 0 };
 	const slides = new Map<HTMLElement, Slide>();
 	const leaving = new Map<HTMLElement, Leaving>();
@@ -329,7 +331,8 @@ export function moveLines(list: HTMLElement): () => void {
 		laidOut.observe(list);
 	});
 	const onScroll = () => {
-		scrolled = scroller?.scrollTop ?? 0;
+		// A list that just got shorter scrolled by itself, and the next look asks where it was before that.
+		if (!changed) scrolled = scroller?.scrollTop ?? 0;
 	};
 	laidOut.observe(list);
 	edits.observe(list, { childList: true, subtree: true });
@@ -340,6 +343,7 @@ export function moveLines(list: HTMLElement): () => void {
 		scroller?.removeEventListener("scroll", onScroll);
 		for (const { animation } of slides.values()) animation.cancel();
 		for (const root of leaving.keys()) drop(root);
+		list.style.position = "";
 	};
 }
 
