@@ -33,7 +33,8 @@
 	}
 }
 
-/* On a phone the list runs on under the dock, with room for it at its end. */
+/* ---- A phone: the list runs on under the dock, with room for it at its end (phone-reading.ts) ---- */
+
 [data-island-dock-view] {
 	overflow: clip;
 
@@ -41,6 +42,20 @@
 		position: relative;
 		z-index: 3;
 		background: var(--island-paper);
+	}
+
+	> .slot,
+	:has(> [data-transcript-to-end]) {
+		transition: translate 240ms var(--island-ease, ease-out);
+	}
+
+	> .slot {
+		translate: 0 var(--island-drop, 0);
+	}
+
+	/* The to-end button stands on the dock, and stays clear of the page's edge as the dock goes. */
+	:has(> [data-transcript-to-end]) {
+		translate: 0 max(0px, calc(var(--island-drop, 0px) - 12px - env(safe-area-inset-bottom, 0px)));
 	}
 
 	> :has([data-transcript-scroller]) {
@@ -58,14 +73,63 @@
 			var(--transcript-dock-overlap, 0px)
 		);
 	}
+}
 
-	[data-island-settling] {
-		transition: translate 220ms var(--island-ease, cubic-bezier(0.22, 1, 0.36, 1));
+/* ---- The title bar and the tabs lie over the list, which starts at the page's top ---- */
+
+:root[data-island-heads] {
+	[data-frame="app"] > header[data-standalone-phone-bar],
+	[data-coding-strip] {
+		background: var(--island-paper);
+		transition:
+			translate 240ms var(--island-ease, ease-out),
+			opacity 200ms ease-out;
+	}
+
+	[data-frame="app"] > main {
+		margin-block-start: calc(-1 * var(--island-bar));
+	}
+
+	[data-coding-strip] {
+		z-index: 4;
+		margin-block-start: var(--island-bar);
+	}
+
+	[data-coding-strip-body]:has([data-island-dock-view]) {
+		margin-block-start: calc(-1 * var(--island-heads));
+	}
+
+	[data-island-dock-view] [data-transcript-scroller] {
+		scroll-padding-block-start: var(--island-heads);
+	}
+
+	[data-island-dock-view] [data-transcript-scroller] > :first-child {
+		padding-block-start: calc(var(--island-heads) + 32px);
+	}
+
+	/* The list's own fade, under the tabs. */
+	[data-island-dock-view] [class*="_plain_list_fade"] {
+		translate: 0 var(--island-heads);
+		transition: translate 240ms var(--island-ease, ease-out);
+	}
+}
+
+:root[data-island-heads][data-island-reading] {
+	[data-frame="app"] > header[data-standalone-phone-bar],
+	[data-coding-strip] {
+		translate: 0 calc(-1 * var(--island-heads));
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	[data-island-dock-view] [class*="_plain_list_fade"] {
+		translate: 0 0;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	[data-island-dock-view] [data-island-settling] {
+	:root[data-island-heads] :is(header, [data-coding-strip], [class*="_plain_list_fade"]),
+	[data-island-dock-view] :is(.slot, :has(> [data-transcript-to-end])) {
 		transition: none;
 	}
 }

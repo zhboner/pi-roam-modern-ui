@@ -1141,6 +1141,48 @@
 		border-color: color-mix(in oklab, var(--island-accent-text) 70%, transparent);
 	}
 
+	/* On a phone the field is one line, plus, words and send, until the person writes in it: then it has its whole size.
+	 * Anything else in the field stands above the line. */
+	@media (width < 48rem) {
+		[data-composer] [data-composer-field]:not(:has([data-message]:focus)) {
+			display: flex;
+			flex-flow: row wrap;
+			align-items: center;
+			gap: 4px;
+			padding: 4px 5px;
+			border-radius: 25px;
+
+			> :not(textarea, [class*="composer-module_scroll_"], [class*="composer-module_controls"]) {
+				flex: none;
+				order: -1;
+				inline-size: 100%;
+			}
+
+			> [class*="composer-module_scroll_"] {
+				flex: 1 1 0;
+				order: 1;
+				min-inline-size: 0;
+				max-block-size: calc(1.6em + 12px);
+				overflow: hidden;
+				/* The words have 6px of room over and under them, where a second line would show. */
+				clip-path: inset(0 0 6px);
+			}
+
+			[class*="scroll-area-module_scrollbar"] {
+				display: none;
+			}
+
+			> [class*="composer-module_controls"] {
+				display: contents;
+			}
+
+			> [class*="composer-module_controls"] > :not([data-composer-attach]),
+			:is([data-composer-send], [data-composer-stop]) {
+				order: 2;
+			}
+		}
+	}
+
 	/* What is written is as large as what it becomes. The scroll area counts its ten rows in the same line. */
 	[data-composer-field] :is([class*="composer-module_scroll_"], [class*="composer-module_prompt"]) {
 		font-size: var(--island-text);
