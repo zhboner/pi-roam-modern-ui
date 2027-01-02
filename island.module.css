@@ -202,10 +202,6 @@
 		padding-inline-start: 12px;
 	}
 
-	[data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
-		padding-inline-start: 10px;
-	}
-
 	[data-coding-rail-actions] {
 		align-items: center;
 		block-size: 52px;
@@ -332,6 +328,11 @@
 		padding-inline-start: 12px;
 		font-size: 0.6875rem;
 		font-weight: 600;
+	}
+
+	/* Inactive and Archive start in the same column as the list above them. */
+	[data-island-rail-dock] {
+		--rail-row-start: 12px;
 	}
 
 	[data-coding-pinned] ul,

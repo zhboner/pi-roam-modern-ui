@@ -1,5 +1,5 @@
 /* Under a mouse 18px icons in 32px buttons, on a phone 20px ones in a finger's 44px. The paddings keep the icons' middle
- * where the list's icons (from the side) and the composer's footer (30px from the bottom) have theirs. */
+ * where the list's icons and carets (from the sides) and the composer's footer (30px from the bottom) have theirs. */
 .foot {
 	--foot-button: 32px;
 	--foot-icon: 18px;
@@ -8,7 +8,7 @@
 	gap: 4px;
 	box-sizing: content-box;
 	block-size: var(--foot-button);
-	padding: 0 6px 14px 18px;
+	padding: 0 10px 14px 18px;
 }
 
 .foot[data-collapsed] {
@@ -21,7 +21,7 @@
 	.foot {
 		--foot-button: 44px;
 		--foot-icon: 20px;
-		padding: 0 6px 8px 12px;
+		padding: 0 10px 8px 8px;
 	}
 }
 
@@ -47,6 +47,11 @@
 	transition:
 		background-color 140ms ease,
 		color 140ms ease;
+}
+
+/* Elanor's trigger brings a margin at its end. */
+.collapse[class] {
+	margin: 0;
 }
 
 .mark:hover,
