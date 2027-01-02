@@ -81,10 +81,18 @@ function filled(): boolean {
 	return true;
 }
 
+// While the rows slide in their transformed list extends the scrollable area and its targets move.
+async function settled() {
+	await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+	const dock = document.querySelector("[data-island-rail-dock]")!;
+	await waitFor(() => assert.equal(dock.getAnimations({ subtree: true }).length, 0));
+}
+
 it("draws few of many rows, is as high as all of them, and fills what is scrolled to", async () => {
 	const page = await componentPage({});
 	page.render(<Group count={200} />);
 	await page.user.click(await page.screen.findByRole("button", { name: "Inactive" }));
+	await settled();
 	assert.ok(items().length < 30, `${items().length} rows`);
 	assert.equal(list().scrollHeight, 200 * 34 + 199 + 30);
 	assert.ok(Math.abs(Number.parseFloat(getComputedStyle(list()).maxHeight) - innerHeight * 0.45) < 1);
@@ -124,6 +132,7 @@ it("keeps a row whose menu has the focus while the list scrolls on", async () =>
 	const page = await componentPage({});
 	page.render(<Group count={200} />);
 	await page.user.click(await page.screen.findByRole("button", { name: "Inactive" }));
+	await settled();
 	await page.user.click(page.screen.getByRole("button", { name: "Row 4" }));
 	const menu = await page.screen.findByRole("textbox", { name: "Menu of Row 4" });
 	menu.focus();
@@ -137,6 +146,29 @@ it("draws every row of a short list", async () => {
 	const page = await componentPage({});
 	page.render(<Group count={6} />);
 	await page.user.click(await page.screen.findByRole("button", { name: "Inactive" }));
+	await settled();
 	assert.equal(items().length, 6);
 	assert.equal(list().querySelector("li[aria-hidden]"), null);
+});
+
+it("can reverse a fold near the bottom without leaving a copy or a clipped list", async () => {
+	const page = await componentPage({});
+	page.render(<Group count={200} />);
+	const fold = await page.screen.findByRole("button", { name: "Inactive" });
+	await page.user.click(fold);
+	await settled();
+	list().scrollTop = list().scrollHeight;
+	await waitFor(() => assert.ok(item(198) && filled()));
+	await page.user.click(fold);
+	// Activate with the keyboard while the header is moving.
+	await page.user.keyboard("{Enter}");
+	await settled();
+	const dock = fold.closest("[data-island-rail-dock]")!;
+	await waitFor(() => {
+		assert.equal(fold.getAttribute("aria-expanded"), "true");
+		assert.equal(dock.getAnimations({ subtree: true }).length, 0);
+		assert.equal(dock.querySelector("[data-island-leaving]"), null);
+		assert.equal(list().style.overflow, "");
+		assert.ok(filled());
+	});
 });
