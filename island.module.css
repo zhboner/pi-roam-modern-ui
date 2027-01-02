@@ -321,7 +321,7 @@
 		min-block-size: 100%;
 	}
 
-	/* ---- The rail's list: flat directly on the rail's tint, compact typography, unread dot on the far left ---- */
+	/* ---- The rail's list: flat directly on the rail's tint, compact typography, red unread dots ---- */
 
 	:is([data-coding-pinned-label], [data-coding-things-label]) {
 		min-block-size: 22px;
@@ -502,8 +502,12 @@
 		color: var(--island-row-ink, var(--island-soft-ink, var(--island-accent-text)));
 	}
 
+	[data-coding-status] [data-session-mark="unread"] {
+		--semantic-color-icon-information: var(--semantic-color-icon-negative);
+	}
+
 	/* An open project shows its sessions' own marks (project-mark.tsx), and Needs attention lists those of a folded one. */
-	[data-island-attention] [data-coding-item-of="place"] > div [data-coding-status],
+	[data-island-attention] [data-coding-item-of="place"] > div:first-child [data-coding-status],
 	[data-coding-item-of="place"] > div:has(> [data-coding-fold][aria-expanded="true"]) [data-coding-status] {
 		display: none;
 	}

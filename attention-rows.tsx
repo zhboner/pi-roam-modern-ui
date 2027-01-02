@@ -343,20 +343,19 @@ const Line = memo(function Line({
 	);
 });
 
-/** `model` for each reason: a line says it in words where the tree draws a mark. */
+/** `model` for each reason: keep the native unread dot and label requests and failures. */
 function modelsOf(model: RailModel): Record<Reason, RailModel> {
 	const saying = (mark: () => React.ReactNode): RailModel => ({
 		...model,
 		look: (row) => ({ ...model.look(row), mark }),
 	});
-	return { asked: saying(Asked), failed: saying(Failed), unread: saying(Unread) };
+	return { asked: saying(Asked), failed: saying(Failed), unread: model };
 }
 
 const Asked = () => <Words reason="asked" />;
 const Failed = () => <Words reason="failed" />;
-const Unread = () => <Words reason="unread" />;
 
-function Words({ reason }: { readonly reason: Reason }) {
+function Words({ reason }: { readonly reason: "asked" | "failed" }) {
 	const { t } = useMessages(messages);
 	return (
 		<span className={styles.reason} data-reason={reason}>
