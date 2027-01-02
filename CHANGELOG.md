@@ -1,3 +1,30 @@
+## [0.2.0]
+
+### Added
+
+- Clay, a new palette and the default.
+- An Inactive group in the rail. Sessions nothing happened in for a day move there, from every project. Unread, working,
+  failed and pinned ones stay where they are.
+- Inactive and Archive keep to the rail's foot and rise from there, one at a time.
+- Settings and the Plugins page open as a card over the page.
+- Styles for the Browser, Quote, Office and Scheduler plugins, and `npm run check:plugins`, which finds where installed
+  plugins leave the theme.
+
+### Changed
+
+- The rail lies flat beside the conversation, and hovering a session offers Archive.
+- Share is in the composer's footer.
+- Search, pickers, Files, Changes, the Inbox and dialogs share one look, and rendered Markdown follows Minimal for Obsidian.
+- Scrollbars show only while you scroll or point at them.
+- On a phone, the title, the tabs and the composer slide out as you scroll down a conversation.
+- On a phone, the message field is one line until you tap it.
+- On a phone, the rail's foot has the same buttons as on a desktop, with your account and the Plugins status. Its text is a
+  little smaller, and its buttons are larger.
+
+### Fixed
+
+- The conversation keeps your place as a side pane opens or closes.
+
 ## [0.1.0]
 
 ### Added
