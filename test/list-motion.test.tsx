@@ -4,6 +4,7 @@ import { it } from "node:test";
 import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useListMotion } from "../list-motion.ts";
 
 type Lists = {
@@ -23,7 +24,8 @@ const Row = ({ id }: { readonly id: string }) => (
 function Rail({ first }: { readonly first: Lists }) {
 	const list = useRef<HTMLDivElement>(null);
 	const [{ group, project, after, folded }, setLists] = useState(first);
-	show = setLists;
+	// At once, or a frame could begin with the new list in the page and its lines not yet looked at.
+	show = (lists) => flushSync(() => setLists(lists));
 	useListMotion(list);
 	return (
 		<div id="scroller" style={{ blockSize: 300, overflowY: "auto" }}>
