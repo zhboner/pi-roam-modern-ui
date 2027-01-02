@@ -127,6 +127,8 @@ Settings are grouped into cards, with icons in the accent colour.
 - `transcript-dock.tsx` draws the area that holds the composer, and on a phone moves it out as the reader scrolls on. Its
   spacing is a copy of Roam's, so compare the two after a Roam update.
 - `modal-page.tsx` shows Settings and the Plugins page as a dialog over the page, with the coding rail behind it.
+- `inactive-rows.tsx` mounts the visible part of a long Inactive list and keeps focused rows in the page.
+  `row-window.ts` calculates the range and spacer heights. Browser Find only sees mounted rows.
 - `rail-view.tsx` draws the rail in place of Roam's view of it, with the Inactive group and the foot. `inactive.ts` says
   which sessions are inactive, and the server lists them through `rail-sessions.ts`. `rail-dock.tsx` opens one group at the foot at a
   time and moves its height. `rail-new.tsx` is a copy of Roam's
@@ -140,6 +142,7 @@ npm install --ignore-scripts
 npm run format
 npm run check
 npm test
+npm run test:browser  # Chrome / Chromium
 ```
 
 To try your own copy, install its folder with `pi-roam plugin install <folder>`. After an edit, `pi-roam apply` rolls it
