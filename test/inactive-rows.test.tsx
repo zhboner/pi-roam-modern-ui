@@ -1,6 +1,6 @@
 // The Inactive group's long list in a page of a real browser, inside the dock that measures and copies it: few rows are
 // in the page, yet it scrolls, tabs and says its length as if all were. Needs Chrome or Chromium. Run with
-// `node --import @earendil-works/pi-roam/v1/testing/register --test --test-force-exit "test/*.test.tsx"`.
+// `npm run test:browser`.
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import type { SelectionRow, WorkspaceId } from "@earendil-works/pi-roam/v1";
