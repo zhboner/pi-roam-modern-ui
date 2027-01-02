@@ -111,6 +111,7 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
   服务端通过 `rail-sessions.ts` 列出会话。`rail-dock.tsx` 让底部一次只展开一个分组，
   并负责高度动画。`rail-new.tsx` 照抄 Roam 的「新建」按钮，因为 Roam 没有单独提供它，
   Roam 更新后要对照检查。
+- `tree-motion.ts` 负责侧栏和文件树的展开与收起。侧栏把子列表嵌在父项中，文件树则用 `aria-level` 区分同级元素的层次。
 - `rail-slide.tsx` 在侧栏开始滑动时就给每一栏定好最终宽度，文字只换行一次。
 
 ## 开发

@@ -37,6 +37,7 @@ import { TextSize } from "./text-size.ts";
 import { TextSizeHold, TextSizePicker } from "./text-size-view.tsx";
 import { IslandTitleBar } from "./title-bar.tsx";
 import { IslandTranscriptDock } from "./transcript-dock.tsx";
+import { TreeMotion } from "./tree-motion.ts";
 import "./misans.module.css";
 import "./theme.module.css";
 import "./island.module.css";
@@ -82,6 +83,7 @@ export default defineFacet((_host, self) => {
 	pageHold(self, ModalPage);
 	pageHold(self, ScrollHide);
 	pageHold(self, ScrollKeep);
+	pageHold(self, TreeMotion);
 	preferenceView(self, {
 		preference: Accent,
 		title: messages.message("accent"),

@@ -149,3 +149,22 @@
 		}
 	}
 }
+
+/* Keep a folding branch under its own heading until the rows below have slid into place. */
+[data-files-rows] [role="tree"]:has(> [data-island-tree-leaving]),
+[data-coding-browse] li:has(> [data-island-tree-leaving]) {
+	position: relative;
+}
+
+[data-island-tree-leaving] {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-start: 100%;
+	pointer-events: none;
+}
+
+[data-files-rows] [data-island-tree-leaving] {
+	display: flex;
+	flex-direction: column;
+	gap: inherit;
+}
