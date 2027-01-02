@@ -294,7 +294,7 @@
 		}
 	}
 
-	/* A phone's row: the whole of New answers a press, in the size of Roam's own text there. */
+	/* A phone's row: the whole of New answers a press, in the size of the list's names. */
 	@media (width < 48rem) {
 		[data-coding-rail-actions] > div:has(> [data-coding-new]) {
 			border-radius: 20px;
@@ -303,7 +303,7 @@
 		[data-coding-rail-actions] [data-coding-new][data-icon-start][data-hierarchy] {
 			min-block-size: 40px;
 			border-radius: 20px;
-			font-size: 1rem;
+			font-size: 0.9375rem;
 		}
 	}
 
@@ -368,6 +368,24 @@
 	:is([data-coding-item], [data-coding-pinned-item]) [data-coding-row] {
 		color: var(--semantic-color-text-primary);
 		font-size: inherit;
+	}
+
+	/* A phone's list is for scanning: its names are no larger than the conversation's text, its labels no smaller than
+	 * can be read. The rows keep their height for a finger. */
+	@media (width < 48rem) {
+		:is([data-coding-pinned-label], [data-coding-things-label]) {
+			font-size: 0.75rem;
+		}
+
+		:is([data-coding-item], [data-coding-pinned-item])
+			:is([data-coding-row], [data-coding-thing], [data-coding-inert]),
+		[data-coding-archive] li > button {
+			font-size: 0.9375rem;
+		}
+
+		:is([data-coding-item], [data-coding-pinned-item]) [data-coding-session-time] {
+			font-size: 0.8125rem;
+		}
 	}
 
 	/* On desktop, hovering a session row shows an Archive button in place of the ⋯ menu button (right-click still opens
