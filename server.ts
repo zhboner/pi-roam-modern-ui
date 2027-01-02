@@ -5,11 +5,15 @@ import { defineFacet } from "@earendil-works/pi-roam/v1";
 import { PageHeadScripts, serveSelections } from "@earendil-works/pi-roam/v1/server";
 import { Preferences } from "@earendil-works/pi-roam/v1/server/preferences";
 import { ACCENT_HEAD_SCRIPT, Accent } from "./accent.ts";
+import { NO_ZOOM_HEAD_SCRIPT } from "./no-zoom.ts";
 import { RailSessions } from "./rail-sessions.ts";
 import { TEXT_SIZE_HEAD_SCRIPT, TextSize } from "./text-size.ts";
 
 export default defineFacet((host, self) => {
 	serveSelections(host, [RailSessions]);
 	self.contribute(Preferences, [Accent, TextSize]);
-	self.contribute(PageHeadScripts, { source: `${ACCENT_HEAD_SCRIPT}\n${TEXT_SIZE_HEAD_SCRIPT}`, when: "always" });
+	self.contribute(PageHeadScripts, {
+		source: `${ACCENT_HEAD_SCRIPT}\n${TEXT_SIZE_HEAD_SCRIPT}\n${NO_ZOOM_HEAD_SCRIPT}`,
+		when: "always",
+	});
 });

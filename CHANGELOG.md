@@ -4,6 +4,10 @@
 
 - The plugin is now called Modern UI, once Island. Your settings stay.
 
+### Fixed
+
+- An iPhone no longer zooms the page in when you tap a field with small text, such as the one for an annotation.
+
 ## [0.2.0]
 
 ### Added

@@ -83,6 +83,13 @@
 		transition: border-color 140ms ease;
 	}
 
+	/* Only iOS knows this property. Under 16px, an iPhone zooms the page in when the field is tapped. */
+	@supports (-webkit-touch-callout: none) {
+		[data-annotation-editor] textarea {
+			font-size: max(16px, var(--semantic-typography-ui-secondary-font-size));
+		}
+	}
+
 	[data-annotation-editor] textarea:focus {
 		border-color: color-mix(in oklab, var(--semantic-color-border-information) 55%, transparent);
 		box-shadow: none;
