@@ -2,54 +2,7 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
-import { useState } from "react";
 import { TreeMotion } from "../tree-motion.ts";
-
-function Branch() {
-	const [open, setOpen] = useState(false);
-	return (
-		<ul data-coding-browse="">
-			<li>
-				<button data-coding-fold="test" aria-expanded={open} onClick={() => setOpen(!open)} type="button">
-					Project
-				</button>
-				{open && (
-					<div
-						ref={(node) => {
-							node?.style.setProperty("--rail-depth", "1");
-						}}
-					>
-						Session
-					</div>
-				)}
-			</li>
-			<li data-next="">Another project</li>
-		</ul>
-	);
-}
-
-it("reveals a project, moves the next row and cleans up an interrupted exit", async () => {
-	const page = await componentPage({});
-	page.render(
-		<>
-			<TreeMotion />
-			<Branch />
-		</>,
-	);
-	const button = await page.screen.findByRole("button", { name: "Project" });
-	const next = document.querySelector("[data-next]")!;
-	await page.user.click(button);
-	await waitFor(() => assert.ok(next.getAnimations().length));
-	assert.ok(page.screen.getByText("Session").getAnimations().length);
-	button.click();
-	await waitFor(() => assert.ok(document.querySelector("[data-island-tree-leaving]")?.hasAttribute("inert")));
-	button.click();
-	await waitFor(() => {
-		assert.equal(button.getAttribute("aria-expanded"), "true");
-		assert.equal(document.querySelector("[data-island-tree-leaving]"), null);
-		assert.equal(page.screen.getAllByText("Session").length, 1);
-	});
-});
 
 it("reveals a single file when it replaces an equally tall loading row", async () => {
 	const page = await componentPage({});
@@ -66,6 +19,8 @@ it("reveals a single file when it replaces an equally tall loading row", async (
 		</>,
 	);
 	const folder = await page.screen.findByRole("treeitem");
+	// TreeMotion listens from its effect on, which React may run after the first paint.
+	await new Promise((resolve) => setTimeout(resolve, 100));
 	const loading = document.createElement("div");
 	loading.style.height = "30px";
 	loading.setAttribute("aria-level", "2");

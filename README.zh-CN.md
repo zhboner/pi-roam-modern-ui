@@ -118,7 +118,8 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
   `attention-marks.ts` 记录看过的失败和清除过的请求。Roam 不记录失败时间，所以没有新消息的重试再次失败时不会重新进组。
 - `list-motion.ts` 让侧栏列表在任何变化后都从原位置滑到新位置。它只比较位置，不认识具体的分组，
   所以新增分组或行时不用单独处理。会话换到别的分组时，靠 id 认出是同一行。
-- `tree-motion.ts` 负责侧栏和文件树的展开与收起。侧栏把子列表嵌在父项中，文件树则用 `aria-level` 区分同级元素的层次。
+  被移除的行会以 `inert` 状态留在页面里，直到退场结束。项目的折叠也由它负责。
+- `tree-motion.ts` 负责文件树的展开与收起。文件树用 `aria-level` 区分同级元素的层次。
 - `rail-slide.tsx` 在侧栏开始滑动时就给每一栏定好最终宽度，文字只换行一次。
 
 ## 开发

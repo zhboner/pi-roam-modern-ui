@@ -5,9 +5,8 @@ import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useRef, useState } from "react";
 import { useListMotion } from "../list-motion.ts";
-import { TreeMotion } from "../tree-motion.ts";
 
-type Lists = { readonly group: readonly string[]; readonly project: readonly string[] };
+type Lists = { readonly group: readonly string[]; readonly project: readonly string[]; readonly after?: string };
 let show: (lists: Lists) => void = () => {};
 
 const Row = ({ id }: { readonly id: string }) => (
@@ -18,7 +17,7 @@ const Row = ({ id }: { readonly id: string }) => (
 
 function Rail({ first }: { readonly first: Lists }) {
 	const list = useRef<HTMLDivElement>(null);
-	const [{ group, project }, setLists] = useState(first);
+	const [{ group, project, after }, setLists] = useState(first);
 	show = setLists;
 	useListMotion(list);
 	return (
@@ -48,6 +47,7 @@ function Rail({ first }: { readonly first: Lists }) {
 							</ul>
 						</div>
 					</li>
+					{after === undefined ? null : <Row id={after} />}
 				</ul>
 			</div>
 		</div>
@@ -141,44 +141,52 @@ it("starts from the right place when a shorter list scrolls by itself", async ()
 	near(top("s9"), before);
 });
 
-function Tree() {
-	const list = useRef<HTMLUListElement>(null);
-	const [open, setOpen] = useState(false);
-	useListMotion(list);
-	return (
-		<ul data-coding-browse="" ref={list}>
-			<li>
-				<button aria-expanded={open} data-coding-fold="" onClick={() => setOpen(!open)} type="button">
-					Folder
-				</button>
-				{open ? (
-					<div
-						ref={(node) => {
-							node?.style.setProperty("--rail-depth", "1");
-						}}
-					>
-						Session
-					</div>
-				) : null}
-			</li>
-			<li data-coding-item="next">
-				<div>Next</div>
-			</li>
-		</ul>
-	);
-}
+const ghosts = () => [...document.querySelectorAll<HTMLElement>("#scroller [inert]")];
 
-it("leaves a branch the person folds to tree-motion.ts", async () => {
-	const page = await componentPage({});
-	page.render(
-		<>
-			<TreeMotion />
-			<Tree />
-		</>,
+it("takes the rows of a folding project in under the line below it", async () => {
+	await rail({ group: [], project: ["a", "b"], after: "next" });
+	const before = { a: top("a"), b: top("b"), next: top("next") };
+	await change({ group: [], project: [], after: "next" });
+	near(top("next"), before.next);
+	near(top("a"), before.a);
+	near(top("b"), before.b);
+	assert.ok(line("a").closest("[inert]"));
+	for (const animation of document.getAnimations()) animation.currentTime = 90;
+	// The lowest row is cut off right where the next line is by now.
+	const inset = Number.parseFloat(getComputedStyle(line("b")).clipPath.split(" ")[2] ?? "0");
+	near(line("b").getBoundingClientRect().bottom - inset, top("next"));
+	for (const animation of document.getAnimations()) animation.finish();
+	await waitFor(() => assert.deepEqual(ghosts(), []));
+});
+
+it("brings rows back that had not left yet, each once", async () => {
+	await rail({ group: [], project: ["a", "b"], after: "next" });
+	show({ group: [], project: [], after: "next" });
+	await frame();
+	await frame();
+	for (const animation of document.getAnimations()) {
+		animation.pause();
+		animation.currentTime = 60;
+	}
+	const before = top("next");
+	const opacity = Number(getComputedStyle(line("a")).opacity);
+	await change({ group: [], project: ["a", "b"], after: "next" });
+	near(top("next"), before);
+	const shown = [...document.querySelectorAll<HTMLElement>('[data-coding-item="a"] > div')].filter(
+		(each) => getComputedStyle(each).visibility === "visible",
 	);
-	const fold = await page.screen.findByRole("button", { name: "Folder" });
-	await new Promise((resolve) => setTimeout(resolve, 1200));
-	await page.user.click(fold);
-	await waitFor(() => assert.ok(line("next").parentElement!.getAnimations().length > 0));
-	assert.equal(moving("next"), false);
+	assert.equal(shown.length, 1);
+	assert.ok(Math.abs(Number(getComputedStyle(shown[0]!).opacity) - opacity) < 0.05);
+	for (const animation of document.getAnimations()) animation.finish();
+	await waitFor(() => assert.deepEqual(ghosts(), []));
+});
+
+it("shows a session that changes places only once", async () => {
+	await rail({ group: ["a", "x"], project: ["b"] });
+	await change({ group: [], project: ["a", "b"] });
+	const shown = [...document.querySelectorAll<HTMLElement>('[data-coding-item="a"] > div')].filter(
+		(each) => getComputedStyle(each).visibility === "visible",
+	);
+	assert.equal(shown.length, 1);
+	assert.ok(line("x").closest("[inert]"));
 });

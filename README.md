@@ -141,8 +141,9 @@ Settings are grouped into cards, with icons in the accent colour.
   in which order, `asks.ts` reads their Inbox, and `attention-marks.ts` holds the failures they saw and the requests they
   cleared. Roam keeps no time of a failure, so one that follows a retry without a new message doesn't come back.
 - `list-motion.ts` slides the lines of the rail's list after any change, from where they were. It compares places and knows
-  no part by name, so a new group or kind of row needs nothing of its own. Rows are followed across groups by their id.
-- `tree-motion.ts` reveals branches in the rail and Files. The rail nests children under their parent, while Files lists them as siblings by `aria-level`.
+  no part by name, so a new group or kind of row needs nothing of its own. Rows are followed across groups by their id, and
+  rows that are gone stay in the page, inert, until they are out of sight. It also folds the projects.
+- `tree-motion.ts` reveals folders in Files, which lists entries beside their folder by `aria-level`.
 - `rail-slide.tsx` gives each pane its final width as the rail starts to slide, so lines break once.
 
 ## Develop

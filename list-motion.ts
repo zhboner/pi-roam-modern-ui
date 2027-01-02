@@ -1,20 +1,31 @@
-// The rail's list slides, whatever changed it: a group that comes or goes, a session that moves, arrives or leaves.
-// Nothing here knows the parts of the list. After each change it compares where every line is with where it was, and
-// lets each start from there. A session that left one group for another slides across, found again by its id.
-// A branch the person folds is tree-motion.ts's own: it also cuts the rows off at the moving edge.
+// The rail's list slides, whatever changed it: a group that comes or goes, a project that folds, a session that moves,
+// arrives or leaves. Nothing here knows the parts of the list. After each change it compares where every line is with
+// where it was, and lets each start from there. A session that left one group for another slides across, found again by
+// its id. What is new comes out from under the line below it, and what is gone goes back under it.
 
 import { type RefObject, useEffect } from "react";
-import { treeMoves } from "./tree-motion.ts";
 
 const MOVE = { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" } as const;
 
 /** While the rail first fills, each level as it is read, nothing slides. */
 const FILLS = 1000;
 
-/** `y`: where a line lies in the list. */
-type Line = { readonly y: number; readonly height: number; readonly id: string | undefined };
+/** A line as laid out. `y`: where it lies in the list. */
+type Line = {
+	readonly y: number;
+	readonly height: number;
+	readonly id: string | undefined;
+	/** A project's line sticks at `inset` from the top, until the end of its rows at `end`. */
+	readonly sticks: { readonly inset: number; readonly end: number } | undefined;
+};
+
+/** All lines in their order, and what it takes to say where they show: `start`, where the list lies in its scroller. */
+type Layout = { readonly lines: ReadonlyMap<HTMLElement, Line>; readonly start: number };
 
 type Slide = { readonly animation: Animation; readonly from: number };
+
+/** Rows React took away, back in the page until they are out of sight. `y`: where their first line lay. */
+type Leaving = { readonly first: HTMLElement; readonly y: number; readonly rows: ReadonlyMap<string, HTMLElement> };
 
 /** The smallest parts of the list that hold no row of their own: a row's line, a group's label, a note. */
 function* linesIn(element: Element): Generator<HTMLElement> {
@@ -35,13 +46,29 @@ function offsetIn(element: HTMLElement, list: HTMLElement): number {
 	return at === list ? y : y - list.offsetTop;
 }
 
-/** The row `line` starts, if any. A project's line sticks to the top, its row does not. */
-function rowOf(line: HTMLElement): HTMLElement | undefined {
-	const row = line.parentElement;
-	return row?.matches("li") && row.firstElementChild === line ? row : undefined;
+function lineOf(line: HTMLElement, list: HTMLElement): Line {
+	const parent = line.parentElement;
+	const row = parent?.matches("li") && parent.firstElementChild === line ? parent : undefined;
+	const style = getComputedStyle(line);
+	const y = offsetIn(row ?? line, list);
+	return {
+		y,
+		height: line.offsetHeight,
+		id: row?.dataset.codingItem ?? row?.dataset.codingPinnedItem,
+		sticks:
+			row !== undefined && style.position === "sticky"
+				? { inset: Number.parseFloat(style.top) || 0, end: y + row.offsetHeight }
+				: undefined,
+	};
 }
 
-const idOf = (row: HTMLElement | undefined) => row?.dataset.codingItem ?? row?.dataset.codingPinnedItem;
+/** How far below its scroller's top `line` shows while that is scrolled to `scroll`. */
+function placeOf({ y, height, sticks }: Line, start: number, scroll: number): number {
+	const place = start + y - scroll;
+	return sticks === undefined || place >= sticks.inset
+		? place
+		: Math.max(place, Math.min(sticks.inset, start + sticks.end - height - scroll));
+}
 
 function scrollerOf(element: HTMLElement): HTMLElement | undefined {
 	for (let at = element.parentElement; at !== null; at = at.parentElement)
@@ -49,22 +76,39 @@ function scrollerOf(element: HTMLElement): HTMLElement | undefined {
 	return undefined;
 }
 
+/** The topmost element above `element`, itself taken from the page. */
+function rootOf(element: HTMLElement): HTMLElement {
+	let at = element;
+	while (at.parentElement !== null) at = at.parentElement;
+	return at;
+}
+
 /** Slides the lines of `list` from now on. Answers how to stop. */
 export function moveLines(list: HTMLElement): () => void {
-	let lines = new Map<HTMLElement, Line>();
-	const slides = new Map<HTMLElement, Slide>();
 	const scroller = scrollerOf(list);
+	let before: Layout = { lines: new Map(), start: 0 };
+	const slides = new Map<HTMLElement, Slide>();
+	const leaving = new Map<HTMLElement, Leaving>();
 	/** Where the list was scrolled in the last frame. One that gets shorter may scroll by itself. */
 	let scrolled = scroller?.scrollTop ?? 0;
 	let filled: number | undefined;
 	let changed = false;
+	/** What was taken from the page since the last look, and from where. */
+	const taken = new Map<Node, HTMLElement>();
 
+	const layout = (): Layout => ({
+		lines: new Map([...linesIn(list)].map((line) => [line, lineOf(line, list)])),
+		start:
+			scroller === undefined
+				? list.getBoundingClientRect().top
+				: list.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop,
+	});
 	/** How far `line` is from its place now. */
 	const offset = (line: HTMLElement) => {
 		const slide = slides.get(line);
 		return slide === undefined ? 0 : slide.from * (1 - (slide.animation.effect?.getComputedTiming().progress ?? 1));
 	};
-	const run = (line: HTMLElement, from: number, frames: Keyframe[]) => {
+	const run = (line: HTMLElement, from: number, frames: Keyframe[]): Animation => {
 		slides.get(line)?.animation.cancel();
 		const animation = line.animate(frames, MOVE);
 		slides.set(line, { animation, from });
@@ -72,56 +116,173 @@ export function moveLines(list: HTMLElement): () => void {
 			if (slides.get(line)?.animation === animation) slides.delete(line);
 		};
 		animation.finished.then(done, () => {});
+		return animation;
+	};
+	const drop = (root: HTMLElement) => {
+		leaving.delete(root);
+		root.remove();
+	};
+	/** Keeps leaving rows where they were while the list around them has a new layout. */
+	const hold = (root: HTMLElement, { first, y }: Leaving) => {
+		root.style.top = `${Number.parseFloat(root.style.top) + y - offsetIn(first, list)}px`;
+	};
+	/** Puts `root` back into `parent`, over its old place and without taking room. */
+	const putBack = (root: HTMLElement, parent: HTMLElement, rows: Leaving) => {
+		root.inert = true;
+		Object.assign(root.style, { position: "absolute", top: "0px", left: "0px", width: `${parent.clientWidth}px` });
+		parent.append(root);
+		root.style.left = `${parent.getBoundingClientRect().left - root.getBoundingClientRect().left}px`;
+		leaving.set(root, rows);
+		hold(root, rows);
 	};
 
 	const look = () => {
-		const now = new Map<HTMLElement, Line>();
-		const stuck = new Set<HTMLElement>();
-		for (const line of linesIn(list)) {
-			const row = rowOf(line);
-			const own = offsetIn(line, list);
-			const y = row === undefined ? own : offsetIn(row, list);
-			if (getComputedStyle(line).position === "sticky" && own - y > 1) stuck.add(line);
-			now.set(line, { y, height: line.offsetHeight, id: idOf(row) });
-		}
-		const before = lines;
-		const scroll = scroller?.scrollTop ?? 0;
+		const was = before;
 		const scrolledBefore = scrolled;
-		lines = now;
-		scrolled = scroll;
+		const now = layout();
+		const scroll = scroller?.scrollTop ?? 0;
+		const parents = new Map(taken);
 		const moves = changed && filled !== undefined && performance.now() - filled > FILLS;
+		before = now;
+		scrolled = scroll;
 		changed = false;
-		if (now.size > 0) filled ??= performance.now();
-		if (!moves || before.size === 0 || treeMoves() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		taken.clear();
+		if (now.lines.size > 0) filled ??= performance.now();
+		for (const [root, rows] of leaving) {
+			if (root.isConnected) hold(root, rows);
+			else leaving.delete(root);
+		}
+		if (!moves || was.lines.size === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+		const room = scroller?.clientHeight ?? innerHeight;
+		const shows = (place: number, height: number) => place + height > 0 && place < room;
+		const placeNow = (line: Line) => placeOf(line, now.start, scroll);
+		const placeBefore = (line: Line) => placeOf(line, was.start, scrolledBefore);
 
 		const gone = new Map<string, HTMLElement>();
-		for (const [line, { id }] of before) if (id !== undefined && !now.has(line)) gone.set(id, line);
-		const top = scroll - list.offsetTop;
-		const room = scroller?.clientHeight ?? innerHeight;
-		const starts: (() => void)[] = [];
-		for (const [line, { y, height, id }] of now) {
-			if (stuck.has(line)) continue;
-			const old = before.has(line) ? line : id === undefined ? undefined : gone.get(id);
-			const was = old === undefined ? undefined : before.get(old);
-			const shown = (at: number) => at + height > top && at < top + room;
-			if (old === undefined || was === undefined) {
-				if (shown(y))
-					starts.push(() => run(line, 0, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }]));
+		for (const [line, { id }] of was.lines) if (id !== undefined && !now.lines.has(line)) gone.set(id, line);
+		const crossed = new Set<HTMLElement>();
+		/** How far each line that stays starts from its place. */
+		const starts = new Map<HTMLElement, number>();
+		const arrives: HTMLElement[] = [];
+		for (const [line, at] of now.lines) {
+			const old = was.lines.has(line) ? line : at.id === undefined ? undefined : gone.get(at.id);
+			const from = old === undefined ? undefined : was.lines.get(old);
+			if (old === undefined || from === undefined) arrives.push(line);
+			else {
+				if (old !== line) crossed.add(old);
+				starts.set(line, placeBefore(from) - placeNow(at) + offset(old));
+			}
+		}
+
+		/** The top of what follows each line of `lines`: where that is at the start and where it ends. */
+		const edgesOf = ({ lines }: Layout) => {
+			const bottom = (layout: Layout, at: number) =>
+				layout.start - at + Math.max(0, ...[...layout.lines.values()].map(({ y, height }) => y + height));
+			let edge = { from: bottom(was, scrolledBefore), to: bottom(now, scroll) };
+			const edges = new Map<HTMLElement, typeof edge>();
+			for (const line of [...lines.keys()].reverse()) {
+				edges.set(line, edge);
+				const at = now.lines.get(line);
+				if (at === undefined || !was.lines.has(line)) continue;
+				const to = placeNow(at);
+				edge = { from: to + (starts.get(line) ?? 0), to };
+			}
+			return edges;
+		};
+		/** Cuts a line that ends at `bottom` off at `edge`. Below it nothing is cut. */
+		const cut = (bottom: number, edge: number) => `inset(0 0 ${Math.max(0, bottom - edge)}px 0)`;
+
+		const plays: (() => void)[] = [];
+		for (const [line, from] of starts) {
+			const at = now.lines.get(line)!;
+			const place = placeNow(at);
+			// One already on its way there goes on.
+			const old = was.lines.get(line);
+			if (old !== undefined && Math.abs(placeBefore(old) - place) < 1) continue;
+			if (Math.abs(from) < 1 || !(shows(place, at.height) || shows(place + from, at.height))) continue;
+			plays.push(() => run(line, from, [{ translate: `0 ${from}px` }, { translate: "0 0" }]));
+		}
+
+		const below = edgesOf(now);
+		for (const line of arrives) {
+			const at = now.lines.get(line)!;
+			const place = placeNow(at);
+			if (!shows(place, at.height)) continue;
+			const edge = below.get(line)!;
+			// Folded and opened again before it was out of sight.
+			let opacity = "0";
+			for (const { rows } of leaving.values()) {
+				const same = at.id === undefined ? undefined : rows.get(at.id);
+				if (same === undefined) continue;
+				opacity = getComputedStyle(same).opacity;
+				plays.push(() => {
+					same.style.visibility = "hidden";
+				});
+			}
+			const bottom = place + at.height;
+			plays.push(() =>
+				run(line, 0, [
+					{ opacity, clipPath: cut(bottom, edge.from) },
+					{ opacity: 1, clipPath: cut(bottom, edge.to) },
+				]),
+			);
+		}
+
+		const belowBefore = edgesOf(was);
+		const leaves = new Map<HTMLElement, { readonly line: HTMLElement; readonly frames: Keyframe[] }[]>();
+		for (const [line, at] of was.lines) {
+			if (now.lines.has(line)) continue;
+			const root = rootOf(line);
+			const shift = offset(line);
+			const place = placeBefore(at) + shift;
+			if (crossed.has(line) || !parents.has(root) || !shows(place, at.height)) {
+				line.style.visibility = "hidden";
 				continue;
 			}
-			const shift = was.y - scrolledBefore - (y - scroll);
-			if (Math.abs(shift) < 1 && old === line) continue;
-			const from = shift + offset(old);
-			if (Math.abs(from) < 1 || !(shown(y) || shown(y + from))) continue;
-			starts.push(() => run(line, from, [{ translate: `0 ${from}px` }, { translate: "0 0" }]));
+			const edge = belowBefore.get(line)!;
+			const bottom = place + at.height;
+			const translate = `0 ${shift}px`;
+			const frames = [
+				{ opacity: getComputedStyle(line).opacity || 1, translate, clipPath: cut(bottom, edge.from) },
+				{ opacity: 0, translate, clipPath: cut(bottom, edge.to) },
+			];
+			const lines = leaves.get(root);
+			if (lines === undefined) leaves.set(root, [{ line, frames }]);
+			else lines.push({ line, frames });
 		}
 		// Everything is measured before the first line moves, or each would have the list laid out again.
-		for (const start of starts) start();
+		for (const play of plays) play();
+		for (const [root, lines] of leaves) {
+			const parent = parents.get(root)!;
+			if (root.isConnected || !list.contains(parent)) continue;
+			const first = lines[0]!.line;
+			const at = was.lines.get(first)!;
+			const rows = new Map<string, HTMLElement>();
+			for (const { line } of lines) {
+				const id = was.lines.get(line)?.id;
+				if (id !== undefined) rows.set(id, line);
+			}
+			putBack(root, parent, { first, y: placeBefore(at) - now.start + scroll, rows });
+			const animations = lines.map(({ line, frames }) => run(line, 0, frames));
+			void Promise.allSettled(animations.map(({ finished }) => finished)).then(() => drop(root));
+		}
 	};
 
 	// Called once the list is laid out and before it is painted, also where its size stays.
 	const laidOut = new ResizeObserver(look);
-	const edits = new MutationObserver(() => {
+	const edits = new MutationObserver((records) => {
+		let real = false;
+		for (const { target, addedNodes, removedNodes } of records) {
+			// Rows that leave are put back and dropped here, which changes nothing of the list.
+			for (const node of addedNodes) if (!(node instanceof HTMLElement && node.inert)) real = true;
+			for (const node of removedNodes) {
+				if (node instanceof HTMLElement && node.inert) continue;
+				real = true;
+				if (target instanceof HTMLElement) taken.set(node, target);
+			}
+		}
+		if (!real) return;
 		changed = true;
 		laidOut.unobserve(list);
 		laidOut.observe(list);
@@ -137,6 +298,7 @@ export function moveLines(list: HTMLElement): () => void {
 		edits.disconnect();
 		scroller?.removeEventListener("scroll", onScroll);
 		for (const { animation } of slides.values()) animation.cancel();
+		for (const root of leaving.keys()) drop(root);
 	};
 }
 
