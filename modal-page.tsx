@@ -69,7 +69,15 @@ function holdDialog(mode: keyof typeof MODAL_SELECTOR): () => void {
 		if (card.getAttribute("aria-label") !== title) card.setAttribute("aria-label", title);
 	};
 	sync();
-	const observer = new MutationObserver(sync);
+	// The rail and a running session behind the card change all the time. Only new elements can be a part to hold, and
+	// only a change in the card can be its title.
+	const observer = new MutationObserver((records) => {
+		const matters = records.some(
+			({ target, addedNodes }) =>
+				card?.contains(target) || [...addedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE),
+		);
+		if (matters || card?.isConnected !== true) sync();
+	});
 	observer.observe(document.body, { childList: true, subtree: true });
 	return () => {
 		observer.disconnect();
@@ -88,35 +96,66 @@ function holdDialog(mode: keyof typeof MODAL_SELECTOR): () => void {
 	};
 }
 
-/** Shows `fade` while the card has more below. The card scrolls itself or holds what does. */
+/**
+ * Shows `fade` while the card has more below. The card scrolls itself or holds what does. Finding that means measuring
+ * everything in the card, so it is done as the card changes, and a scroll measures only what was found.
+ */
 function holdFade(mode: keyof typeof MODAL_SELECTOR, fade: HTMLElement): () => void {
 	let frame = 0;
+	let stale = true;
+	let card: HTMLElement | null = null;
+	let scrollers: HTMLElement[] = [];
+	const tall = (element: HTMLElement) => card !== null && element.clientHeight > card.clientHeight / 2;
+	const scrolls = (element: HTMLElement) => /auto|scroll/.test(getComputedStyle(element).overflowY);
 	const check = () => {
 		frame = 0;
-		const card = document.querySelector<HTMLElement>(MODAL_SELECTOR[mode]);
-		const more =
-			card !== null &&
-			[card, ...card.querySelectorAll<HTMLElement>("*")].some(
-				(element) =>
-					element.clientHeight > card.clientHeight / 2 &&
-					element.scrollHeight - element.clientHeight - element.scrollTop > 8 &&
-					/auto|scroll/.test(getComputedStyle(element).overflowY),
-			);
+		if (stale) {
+			stale = false;
+			card = document.querySelector<HTMLElement>(MODAL_SELECTOR[mode]);
+			scrollers =
+				card === null
+					? []
+					: [card, ...card.querySelectorAll<HTMLElement>("*")].filter(
+							(element) => tall(element) && scrolls(element),
+						);
+		}
+		const more = scrollers.some(
+			(element) =>
+				tall(element) && element.scrollHeight - element.clientHeight - element.scrollTop > 8 && scrolls(element),
+		);
 		fade.toggleAttribute("data-shown", more);
 	};
 	const later = () => {
 		if (frame === 0) frame = requestAnimationFrame(check);
 	};
+	const remeasure = () => {
+		stale = true;
+		later();
+	};
+	const onScroll = ({ target }: Event) => {
+		if (!(target instanceof HTMLElement) || !card?.contains(target)) return;
+		// Styles alone may have made it scroll since the card was measured.
+		if (!scrollers.includes(target)) scrollers.push(target);
+		later();
+	};
 	check();
-	const observer = new MutationObserver(later);
+	// What changes behind the card leaves it as it is. Another card comes beside this one or in its place.
+	const observer = new MutationObserver((records) => {
+		if (stale) return;
+		if (
+			card?.isConnected !== true ||
+			records.some(({ target }) => target === card?.parentElement || card?.contains(target))
+		)
+			remeasure();
+	});
 	observer.observe(document.body, { childList: true, subtree: true });
-	document.addEventListener("scroll", later, { capture: true, passive: true });
-	window.addEventListener("resize", later);
+	document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+	window.addEventListener("resize", remeasure);
 	return () => {
 		cancelAnimationFrame(frame);
 		observer.disconnect();
-		document.removeEventListener("scroll", later, { capture: true });
-		window.removeEventListener("resize", later);
+		document.removeEventListener("scroll", onScroll, { capture: true });
+		window.removeEventListener("resize", remeasure);
 	};
 }
 
