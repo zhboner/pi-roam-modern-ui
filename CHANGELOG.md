@@ -5,6 +5,10 @@
 - A Needs attention group at the top of the rail, with the sessions of every project that ask you something, failed or
   have an unread answer. Clear empties it, with Undo for 8 seconds.
 
+### Changed
+
+- The rail's list slides whenever its lines move: as a group comes or goes, or a session arrives, leaves or changes place.
+
 ## [0.3.0]
 
 ### Added

@@ -18,11 +18,12 @@ import {
 	useSelection,
 } from "@earendil-works/pi-roam/v1/web";
 import { type HeldLevel, type LevelModel, type RailModel, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
-import { type CSSProperties, memo, useCallback, useEffect, useMemo, useState } from "react";
+import { type CSSProperties, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AsksRead, useAsks } from "./asks.ts";
 import { type Attention, AttentionGroup, AttentionNotice, railRowOf, useAttention } from "./attention-rows.tsx";
 import { isInactive } from "./inactive.ts";
 import { InactiveRows } from "./inactive-rows.tsx";
+import { useListMotion } from "./list-motion.ts";
 import { messages } from "./messages.ts";
 import { RailDock } from "./rail-dock.tsx";
 import { RailNew } from "./rail-new.tsx";
@@ -57,6 +58,8 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 	const sessions = useSelection(RailSessions, { workspace: whole.root, screen: CodingApp });
 	// Without the list (a guest may not hold it) the group can't show them, so the tree keeps them.
 	const listed = sessions.kind === "ready";
+	const browse = useRef<HTMLDivElement>(null);
+	useListMotion(browse);
 	const asks = useAsks();
 	const attention = useAttention(whole.root, sessions, asks);
 	const { ids, settled } = attention;
@@ -88,7 +91,7 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 					))}
 				</AsksRead>
 			</div>
-			<div className={styles.browse} data-coding-browse="">
+			<div className={styles.browse} data-coding-browse="" ref={browse}>
 				<AttentionGroup attention={attention} model={whole} />
 				{body.map(({ part, title, component: Section }) => (
 					<section className={styles.section} data-coding-section={part} key={part}>

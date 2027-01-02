@@ -37,6 +37,10 @@ function filesBelow(folder: Element) {
 	return rows;
 }
 
+/** Whether a branch is on its way, from the press on. */
+let moving = false;
+export const treeMoves = (): boolean => moving;
+
 const NESTED = ":scope > div[style*='--rail-depth']";
 
 /** The rows have their final layout throughout. Reveal the branch and shift the following rows by the same distance. */
@@ -135,9 +139,12 @@ export function TreeMotion() {
 			stop();
 			if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 			const cancel = watch(button, row, box, flat, () => {
-				if (stop === cancel) stop = () => {};
+				if (stop !== cancel) return;
+				stop = () => {};
+				moving = false;
 			});
 			stop = cancel;
+			moving = true;
 		};
 		document.addEventListener("click", press, true);
 		document.addEventListener("keydown", press, true);
