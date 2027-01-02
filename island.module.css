@@ -203,7 +203,7 @@
 	}
 
 	[data-coding-sidebar]:not([data-collapsed]) [data-coding-rail-foot] {
-		padding-inline-start: 12px;
+		padding-inline-start: 10px;
 	}
 
 	[data-coding-rail-actions] {
@@ -253,8 +253,8 @@
 	}
 
 	[data-coding-rail-actions] :is([data-coding-new], [data-command-menu-button]) svg {
-		inline-size: 13.5px;
-		block-size: 13.5px;
+		inline-size: 16px;
+		block-size: 16px;
 	}
 
 	[data-coding-rail-actions]:has(> div > [data-coding-new]):has(> [data-command-menu-button]) {
@@ -1076,12 +1076,24 @@
 
 	/* ---- The composer: rounded input card, with model pickers & context footer cleanly below it ---- */
 
+	/* The field's round buttons, then the line of small ones below it; on a phone both grow to a finger's size. */
 	[data-composer] {
+		--composer-button: 32px;
+		--composer-icon: 18px;
+		--composer-foot-button: 28px;
+		--composer-foot-icon: 16px;
 		gap: 5px;
 		padding: 0;
 		border: 0;
 		border-radius: 0;
 		background: none;
+
+		@media (width < 48rem) {
+			--composer-button: 40px;
+			--composer-icon: 20px;
+			--composer-foot-button: 36px;
+			--composer-foot-icon: 18px;
+		}
 	}
 
 	[data-composer] [data-composer-field] {
@@ -1118,19 +1130,19 @@
 	}
 
 	[data-composer-attach] {
-		inline-size: 26px;
-		block-size: 26px;
+		inline-size: var(--composer-button);
+		block-size: var(--composer-button);
 		border-radius: 50%;
 	}
 
 	[data-composer-attach] svg {
-		inline-size: 13.5px;
-		block-size: 13.5px;
+		inline-size: var(--composer-icon);
+		block-size: var(--composer-icon);
 	}
 
 	[data-composer] :is([data-composer-send], [data-composer-stop]) {
-		inline-size: 26px;
-		block-size: 26px;
+		inline-size: var(--composer-button);
+		block-size: var(--composer-button);
 		border-radius: 50%;
 		background: var(--island-accent);
 		color: var(--island-on-accent);
@@ -1138,8 +1150,8 @@
 	}
 
 	[data-composer] :is([data-composer-send], [data-composer-stop]) svg {
-		inline-size: 13.5px;
-		block-size: 13.5px;
+		inline-size: var(--composer-icon);
+		block-size: var(--composer-icon);
 	}
 
 	[data-composer] :is([data-composer-send], [data-composer-stop]):hover:not(:disabled) {
@@ -1151,14 +1163,14 @@
 		color: var(--semantic-color-text-secondary);
 	}
 
-	/* Keep the composer's bottom padding aligned with the left rail foot (dock 16px + half of 28px = 30px). */
+	/* The footer stands level with the left rail's foot: 16px + half of 28px here, 14px + half of 32px there. */
 	[data-coding-app="desktop"] [data-main-foot] {
 		padding-block-end: 16px;
 	}
 
 	[data-composer] [data-composer-footer] {
 		align-items: center;
-		min-block-size: 28px;
+		min-block-size: var(--composer-foot-button);
 		margin-inline: 0;
 		padding: 0 7px;
 		gap: 6px;
@@ -1189,6 +1201,7 @@
 
 	@media (width < 48rem) {
 		[data-composer-footer] [data-providers-picker="pick"] {
+			min-block-size: var(--composer-foot-button);
 			font-size: 0.8125rem;
 		}
 	}
@@ -1212,9 +1225,14 @@
 		color: var(--semantic-color-text-secondary);
 	}
 
+	[data-island-footer] [data-icon-button] {
+		inline-size: var(--composer-foot-button);
+		block-size: var(--composer-foot-button);
+	}
+
 	[data-island-footer] [data-icon-button] svg {
-		inline-size: 13px;
-		block-size: 13px;
+		inline-size: var(--composer-foot-icon);
+		block-size: var(--composer-foot-icon);
 	}
 
 	[data-composer-figures] [data-figure="cache"] {
@@ -1244,8 +1262,8 @@
 	}
 
 	[data-figure="context"] [role="meter"]::before {
-		inline-size: 13.5px;
-		block-size: 13.5px;
+		inline-size: var(--composer-foot-icon);
+		block-size: var(--composer-foot-icon);
 		border-radius: 50%;
 		background: conic-gradient(var(--island-accent-text) var(--island-context, 0%), var(--island-ring) 0);
 		mask: radial-gradient(closest-side, transparent 56%, #000 62%);

@@ -1,16 +1,28 @@
+/* Under a mouse 18px icons in 32px buttons, on a phone 20px ones in a finger's 44px. The paddings keep the icons' middle
+ * where the list's icons (from the side) and the composer's footer (30px from the bottom) have theirs. */
 .foot {
+	--foot-button: 32px;
+	--foot-icon: 18px;
 	display: flex;
 	align-items: center;
 	gap: 4px;
 	box-sizing: content-box;
-	block-size: 28px;
-	padding: 0 6px 16px 20px;
+	block-size: var(--foot-button);
+	padding: 0 6px 14px 18px;
 }
 
 .foot[data-collapsed] {
 	flex-direction: column;
 	block-size: auto;
-	padding: 8px 0 16px;
+	padding: 8px 0 14px;
+}
+
+@media (width < 48rem) {
+	.foot {
+		--foot-button: 44px;
+		--foot-icon: 20px;
+		padding: 0 6px 8px 12px;
+	}
 }
 
 .spacer {
@@ -23,11 +35,11 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	inline-size: 28px;
-	block-size: 28px;
+	inline-size: var(--foot-button);
+	block-size: var(--foot-button);
 	padding: 0;
 	border: 0;
-	border-radius: 9px;
+	border-radius: 10px;
 	background: transparent;
 	color: var(--semantic-color-text-secondary);
 	text-decoration: none;
@@ -55,8 +67,8 @@
 }
 
 .icon[class] {
-	inline-size: 28px;
-	block-size: 28px;
+	inline-size: var(--foot-button);
+	block-size: var(--foot-button);
 	color: var(--semantic-color-text-secondary);
 }
 
@@ -64,12 +76,13 @@
 	color: var(--semantic-color-text-primary);
 }
 
+.mark > svg,
 .linkIcon > svg,
 .collapse > svg,
 .icon > svg,
 .inbox > svg {
-	inline-size: 15px;
-	block-size: 15px;
+	inline-size: var(--foot-icon);
+	block-size: var(--foot-icon);
 }
 
 .inbox {
@@ -88,11 +101,11 @@
 }
 
 .layers {
-	inline-size: 15px;
-	block-size: 15px;
+	inline-size: var(--foot-icon);
+	block-size: var(--foot-icon);
 	fill: none;
 	stroke: currentColor;
-	stroke-width: 1.5;
+	stroke-width: 1.35;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
@@ -116,13 +129,13 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	inline-size: 28px;
-	block-size: 28px;
+	inline-size: var(--foot-button);
+	block-size: var(--foot-button);
 	min-inline-size: 0;
 	min-block-size: 0;
 	padding: 0;
 	gap: 0;
-	border-radius: 9px;
+	border-radius: 10px;
 	font-size: 0;
 	line-height: 0;
 	color: var(--semantic-color-text-secondary);
@@ -146,8 +159,8 @@
 }
 
 .plugins [data-plugins-chip] > svg {
-	inline-size: 15px;
-	block-size: 15px;
+	inline-size: var(--foot-icon);
+	block-size: var(--foot-icon);
 }
 
 .plugins [data-plugins-chip="updates"] > svg,

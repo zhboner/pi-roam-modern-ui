@@ -4,7 +4,7 @@
 
 /* As large as the button for the work location beside it. Its content is a copy of Roam's, which reads the height. */
 .share {
-	--share-height: 13.5px;
+	--share-height: var(--composer-foot-icon);
 
 	display: inline-flex;
 	flex: 0 1 auto;
@@ -12,9 +12,9 @@
 	justify-content: center;
 	gap: 5px;
 	box-sizing: border-box;
-	min-inline-size: 24px;
+	min-inline-size: var(--composer-foot-button);
 	max-inline-size: 12rem;
-	block-size: 24px;
+	block-size: var(--composer-foot-button);
 	padding: 0 4px;
 	border: 0;
 	border-radius: 7px;
