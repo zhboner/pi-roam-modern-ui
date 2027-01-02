@@ -66,24 +66,11 @@
 	pointer-events: none;
 }
 
-/* The rows grow from nothing, or from the height of the group they take over from (rail-view.tsx), which lifts the line above them. A browser that can't ease to `auto` shows them at once. */
+/* rail-dock.tsx moves their height. */
 .dock :is([data-island-inactive-rows], [data-coding-archived]) {
-	interpolate-size: allow-keywords;
-	block-size: auto;
 	max-block-size: 45dvh;
 	overflow: hidden auto;
 	overscroll-behavior: contain;
-	transition: block-size 260ms var(--island-ease);
-
-	@starting-style {
-		block-size: var(--dock-from, 0);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.dock :is([data-island-inactive-rows], [data-coding-archived]) {
-		transition: none;
-	}
 }
 
 .fold {

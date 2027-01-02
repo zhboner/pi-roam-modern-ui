@@ -105,7 +105,8 @@ pi-roam plugin install git:github.com/zhboner/pi-roam-modern-ui
 - `transcript-dock.tsx` 负责输入框所在的底部区域，手机上随滚动隐藏。间距照抄自 Roam，Roam 更新后要对照检查。
 - `modal-page.tsx` 把设置和插件页显示为弹窗，后面衬着侧栏。
 - `rail-view.tsx` 代替 Roam 自己的侧栏视图，加上「未活跃」分组和固定的底部。`inactive.ts` 判断哪些会话算未活跃，
-  服务端通过 `rail-sessions.ts` 列出会话。`rail-new.tsx` 照抄 Roam 的「新建」按钮，因为 Roam 没有单独提供它，
+  服务端通过 `rail-sessions.ts` 列出会话。`rail-dock.tsx` 让底部一次只展开一个分组，
+  并负责高度动画。`rail-new.tsx` 照抄 Roam 的「新建」按钮，因为 Roam 没有单独提供它，
   Roam 更新后要对照检查。
 - `rail-slide.tsx` 在侧栏开始滑动时就给每一栏定好最终宽度，文字只换行一次。
 

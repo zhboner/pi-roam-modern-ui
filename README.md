@@ -121,7 +121,8 @@ Settings are grouped into cards, with icons in the accent colour.
   spacing is a copy of Roam's, so compare the two after a Roam update.
 - `modal-page.tsx` shows Settings and the Plugins page as a dialog over the page, with the coding rail behind it.
 - `rail-view.tsx` draws the rail in place of Roam's view of it, with the Inactive group and the foot. `inactive.ts` says
-  which sessions are inactive, and the server lists them through `rail-sessions.ts`. `rail-new.tsx` is a copy of Roam's
+  which sessions are inactive, and the server lists them through `rail-sessions.ts`. `rail-dock.tsx` opens one group at the foot at a
+  time and moves its height. `rail-new.tsx` is a copy of Roam's
   New button, which Roam does not offer apart, so compare the two after a Roam update.
 - `rail-slide.tsx` gives each pane its final width as the rail starts to slide, so lines break once.
 
