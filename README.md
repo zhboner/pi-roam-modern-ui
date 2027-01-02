@@ -81,6 +81,8 @@ Settings are grouped into cards, with icons in the accent colour.
 - Long lines of code scroll sideways on a phone, with the copy button always in reach.
 - In the rail each project has a fixed colour on its folder. Its name stays in sight while you scroll, and a
   folded project shows a mark when one of its sessions is unread. Search is a round button beside New.
+- Sessions nothing happened in for a day move to an Inactive group, from every project. Unread, working, failed and pinned
+  ones stay where they are. Inactive and Archive keep to the rail's foot, and rise from there as you open them.
 - On a phone the composer moves out as you scroll down a conversation. It comes back as you scroll up or reach the end.
 - Settings and the Plugins page open as a card over the page. On a phone they fill it, as in Roam.
 - Archiving a session shows a note with Undo for 8 seconds.
@@ -118,6 +120,9 @@ Settings are grouped into cards, with icons in the accent colour.
 - `transcript-dock.tsx` draws the area that holds the composer, and on a phone moves it out as the reader scrolls on. Its
   spacing is a copy of Roam's, so compare the two after a Roam update.
 - `modal-page.tsx` shows Settings and the Plugins page as a dialog over the page, with the coding rail behind it.
+- `rail-view.tsx` draws the rail in place of Roam's view of it, with the Inactive group and the foot. `inactive.ts` says
+  which sessions are inactive, and the server lists them through `rail-sessions.ts`. `rail-new.tsx` is a copy of Roam's
+  New button, which Roam does not offer apart, so compare the two after a Roam update.
 - `rail-slide.tsx` gives each pane its final width as the rail starts to slide, so lines break once.
 
 ## Develop

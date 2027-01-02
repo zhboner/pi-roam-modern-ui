@@ -1,10 +1,10 @@
-/* The note after an archive, over the rail's foot. */
+/* The note after an archive, over the rail's foot and the groups above it (rail-view.module.css). */
 
 .notice {
 	position: fixed;
 	inset-block-end: 56px;
 	inset-inline-start: 10px;
-	z-index: 2;
+	z-index: 5;
 	box-sizing: border-box;
 	inline-size: min(calc(var(--rail-width, 304px) - 20px), 320px);
 	padding: 8px 8px 8px 16px;

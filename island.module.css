@@ -313,10 +313,16 @@
 		grid-template-columns: minmax(0, 1fr) auto auto;
 	}
 
-	/* The list fades into the tint, which is what lies under it. The fade covers the projects' sticky names too. */
+	/* The list fades out above the groups at the rail's foot (rail-view.module.css), not over them. */
 	[data-coding-sidebar] [class*="scroll-area-module_root"]::after {
-		z-index: 3;
-		background: linear-gradient(transparent, var(--island-window));
+		content: none;
+	}
+
+	/* The rail is at least as tall as its scroller, so those groups stand at the foot under a short list too. */
+	[data-coding-sidebar] [data-coding-rail-scroll] > [class*="sidebar-module_contentInner"] {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-block-size: 100%;
 	}
 
 	/* ---- The rail's list: flat directly on the rail's tint, compact typography, unread dot on the far left ---- */
@@ -342,7 +348,7 @@
 
 	[data-coding-item] > div:first-child,
 	[data-coding-pinned-item] > div,
-	[data-coding-archive] li > button {
+	:is([data-coding-archive], [data-island-inactive]) li > button {
 		min-block-size: 36px;
 		border-radius: 11px;
 	}
@@ -350,7 +356,7 @@
 	@media (width >= 48rem) {
 		[data-coding-item] > div:first-child,
 		[data-coding-pinned-item] > div,
-		[data-coding-archive] li > button {
+		:is([data-coding-archive], [data-island-inactive]) li > button {
 			min-block-size: 34px;
 			font-size: 0.84375rem;
 		}
@@ -379,11 +385,12 @@
 
 		:is([data-coding-item], [data-coding-pinned-item])
 			:is([data-coding-row], [data-coding-thing], [data-coding-inert]),
-		[data-coding-archive] li > button {
+		:is([data-coding-archive], [data-island-inactive]) li > button,
+		[data-coding-archived-row] :is([data-coding-archived-name], [data-coding-archived-in]) {
 			font-size: 0.9375rem;
 		}
 
-		:is([data-coding-item], [data-coding-pinned-item]) [data-coding-session-time] {
+		:is([data-coding-session-time], [data-coding-archived-at]) {
 			font-size: 0.8125rem;
 		}
 	}

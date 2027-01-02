@@ -1,0 +1,43 @@
+/* Roam's measures for "+ New" and its ⋯ (rail.module.css there). island.module.css gives the row its look. */
+.top {
+	gap: 0;
+	min-inline-size: 0;
+	padding-inline-end: var(--rail-row-end);
+}
+
+.top:has(> .action:focus-visible) {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+}
+
+.action {
+	flex: 1;
+	justify-content: flex-start;
+	min-inline-size: 0;
+	background: transparent;
+}
+
+.action:focus-visible {
+	outline: none;
+}
+
+.more {
+	flex: none;
+	margin-inline-end: calc((var(--semantic-dimension-size-icon) - var(--semantic-dimension-size-small)) / 2);
+}
+
+.touch {
+	min-block-size: var(--semantic-dimension-size-large);
+	min-inline-size: var(--semantic-dimension-size-x-large);
+	margin-inline-end: calc(-1 * var(--rail-row-end));
+}
+
+@media (hover: hover) and (width >= 48rem) {
+	.more {
+		opacity: 0;
+	}
+
+	.top:is(:hover, :has(:focus-visible)) > .more,
+	.more[data-popup-open] {
+		opacity: 1;
+	}
+}

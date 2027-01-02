@@ -9,6 +9,7 @@ import {
 	CodingRailSections,
 	CodingScreenTitle,
 	RailFootView,
+	RailView,
 } from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneTabBar } from "@earendil-works/pi-roam/v1/web/layout";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
@@ -24,6 +25,7 @@ import { ProjectMark } from "./project-mark.tsx";
 import { IslandRailFoot } from "./rail-foot.tsx";
 import { RailInboxButton } from "./rail-nav.tsx";
 import { RailSlide } from "./rail-slide.tsx";
+import { IslandRailView } from "./rail-view.tsx";
 import { IslandScreenTitle } from "./screen-title.tsx";
 import { ScrollHide } from "./scroll-hide.ts";
 import { ScrollKeep } from "./scroll-keep.ts";
@@ -46,6 +48,7 @@ import "./palettes.module.css";
 export default defineFacet((_host, self) => {
 	self.contribute(Components, [
 		componentOf(TitleBarView, IslandTitleBar, { replaces: true }),
+		componentOf(RailView, IslandRailView, { replaces: true }),
 		componentOf(RailFootView, IslandRailFoot, { replaces: true }),
 		componentOf(PaneTabBar, IslandTabBar, { replaces: true }),
 		componentOf(CodingScreenTitle, IslandScreenTitle, { replaces: true }),
