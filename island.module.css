@@ -502,7 +502,8 @@
 		color: var(--island-row-ink, var(--island-soft-ink, var(--island-accent-text)));
 	}
 
-	/* An open project shows its sessions' own marks (project-mark.tsx). */
+	/* An open project shows its sessions' own marks (project-mark.tsx), and Needs attention lists those of a folded one. */
+	[data-island-attention] [data-coding-item-of="place"] > div [data-coding-status],
 	[data-coding-item-of="place"] > div:has(> [data-coding-fold][aria-expanded="true"]) [data-coding-status] {
 		display: none;
 	}

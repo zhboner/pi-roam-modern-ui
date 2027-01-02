@@ -83,8 +83,11 @@ Settings are grouped into cards, with icons in the accent colour.
   files and cards stay in sight, and so does all of a run that stopped or failed. Turn it off under **Preferences →
   Appearance → Fold finished work**.
 - Long lines of code scroll sideways on a phone, with the copy button always in reach.
-- In the rail each project has a fixed colour on its folder. Its name stays in sight while you scroll, and a
-  folded project shows a mark when one of its sessions is unread. Search is a round button beside New.
+- In the rail each project has a fixed colour on its folder. Its name stays in sight while you scroll. Search is a round
+  button beside New.
+- Sessions that need you leave their project for a Needs attention group at the top of the rail: those that ask you
+  something, then those that failed, then unread answers. One you open stays in its place there until you go on. Clear
+  empties the group, with Undo for 8 seconds. A request it clears is not declined and stays in the Inbox.
 - Sessions nothing happened in for a day move to an Inactive group, from every project. Unread, working, failed and pinned
   ones stay where they are. Inactive and Archive keep to the rail's foot, and rise from there as you open them, one at a time.
 - On a phone the message field is one line until you tap it. The title, the tabs and the composer slide out as
@@ -123,7 +126,8 @@ Settings are grouped into cards, with icons in the accent colour.
   after a Roam update too.
 - `motion.module.css` holds the movement, and finds its parts the same way too.
 - `archive-notice.tsx` adds the note with Undo to the rail. It knows an archive by the menu item's `data-coding-action`.
-- `project-mark.tsx` draws the unread mark of a folded project, through Roam's registry for rail rows.
+- `project-mark.tsx` draws the unread mark of a folded project, through Roam's registry for rail rows. It shows only where
+  the Needs attention group can't, as for a guest who may not list the sessions.
 - `transcript-dock.tsx` draws the area that holds the composer, and on a phone moves it out as the reader scrolls on. Its
   spacing is a copy of Roam's, so compare the two after a Roam update.
 - `modal-page.tsx` shows Settings and the Plugins page as a dialog over the page, with the coding rail behind it.
@@ -133,6 +137,9 @@ Settings are grouped into cards, with icons in the accent colour.
   which sessions are inactive, and the server lists them through `rail-sessions.ts`. `rail-dock.tsx` opens one group at the foot at a
   time and moves its height. `rail-new.tsx` is a copy of Roam's
   New button, which Roam does not offer apart, so compare the two after a Roam update.
+- `attention-rows.tsx` draws the Needs attention group and its Clear. `attention.ts` says which sessions need the person and
+  in which order, `asks.ts` reads their Inbox, and `attention-marks.ts` holds the failures they saw and the requests they
+  cleared. Roam keeps no time of a failure, so one that follows a retry without a new message doesn't come back.
 - `tree-motion.ts` reveals branches in the rail and Files. The rail nests children under their parent, while Files lists them as siblings by `aria-level`.
 - `rail-slide.tsx` gives each pane its final width as the rail starts to slide, so lines break once.
 

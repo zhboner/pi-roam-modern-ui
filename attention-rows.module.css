@@ -1,0 +1,127 @@
+/* The rail's Needs attention group (attention-rows.tsx). Its label matches Pinned's and its rows the tree's
+ * (island.module.css). */
+
+.group {
+	--rail-row-start: 12px;
+	margin-block-end: 10px;
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	min-block-size: 26px;
+	color: var(--semantic-color-text-secondary);
+	font: 600 0.6875rem / 1.4 var(--semantic-font-family-ui);
+}
+
+.fold,
+.clear {
+	min-block-size: 26px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	transition:
+		background-color 140ms ease-out,
+		color 140ms ease-out;
+}
+
+.fold {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 6px;
+	min-inline-size: 0;
+	padding-block: 0;
+	padding-inline: 12px 6px;
+	text-align: start;
+}
+
+.title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.count {
+	color: var(--island-accent-text);
+	font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+	display: inline-flex;
+	inline-size: 14px;
+	block-size: 14px;
+	color: var(--semantic-color-icon-secondary);
+	transition: rotate var(--semantic-transition-movement-disclosure);
+}
+
+.chevron > svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+[aria-expanded="false"] > .chevron {
+	rotate: -90deg;
+}
+
+.clear {
+	flex: none;
+	padding-inline: 8px;
+}
+
+@media (hover: hover) {
+	.fold:hover,
+	.clear:hover {
+		color: var(--semantic-color-text-primary);
+	}
+
+	.clear:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.fold:focus-visible,
+.clear:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+
+.reason {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	white-space: nowrap;
+}
+
+.reason[data-reason="asked"] {
+	color: var(--island-accent-text);
+	font-weight: 600;
+}
+
+.reason[data-reason="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.more {
+	padding-inline: 12px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+@media (width < 48rem) {
+	.head {
+		font-size: 0.75rem;
+	}
+
+	.fold,
+	.clear {
+		min-block-size: 40px;
+	}
+
+	.reason {
+		font-size: 0.8125rem;
+	}
+}

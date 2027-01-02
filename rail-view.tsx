@@ -1,11 +1,11 @@
 // The rail, in place of Roam's own view of it: the same sections over the same model, but sessions nothing happened in
 // for a day leave the tree for a group of their own (inactive.ts), and that group and Archive stay at the rail's foot
-// while the list scrolls. Opened, a group rises from there and scrolls by itself (rail-dock.tsx).
+// while the list scrolls. Opened, a group rises from there and scrolls by itself (rail-dock.tsx). Sessions that need the
+// person leave the tree too, for a group above everything else (attention-rows.tsx).
 
 import { Button, SideNavigation } from "@earendil-works/elanor-react";
 import { bool, type SelectionRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { CodingApp, messages as codingMessages } from "@earendil-works/pi-roam/v1/coding";
-import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
 	ErrorLine,
 	HistoryIcon,
@@ -17,14 +17,10 @@ import {
 	usePageSlot,
 	useSelection,
 } from "@earendil-works/pi-roam/v1/web";
-import {
-	type HeldLevel,
-	type LevelModel,
-	type RailModel,
-	type RailRow,
-	RailRowView,
-} from "@earendil-works/pi-roam/v1/web/coding";
+import { type HeldLevel, type LevelModel, type RailModel, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
 import { type CSSProperties, memo, useCallback, useEffect, useMemo, useState } from "react";
+import { AsksRead, useAsks } from "./asks.ts";
+import { type Attention, AttentionGroup, AttentionNotice, railRowOf, useAttention } from "./attention-rows.tsx";
 import { isInactive } from "./inactive.ts";
 import { InactiveRows } from "./inactive-rows.tsx";
 import { messages } from "./messages.ts";
@@ -61,7 +57,13 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 	const sessions = useSelection(RailSessions, { workspace: whole.root, screen: CodingApp });
 	// Without the list (a guest may not hold it) the group can't show them, so the tree keeps them.
 	const listed = sessions.kind === "ready";
-	const model = useMemo(() => (listed ? withoutInactive(whole, now) : whole), [whole, listed, now]);
+	const asks = useAsks();
+	const attention = useAttention(whole.root, sessions, asks);
+	const { ids, settled } = attention;
+	const model = useMemo(
+		() => (listed ? withoutGrouped(whole, now, { ids, settled }) : whole),
+		[whole, listed, now, ids, settled],
+	);
 	const { root, sections } = model;
 	const [inactiveOpen] = usePageSlot(InactiveOpen, root);
 	const header = sections.filter(({ slot }) => slot === "header");
@@ -74,16 +76,20 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 			aria-label={t("rail")}
 			className={styles.rail}
 			data-coding-rail={root}
+			data-island-attention={attention.ready ? "" : undefined}
 			data-island-sorted={listed ? "" : undefined}
 			style={words}
 		>
 			<div className={styles.actions} data-coding-rail-actions="">
 				<RailNew model={model} />
-				{header.map(({ part, component: Section }) => (
-					<Section key={part} model={model} root={root} />
-				))}
+				<AsksRead value={asks}>
+					{header.map(({ part, component: Section }) => (
+						<Section key={part} model={model} root={root} />
+					))}
+				</AsksRead>
 			</div>
 			<div className={styles.browse} data-coding-browse="">
+				<AttentionGroup attention={attention} model={whole} />
 				{body.map(({ part, title, component: Section }) => (
 					<section className={styles.section} data-coding-section={part} key={part}>
 						{title === undefined ? null : <h3 className={styles.title}>{text(title)}</h3>}
@@ -94,6 +100,7 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 			<RailDock inactiveOpen={listed && inactiveOpen}>
 				{listed ? (
 					<Inactive
+						attention={attention}
 						model={model}
 						more={sessions.moreAfter ? sessions.more : undefined}
 						now={now}
@@ -102,12 +109,17 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 				) : null}
 				{Archive === undefined ? null : <Archive model={model} root={root} />}
 			</RailDock>
+			<AttentionNotice attention={attention} />
 		</nav>
 	);
 }
 
-/** `model` with a level's inactive sessions left out. */
-function withoutInactive(model: RailModel, now: number): RailModel {
+/** `model` with a level's inactive sessions left out, and those that need the person. */
+function withoutGrouped(
+	model: RailModel,
+	now: number,
+	{ ids, settled }: Pick<Attention, "ids" | "settled">,
+): RailModel {
 	// The rows are drawn anew only when their level's object changes, as in Roam's own model.
 	const levels = new WeakMap<HeldLevel, LevelModel>();
 	return {
@@ -116,10 +128,16 @@ function withoutInactive(model: RailModel, now: number): RailModel {
 			const kept = levels.get(held);
 			if (kept !== undefined) return kept;
 			const level = model.level(held);
-			const sessions = level.sessions.filter(
-				(row) => row.kind !== "workspace" || row.presence.kind !== "present" || !isInactive(row.presence, now),
-			);
-			const active = sessions.length === level.sessions.length ? level : { ...level, sessions };
+			const sessions = level.sessions.flatMap((row) => {
+				if (row.kind !== "workspace" || row.presence.kind !== "present") return [row];
+				if (ids.has(row.workspace)) return [];
+				const presence = settled(row.workspace, row.presence);
+				if (isInactive(presence, now)) return [];
+				return [presence === row.presence ? row : { ...row, presence }];
+			});
+			const same =
+				sessions.length === level.sessions.length && sessions.every((row, at) => row === level.sessions[at]);
+			const active = same ? level : { ...level, sessions };
 			levels.set(held, active);
 			return active;
 		},
@@ -130,11 +148,13 @@ type More = Extract<ReturnType<typeof useSelection>, { readonly kind: "ready" }>
 
 /** The group: a line that opens it, and while open its sessions from every project, the last active first. */
 function Inactive({
+	attention: { ids, settled },
 	model,
 	rows,
 	more,
 	now,
 }: {
+	readonly attention: Attention;
 	readonly model: RailModel;
 	readonly rows: readonly SelectionRow<WorkspaceId>[];
 	readonly more: More | undefined;
@@ -142,7 +162,10 @@ function Inactive({
 }) {
 	const { t } = useMessages(messages);
 	const [open, setOpen] = usePageSlot(InactiveOpen, model.root);
-	const inactive = useMemo(() => rows.filter((row) => isInactive(row, now)), [rows, now]);
+	const inactive = useMemo(
+		() => rows.map((row) => settled(row.row, row)).filter((row) => !ids.has(row.row) && isInactive(row, now)),
+		[rows, now, ids, settled],
+	);
 	const drawRow = useCallback((row: SelectionRow<WorkspaceId>) => <InactiveRow model={model} row={row} />, [model]);
 	if (inactive.length === 0 && more === undefined) return null;
 	return (
@@ -195,19 +218,6 @@ const InactiveRow = memo(function InactiveRow({
 	const railRow = useMemo(() => railRowOf(row), [row]);
 	return <RailRowView model={model} row={railRow} />;
 });
-
-/** A Selection's row as the rail's: all it knows of the path is the session's place. */
-function railRowOf({ row, parent, name, touchedAt, attention, summary, marks }: SelectionRow<WorkspaceId>): RailRow {
-	return {
-		kind: "workspace",
-		workspace: row,
-		workspaceKind: SessionWorkspace.name,
-		name,
-		path: [parent, row],
-		presence: { kind: "present", touchedAt, attention, summary, marks },
-		access: undefined,
-	};
-}
 
 /**
  * The next page, item `at` of the list. It loads by itself until an inactive session is `found`: the first pages may all
