@@ -13,11 +13,8 @@ type Row = SelectionRow<WorkspaceId>;
 /** The most of the window's height the rows take (`max-block-size` in rail-view.module.css). */
 const SHARE = 0.45;
 
-/** How many rows are drawn beyond those in sight, once the group has opened. */
-const BEYOND = 8;
-
-/** When the group has opened: a little after `MOVE` of rail-dock.tsx. */
-const OPENED = 320;
+/** Keep a small buffer from the start. Adding a second batch on a timer stalls a later frame. */
+const BEYOND = 2;
 
 /** A row's size until one is measured, as island.module.css sets it. */
 const sizeNow = (): RowSize =>
@@ -28,7 +25,7 @@ type View = { readonly range: RowRange; readonly size: RowSize };
 /** What a just opened group shows, without reading the layout. */
 function firstView(): View {
 	const size = sizeNow();
-	return { range: rangeAt(0, innerHeight * SHARE, size, 0), size };
+	return { range: rangeAt(0, innerHeight * SHARE, size, BEYOND), size };
 }
 
 /** What `list` shows now. */
@@ -70,6 +67,7 @@ export function InactiveRows({
 	readonly children: (row: Row) => ReactNode;
 }) {
 	const list = useRef<HTMLElement>(null);
+	const firstRow = rows[0]?.row;
 	const [view, setView] = useState(firstView);
 	// The row last pressed or focused stays in the page, or its focus, its open menu or its dialog would go with it.
 	const [held, setHeld] = useState<WorkspaceId>();
@@ -85,17 +83,20 @@ export function InactiveRows({
 			const item = target instanceof Element ? target.closest<HTMLElement>("[data-coding-item]") : null;
 			if (item !== null) setHeld(item.dataset.codingItem as WorkspaceId);
 		};
-		const opened = setTimeout(look, OPENED);
+		// Measure a row, not the container whose height changes on every frame of the animation.
+		const first = firstRow === undefined ? null : element.querySelector("[data-coding-item]");
+		const observer = new ResizeObserver(look);
+		if (first) observer.observe(first);
 		element.addEventListener("scroll", look, { passive: true });
 		element.addEventListener("pointerdown", press);
 		window.addEventListener("resize", look);
 		return () => {
-			clearTimeout(opened);
+			observer.disconnect();
 			element.removeEventListener("scroll", look);
 			element.removeEventListener("pointerdown", press);
 			window.removeEventListener("resize", look);
 		};
-	}, [look]);
+	}, [look, firstRow]);
 
 	const heldAt = held === undefined ? -1 : rows.findIndex(({ row }) => row === held);
 	const size = rows.length + (more ? 1 : 0);
