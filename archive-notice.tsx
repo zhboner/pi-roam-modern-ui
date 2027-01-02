@@ -12,7 +12,7 @@ import {
 	usePageView,
 	useWorkspace,
 } from "@earendil-works/pi-roam/v1/web";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import styles from "./archive-notice.module.css";
 import { messages } from "./messages.ts";
 
@@ -51,29 +51,63 @@ export function ArchiveNotice({ root }: { readonly root: WorkspaceId }) {
 		const timer = setTimeout(() => setPress(undefined), STAYS);
 		return () => clearTimeout(timer);
 	}, [press, held]);
+
+	// Keep the last row through its exit. A new archive takes its place immediately.
+	const output = useRef<HTMLOutputElement>(null);
+	const [last, setLast] = useState<ArchivedRow>();
+	useEffect(() => {
+		if (row !== undefined) {
+			setLast(row);
+			return;
+		}
+		if (!last) return;
+		let cancelled = false;
+		const transitions = output.current?.firstElementChild?.getAnimations() ?? [];
+		void Promise.allSettled(transitions.map((animation) => animation.finished)).then(() => {
+			if (!cancelled) setLast(undefined);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [row, last]);
+	const visible = row ?? last;
 	return (
 		<output
+			ref={output}
 			onBlur={() => setHeld(false)}
 			onFocus={() => setHeld(true)}
 			onPointerEnter={() => setHeld(true)}
 			onPointerLeave={() => setHeld(false)}
 		>
-			{row === undefined ? null : (
-				<Notice key={row.workspace} reopen={press?.shown.includes(row.workspace) === true} row={row} />
+			{visible === undefined ? null : (
+				<Notice
+					key={visible.workspace}
+					leaving={!row}
+					reopen={press?.shown.includes(visible.workspace) === true}
+					row={visible}
+				/>
 			)}
 		</output>
 	);
 }
 
 /** The note on `row`. Undo opens it again where the page showed it (`reopen`). */
-function Notice({ row, reopen }: { readonly row: ArchivedRow; readonly reopen: boolean }) {
+function Notice({
+	row,
+	reopen,
+	leaving,
+}: {
+	readonly row: ArchivedRow;
+	readonly reopen: boolean;
+	readonly leaving: boolean;
+}) {
 	const { t } = useMessages(messages);
 	const links = useLinks();
 	const place = useWorkspace(row.parent, ["info"]);
 	const move = place.kind === "ready" ? place.held.can.move : undefined;
 	const action = useAction();
 	return (
-		<div className={styles.notice} data-island-archived={row.workspace}>
+		<div className={styles.notice} inert={leaving} data-island-archived={row.workspace}>
 			<div className={styles.line}>
 				<span className={styles.text} title={row.name}>
 					{t("archived", row.name)}
