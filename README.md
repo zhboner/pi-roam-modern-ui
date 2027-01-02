@@ -82,7 +82,7 @@ Settings are grouped into cards, with icons in the accent colour.
 - In the rail each project has a fixed colour on its folder. Its name stays in sight while you scroll, and a
   folded project shows a mark when one of its sessions is unread. Search is a round button beside New.
 - Sessions nothing happened in for a day move to an Inactive group, from every project. Unread, working, failed and pinned
-  ones stay where they are. Inactive and Archive keep to the rail's foot, and rise from there as you open them.
+  ones stay where they are. Inactive and Archive keep to the rail's foot, and rise from there as you open them, one at a time.
 - On a phone the composer moves out as you scroll down a conversation. It comes back as you scroll up or reach the end.
 - Settings and the Plugins page open as a card over the page. On a phone they fill it, as in Roam.
 - Archiving a session shows a note with Undo for 8 seconds.

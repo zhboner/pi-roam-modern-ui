@@ -1,6 +1,6 @@
 // The rail, in place of Roam's own view of it: the same sections over the same model, but sessions nothing happened in
 // for a day leave the tree for a group of their own (inactive.ts), and that group and Archive stay at the rail's foot
-// while the list scrolls. Opened, a group rises from there and scrolls by itself.
+// while the list scrolls. Opened, a group rises from there and scrolls by itself. One is open at a time.
 
 import { Button, SideNavigation } from "@earendil-works/elanor-react";
 import { bool, type SelectionRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
@@ -24,7 +24,7 @@ import {
 	type RailRow,
 	RailRowView,
 } from "@earendil-works/pi-roam/v1/web/coding";
-import { type CSSProperties, memo, useEffect, useMemo, useState } from "react";
+import { type CSSProperties, type MouseEvent, memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { isInactive } from "./inactive.ts";
 import { messages } from "./messages.ts";
 import { RailNew } from "./rail-new.tsx";
@@ -88,7 +88,7 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 					</section>
 				))}
 			</div>
-			<div className={styles.dock} data-island-rail-dock="">
+			<Dock root={root}>
 				{listed ? (
 					<Inactive
 						model={model}
@@ -98,8 +98,39 @@ export function IslandRailView({ model: whole }: { readonly model: RailModel }) 
 					/>
 				) : null}
 				{Archive === undefined ? null : <Archive model={model} root={root} />}
-			</div>
+			</Dock>
 		</nav>
+	);
+}
+
+const ARCHIVE_FOLD = "[data-coding-archive-fold]";
+
+/** The two groups at the foot. Opening one folds the other; Archive's fold is Roam's own, so this presses its line. */
+function Dock({ root, children }: { readonly root: WorkspaceId; readonly children: ReactNode }) {
+	const dock = useRef<HTMLDivElement>(null);
+	const [open, setOpen] = usePageSlot(InactiveOpen, root);
+	const foldArchive = () => dock.current?.querySelector<HTMLElement>(`${ARCHIVE_FOLD}[aria-expanded="true"]`)?.click();
+	// biome-ignore lint/correctness/useExhaustiveDependencies: also where the page starts with both left open.
+	useEffect(() => {
+		if (open) foldArchive();
+	}, [open]);
+	const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+		const line = event.target instanceof Element ? event.target.closest("[aria-expanded]") : null;
+		if (!line?.matches(`${ARCHIVE_FOLD}, [data-island-inactive-fold]`)) return;
+		const opens = line.getAttribute("aria-expanded") === "false";
+		const shown = event.currentTarget.querySelector<HTMLElement>(
+			"[data-island-inactive-rows], [data-coding-archived]",
+		);
+		// The rows that open start at the height of those that fold, so the foot doesn't drop in between.
+		const from = opens ? (shown?.offsetHeight ?? 0) : 0;
+		if (opens && line.matches(ARCHIVE_FOLD)) setOpen(false);
+		else if (opens) foldArchive();
+		event.currentTarget.style.setProperty("--dock-from", `${from}px`);
+	};
+	return (
+		<div className={styles.dock} data-island-rail-dock="" onClickCapture={onClickCapture} ref={dock}>
+			{children}
+		</div>
 	);
 }
 

@@ -47,7 +47,6 @@
 /* ---- The foot: it stays in sight, and what scrolls under it fades out first ---- */
 
 .dock {
-	--dock-rows: 45dvh;
 	position: sticky;
 	inset-block-end: 0;
 	z-index: 4;
@@ -67,21 +66,17 @@
 	pointer-events: none;
 }
 
-.dock:has([data-island-inactive-rows]):has([data-coding-archived]) {
-	--dock-rows: 28dvh;
-}
-
-/* The rows grow from nothing, which lifts the line above them. A browser that can't ease to `auto` shows them at once. */
+/* The rows grow from nothing, or from the height of the group they take over from (rail-view.tsx), which lifts the line above them. A browser that can't ease to `auto` shows them at once. */
 .dock :is([data-island-inactive-rows], [data-coding-archived]) {
 	interpolate-size: allow-keywords;
 	block-size: auto;
-	max-block-size: var(--dock-rows);
+	max-block-size: 45dvh;
 	overflow: hidden auto;
 	overscroll-behavior: contain;
 	transition: block-size 260ms var(--island-ease);
 
 	@starting-style {
-		block-size: 0;
+		block-size: var(--dock-from, 0);
 	}
 }
 
