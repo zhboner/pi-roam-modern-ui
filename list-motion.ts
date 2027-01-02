@@ -27,11 +27,19 @@ type Slide = { readonly animation: Animation; readonly from: number };
 /** Rows React took away, back in the page until they are out of sight. `y`: where their first line lay. */
 type Leaving = { readonly first: HTMLElement; readonly y: number; readonly rows: ReadonlyMap<string, HTMLElement> };
 
-/** The smallest parts of the list that hold no row of their own: a row's line, a group's label, a note. */
-function* linesIn(element: Element): Generator<HTMLElement> {
+/**
+ * The smallest parts of the list that hold no row of their own: a row's line, a group's label, a note. What held rows
+ * once is in `groups` and stays apart, or a folded group would count as one line.
+ */
+function* linesIn(element: Element, groups: WeakSet<Element>): Generator<HTMLElement> {
 	if (!(element instanceof HTMLElement) || element.inert) return;
-	if (element.querySelector("li") !== null || (element.matches("li") && element.childElementCount > 0)) {
-		for (const child of element.children) yield* linesIn(child);
+	if (
+		groups.has(element) ||
+		element.querySelector("li") !== null ||
+		(element.matches("li") && element.childElementCount > 0)
+	) {
+		groups.add(element);
+		for (const child of element.children) yield* linesIn(child, groups);
 	} else if (element.offsetHeight > 0) yield element;
 }
 
@@ -93,11 +101,14 @@ export function moveLines(list: HTMLElement): () => void {
 	let scrolled = scroller?.scrollTop ?? 0;
 	let filled: number | undefined;
 	let changed = false;
+	const groups = new WeakSet<Element>();
+	/** What came into the page since the last look. */
+	const added = new Set<Node>();
 	/** What was taken from the page since the last look, and from where. */
 	const taken = new Map<Node, HTMLElement>();
 
 	const layout = (): Layout => ({
-		lines: new Map([...linesIn(list)].map((line) => [line, lineOf(line, list)])),
+		lines: new Map([...linesIn(list, groups)].map((line) => [line, lineOf(line, list)])),
 		start:
 			scroller === undefined
 				? list.getBoundingClientRect().top
@@ -142,11 +153,13 @@ export function moveLines(list: HTMLElement): () => void {
 		const now = layout();
 		const scroll = scroller?.scrollTop ?? 0;
 		const parents = new Map(taken);
+		const fresh = new Set(added);
 		const moves = changed && filled !== undefined && performance.now() - filled > FILLS;
 		before = now;
 		scrolled = scroll;
 		changed = false;
 		taken.clear();
+		added.clear();
 		if (now.lines.size > 0) filled ??= performance.now();
 		for (const [root, rows] of leaving) {
 			if (root.isConnected) hold(root, rows);
@@ -161,16 +174,27 @@ export function moveLines(list: HTMLElement): () => void {
 
 		const gone = new Map<string, HTMLElement>();
 		for (const [line, { id }] of was.lines) if (id !== undefined && !now.lines.has(line)) gone.set(id, line);
-		const crossed = new Set<HTMLElement>();
+		/** The line of each row that another group took, and its new one there. */
+		const crossed = new Map<HTMLElement, HTMLElement>();
 		/** How far each line that stays starts from its place. */
 		const starts = new Map<HTMLElement, number>();
 		const arrives: HTMLElement[] = [];
 		for (const [line, at] of now.lines) {
 			const old = was.lines.has(line) ? line : at.id === undefined ? undefined : gone.get(at.id);
 			const from = old === undefined ? undefined : was.lines.get(old);
-			if (old === undefined || from === undefined) arrives.push(line);
-			else {
-				if (old !== line) crossed.add(old);
+			if (old === undefined || from === undefined) {
+				let isNew = false;
+				for (let up: Element | null = line; up !== null && up !== list; up = up.parentElement) {
+					if (fresh.has(up)) isNew = true;
+					// It was there all along, as a part of what counted as one line until rows came into it.
+					const whole = was.lines.get(up as HTMLElement);
+					if (isNew || whole === undefined) continue;
+					const inside = at.y - offsetIn(up as HTMLElement, list);
+					starts.set(line, placeBefore(whole) + inside - placeNow(at) + offset(up as HTMLElement));
+				}
+				if (isNew) arrives.push(line);
+			} else {
+				if (old !== line) crossed.set(old, line);
 				starts.set(line, placeBefore(from) - placeNow(at) + offset(old));
 			}
 		}
@@ -183,15 +207,22 @@ export function moveLines(list: HTMLElement): () => void {
 			const edges = new Map<HTMLElement, typeof edge>();
 			for (const line of [...lines.keys()].reverse()) {
 				edges.set(line, edge);
-				const at = now.lines.get(line);
-				if (at === undefined || !was.lines.has(line)) continue;
+				const stays = crossed.get(line) ?? line;
+				const at = now.lines.get(stays);
+				const start = starts.get(stays);
+				if (at === undefined || start === undefined) continue;
+				// One that goes down to another group covers nothing up here.
+				if (stays !== line && start < 0) continue;
 				const to = placeNow(at);
-				edge = { from: to + (starts.get(line) ?? 0), to };
+				edge = { from: to + start, to };
 			}
 			return edges;
 		};
-		/** Cuts a line that ends at `bottom` off at `edge`. Below it nothing is cut. */
-		const cut = (bottom: number, edge: number) => `inset(0 0 ${Math.max(0, bottom - edge)}px 0)`;
+		/**
+		 * Cuts a line that ends at `bottom` off at `edge`. An edge further down gives less than nothing, which cuts
+		 * nothing, and has to stay so: the cut then starts only as the edge arrives.
+		 */
+		const cut = (bottom: number, edge: number) => `inset(0 0 ${bottom - edge}px 0)`;
 
 		const plays: (() => void)[] = [];
 		for (const [line, from] of starts) {
@@ -233,6 +264,12 @@ export function moveLines(list: HTMLElement): () => void {
 		const leaves = new Map<HTMLElement, { readonly line: HTMLElement; readonly frames: Keyframe[] }[]>();
 		for (const [line, at] of was.lines) {
 			if (now.lines.has(line)) continue;
+			if (line.isConnected) {
+				// Its parts are lines of their own now.
+				slides.get(line)?.animation.cancel();
+				slides.delete(line);
+				continue;
+			}
 			const root = rootOf(line);
 			const shift = offset(line);
 			const place = placeBefore(at) + shift;
@@ -275,7 +312,11 @@ export function moveLines(list: HTMLElement): () => void {
 		let real = false;
 		for (const { target, addedNodes, removedNodes } of records) {
 			// Rows that leave are put back and dropped here, which changes nothing of the list.
-			for (const node of addedNodes) if (!(node instanceof HTMLElement && node.inert)) real = true;
+			for (const node of addedNodes) {
+				if (node instanceof HTMLElement && node.inert) continue;
+				real = true;
+				added.add(node);
+			}
 			for (const node of removedNodes) {
 				if (node instanceof HTMLElement && node.inert) continue;
 				real = true;

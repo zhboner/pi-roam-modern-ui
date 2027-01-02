@@ -6,7 +6,12 @@ import { waitFor } from "@testing-library/dom";
 import { useRef, useState } from "react";
 import { useListMotion } from "../list-motion.ts";
 
-type Lists = { readonly group: readonly string[]; readonly project: readonly string[]; readonly after?: string };
+type Lists = {
+	readonly group: readonly string[];
+	readonly project: readonly string[];
+	readonly after?: string;
+	readonly folded?: boolean;
+};
 let show: (lists: Lists) => void = () => {};
 
 const Row = ({ id }: { readonly id: string }) => (
@@ -17,7 +22,7 @@ const Row = ({ id }: { readonly id: string }) => (
 
 function Rail({ first }: { readonly first: Lists }) {
 	const list = useRef<HTMLDivElement>(null);
-	const [{ group, project, after }, setLists] = useState(first);
+	const [{ group, project, after, folded }, setLists] = useState(first);
 	show = setLists;
 	useListMotion(list);
 	return (
@@ -29,11 +34,13 @@ function Rail({ first }: { readonly first: Lists }) {
 						<div id="label" style={{ blockSize: 20 }}>
 							Group
 						</div>
-						<ul>
-							{group.map((id) => (
-								<Row id={id} key={id} />
-							))}
-						</ul>
+						{folded ? null : (
+							<ul>
+								{group.map((id) => (
+									<Row id={id} key={id} />
+								))}
+							</ul>
+						)}
 					</section>
 				)}
 				<ul>
@@ -64,7 +71,7 @@ async function rail(first: Lists) {
 	const page = await componentPage({});
 	page.render(<Rail first={first} />);
 	await waitFor(() => assert.ok(line("project")));
-	await new Promise((resolve) => setTimeout(resolve, 1200));
+	await new Promise((resolve) => setTimeout(resolve, 2000));
 }
 
 /** Changes the list and stops every line at the start of its way. */
@@ -152,9 +159,11 @@ it("takes the rows of a folding project in under the line below it", async () =>
 	near(top("b"), before.b);
 	assert.ok(line("a").closest("[inert]"));
 	for (const animation of document.getAnimations()) animation.currentTime = 90;
-	// The lowest row is cut off right where the next line is by now.
-	const inset = Number.parseFloat(getComputedStyle(line("b")).clipPath.split(" ")[2] ?? "0");
-	near(line("b").getBoundingClientRect().bottom - inset, top("next"));
+	// Every row is cut off right where the next line is by now.
+	for (const id of ["a", "b"]) {
+		const inset = Number.parseFloat(getComputedStyle(line(id)).clipPath.split(" ")[2] ?? "0");
+		near(line(id).getBoundingClientRect().bottom - inset, top("next"));
+	}
 	for (const animation of document.getAnimations()) animation.finish();
 	await waitFor(() => assert.deepEqual(ghosts(), []));
 });
@@ -188,5 +197,31 @@ it("shows a session that changes places only once", async () => {
 		(each) => getComputedStyle(each).visibility === "visible",
 	);
 	assert.equal(shown.length, 1);
+	// The project slides up over the label, which is cut off there.
+	for (const animation of document.getAnimations()) animation.currentTime = 60;
+	const label = document.querySelector<HTMLElement>("#label")!;
+	const inset = Number.parseFloat(getComputedStyle(label).clipPath.split(" ")[2] ?? "0");
+	near(label.getBoundingClientRect().bottom - inset, top("project"));
 	assert.ok(line("x").closest("[inert]"));
+});
+
+it("keeps the label of a group that folds and opens", async () => {
+	const lists = { group: ["a"], project: ["b"] };
+	// Folded from the start it holds no row, so it counts as one line until it opens.
+	await rail({ ...lists, folded: true });
+	const label = document.querySelector<HTMLElement>("#label")!;
+	const still = () => {
+		assert.equal(getComputedStyle(label).visibility, "visible");
+		assert.equal(getComputedStyle(label).opacity, "1");
+		assert.equal(label.getAnimations().length + label.parentElement!.getAnimations().length, 0);
+	};
+	for (const folded of [false, true, false, true]) {
+		const before = top("b");
+		await change({ ...lists, folded });
+		near(top("b"), before);
+		still();
+		for (const animation of document.getAnimations()) animation.finish();
+		await waitFor(() => assert.deepEqual(ghosts(), []));
+		still();
+	}
 });
