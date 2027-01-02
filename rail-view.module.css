@@ -53,24 +53,48 @@
 	flex: none;
 	margin-block-start: auto;
 	padding-block: 4px;
-	background: var(--island-window);
 }
 
-.dock::before {
+/* The fade and the fill are boxes of their own, so that rail-dock.tsx can move them without a layout. They overlap by a
+ * pixel, so no line shows between them on the way. */
+.dock::before,
+.dock::after {
 	content: "";
 	position: absolute;
-	inset-block-end: 100%;
 	inset-inline: 0;
-	block-size: 20px;
-	background: linear-gradient(transparent, var(--island-window));
 	pointer-events: none;
 }
 
-/* rail-dock.tsx moves their height. */
+.dock::before {
+	inset-block-end: calc(100% - 1px);
+	z-index: -1;
+	block-size: 21px;
+	background: linear-gradient(transparent, var(--island-window) 20px);
+}
+
+.dock::after {
+	inset-block: 0;
+	z-index: -1;
+	background: var(--island-window);
+	transform-origin: bottom;
+}
+
+.dock > :is([data-island-inactive], [data-coding-archive]) {
+	position: relative;
+}
+
 .dock :is([data-island-inactive-rows], [data-coding-archived]) {
 	max-block-size: 45dvh;
 	overflow: hidden auto;
 	overscroll-behavior: contain;
+}
+
+/* The copy of a folded group's rows (rail-dock.tsx). It stands over the end of its group and takes no room. */
+.dock [data-island-leaving] {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	overflow: clip;
 }
 
 .fold {
