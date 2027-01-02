@@ -90,7 +90,8 @@ Settings are grouped into cards, with icons in the accent colour.
   empties the group, with Undo for 8 seconds. A request it clears is not declined and stays in the Inbox.
 - Sessions nothing happened in for a day move to an Inactive group, from every project. Unread, working, failed and pinned
   ones stay where they are. Inactive and Archive keep to the rail's foot, and rise from there as you open them, one at a time.
-- On a phone the message field is one line until you tap it. The title, the tabs and the composer slide out as
+- The message field is one line until you press it or write, and again once you have sent or left it.
+- On a phone the title, the tabs and the composer slide out as
   you scroll down a conversation, and come back as you scroll up or reach the end.
 - Settings and the Plugins page open as a card over the page. On a phone they fill it, as in Roam.
 - Archiving a session shows a note with Undo for 8 seconds.
@@ -128,6 +129,8 @@ Settings are grouped into cards, with icons in the accent colour.
 - `archive-notice.tsx` adds the note with Undo to the rail. It knows an archive by the menu item's `data-coding-action`.
 - `project-mark.tsx` draws the unread mark of a folded project, through Roam's registry for rail rows. It shows only where
   the Needs attention group can't, as for a guest who may not list the sessions.
+- `composer-line.ts` says when the message field is open. Roam focuses it by itself on a desktop, so the focus alone opens it
+  only on a phone.
 - `transcript-dock.tsx` draws the area that holds the composer, and on a phone moves it out as the reader scrolls on. Its
   spacing is a copy of Roam's, so compare the two after a Roam update.
 - `modal-page.tsx` shows Settings and the Plugins page as a dialog over the page, with the coding rail behind it.

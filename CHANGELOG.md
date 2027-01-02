@@ -7,6 +7,7 @@
 
 ### Changed
 
+- On a desktop too the message field is one line until you press it or write.
 - The rail's list slides whenever its lines move: as a group comes, goes or folds, or a session arrives, leaves or changes
   place. Rows that leave fade out under the line that takes their place.
 
