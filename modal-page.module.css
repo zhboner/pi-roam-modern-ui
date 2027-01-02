@@ -14,7 +14,8 @@
 	display: none;
 }
 
-/* More below: the card's last rows fade into it. Drawn over the card, whose own mask would cut its backdrop too. */
+/* More below: the card's last rows fade into it. Drawn over the card, whose own mask would cut its backdrop too.
+ * It and the close button are in the page's root (modal-page.tsx), so their `z-index` counts only there. */
 .fade {
 	position: fixed;
 	z-index: 32;

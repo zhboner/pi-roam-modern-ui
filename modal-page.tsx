@@ -235,12 +235,15 @@ export function ModalPage() {
 
 	if (mode === undefined) return null;
 
+	// The root isolates its layers: in it, what belongs to the card stays under the dropdowns and dialogs opened over the
+	// card, which are beside the root in the body. In the body it would be over them.
+	const root = document.getElementById("root") ?? document.body;
 	const frame = mode === "standalone" ? document.querySelector('[data-frame="app"]') : null;
 
 	return (
 		<>
 			{frame !== null ? createPortal(<BackgroundRail />, frame) : null}
-			{createPortal(<div aria-hidden="true" className={styles.fade} ref={fade} />, document.body)}
+			{createPortal(<div aria-hidden="true" className={styles.fade} ref={fade} />, root)}
 			{createPortal(
 				<button
 					aria-label={t("close")}
@@ -264,7 +267,7 @@ export function ModalPage() {
 						<path d="M18 6 6 18M6 6l12 12" />
 					</svg>
 				</button>,
-				document.body,
+				root,
 			)}
 		</>
 	);
