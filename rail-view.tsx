@@ -24,8 +24,9 @@ import {
 	type RailRow,
 	RailRowView,
 } from "@earendil-works/pi-roam/v1/web/coding";
-import { type CSSProperties, memo, useEffect, useMemo, useState } from "react";
+import { type CSSProperties, memo, useCallback, useEffect, useMemo, useState } from "react";
 import { isInactive } from "./inactive.ts";
+import { InactiveRows } from "./inactive-rows.tsx";
 import { messages } from "./messages.ts";
 import { RailDock } from "./rail-dock.tsx";
 import { RailNew } from "./rail-new.tsx";
@@ -142,6 +143,7 @@ function Inactive({
 	const { t } = useMessages(messages);
 	const [open, setOpen] = usePageSlot(InactiveOpen, model.root);
 	const inactive = useMemo(() => rows.filter((row) => isInactive(row, now)), [rows, now]);
+	const drawRow = useCallback((row: SelectionRow<WorkspaceId>) => <InactiveRow model={model} row={row} />, [model]);
 	if (inactive.length === 0 && more === undefined) return null;
 	return (
 		<div data-island-inactive={open ? "open" : "folded"}>
@@ -167,24 +169,23 @@ function Inactive({
 				</SideNavigation.List>
 			</SideNavigation.Root>
 			{open ? (
-				<SideNavigation.Root
-					aria-label={t("inactive")}
-					data-island-inactive-rows=""
-					style={{ "--rail-depth": 1 } as CSSProperties}
+				<InactiveRows
+					label={t("inactive")}
+					more={
+						more === undefined ? null : (
+							<MoreItem at={inactive.length + 1} found={inactive.length > 0} more={more} />
+						)
+					}
+					rows={inactive}
 				>
-					<SideNavigation.List>
-						{inactive.map((row) => (
-							<InactiveItem key={row.row} model={model} row={row} />
-						))}
-						{more === undefined ? null : <MoreItem found={inactive.length > 0} more={more} />}
-					</SideNavigation.List>
-				</SideNavigation.Root>
+					{drawRow}
+				</InactiveRows>
 			) : null}
 		</div>
 	);
 }
 
-const InactiveItem = memo(function InactiveItem({
+const InactiveRow = memo(function InactiveRow({
 	row,
 	model,
 }: {
@@ -192,11 +193,7 @@ const InactiveItem = memo(function InactiveItem({
 	readonly model: RailModel;
 }) {
 	const railRow = useMemo(() => railRowOf(row), [row]);
-	return (
-		<SideNavigation.Item data-coding-item={row.row} data-coding-item-of="session">
-			<RailRowView model={model} row={railRow} />
-		</SideNavigation.Item>
-	);
+	return <RailRowView model={model} row={railRow} />;
 });
 
 /** A Selection's row as the rail's: all it knows of the path is the session's place. */
@@ -212,8 +209,11 @@ function railRowOf({ row, parent, name, touchedAt, attention, summary, marks }: 
 	};
 }
 
-/** The next page. It loads by itself until an inactive session is `found`: the first pages may all be today's. */
-function MoreItem({ found, more }: { readonly found: boolean; readonly more: More }) {
+/**
+ * The next page, item `at` of the list. It loads by itself until an inactive session is `found`: the first pages may all
+ * be today's.
+ */
+function MoreItem({ at, found, more }: { readonly at: number; readonly found: boolean; readonly more: More }) {
 	const { t } = useMessages(codingMessages);
 	const { run, pending, error } = useAction();
 	const idle = !found && !pending && error === undefined;
@@ -221,7 +221,7 @@ function MoreItem({ found, more }: { readonly found: boolean; readonly more: Mor
 		if (idle) void run(more);
 	}, [idle, run, more]);
 	return (
-		<SideNavigation.Item>
+		<SideNavigation.Item aria-posinset={at} aria-setsize={at}>
 			<Button className={styles.more} disabled={pending} hierarchy="tertiary" onClick={() => run(more)}>
 				{t("more")}
 			</Button>
