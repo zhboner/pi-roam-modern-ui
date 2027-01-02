@@ -74,7 +74,8 @@ Settings are grouped into cards, with icons in the accent colour.
 ## What it changes
 
 - Conversations lie on paper from edge to edge. The rail beside them is set off by its tint alone.
-- The tab bar shows the session's name, and the account is a round picture at every width.
+- The tab bar shows the session's name. Your account and the Plugins status are at the rail's foot, on a phone too. Pages
+  without the rail keep them at the top right.
 - The composer is a rounded card. The model and thinking level look like buttons, and a ring shows how full the context is.
 - Share is in the composer's footer, left of where the session works.
 - Your messages are coloured bubbles with the time below them. Copy and Quote are buttons you can read.

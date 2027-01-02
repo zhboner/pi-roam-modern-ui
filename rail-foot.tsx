@@ -1,5 +1,6 @@
-// The coding rail's footer: on desktop, compact icon-only buttons for Things layers, Pi Settings, Profile/Agents,
-// Plugin updates (portaled from TitleBar), and Collapse. On phones and shared host bars, keeps full mobile controls.
+// The coding rail's foot: the same row of icons on a desktop and in a phone's drawer. Things layers, Pi's Settings, the
+// person's account and the Plugins status (handed over by title-bar.tsx), then at the end Collapse on a desktop, or the
+// way Home on a phone. In a bar shared with the host the account and the status stay in that bar.
 
 import { IconButton, Sidebar, Tooltip } from "@earendil-works/elanor-react";
 import { PI_WORKSPACE } from "@earendil-works/pi-roam/v1";
@@ -22,6 +23,7 @@ import { messages as chromeMessages, MeModalRoute, useSharedPhoneBar } from "@ea
 import type { RailFootModel } from "@earendil-works/pi-roam/v1/web/coding";
 import { useModalRouteHref, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import styles from "./rail-foot.module.css";
+import { railPluginsSlot } from "./rail-plugins-slot.ts";
 
 const SETTINGS = "~settings";
 const INFO = ["info"] as const;
@@ -77,29 +79,6 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 
 	return (
 		<div className={styles.foot} data-coding-rail-foot="" data-collapsed={collapsed ? "" : undefined}>
-			{keepGlobal && !collapsed ? (
-				<Tooltip.Root>
-					<Tooltip.Trigger
-						render={
-							// biome-ignore lint/a11y/useAnchorContent: label names the link.
-							<a
-								aria-label={t("home")}
-								className={styles.mark}
-								data-coding-pi-mark=""
-								href={href(homePath([]))}
-							/>
-						}
-					>
-						<PiMark size={18} />
-					</Tooltip.Trigger>
-					<Tooltip.Portal>
-						<Tooltip.Positioner side={side}>
-							<Tooltip.Popup>{t("home")}</Tooltip.Popup>
-						</Tooltip.Positioner>
-					</Tooltip.Portal>
-				</Tooltip.Root>
-			) : null}
-
 			{!collapsed ? (
 				<Tooltip.Root>
 					<Tooltip.Trigger
@@ -149,7 +128,21 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 				</Tooltip.Root>
 			) : null}
 
-			{!keepGlobal && person ? (
+			{keepGlobal && settings !== undefined ? (
+				<IconButton
+					aria-label={t("settings")}
+					aria-pressed={settings.pressed}
+					className={styles.icon}
+					data-coding-pi-settings={settings.pressed ? "on" : "off"}
+					hierarchy="tertiary"
+					onClick={settings.toggle}
+					title={t("settings")}
+				>
+					<SettingsIcon />
+				</IconButton>
+			) : null}
+
+			{!sharedPhoneBar && person ? (
 				<Tooltip.Root>
 					<Tooltip.Trigger
 						render={
@@ -171,22 +164,31 @@ export function IslandRailFoot({ model }: { readonly model: RailFootModel }) {
 				</Tooltip.Root>
 			) : null}
 
-			{!keepGlobal ? <span className={styles.plugins} data-island-rail-plugins="" /> : null}
+			{sharedPhoneBar ? null : <span className={styles.plugins} ref={railPluginsSlot} />}
 
 			{!collapsed ? <span className={styles.spacer} /> : null}
 
-			{keepGlobal && settings !== undefined ? (
-				<IconButton
-					aria-label={t("settings")}
-					aria-pressed={settings.pressed}
-					className={styles.icon}
-					data-coding-pi-settings={settings.pressed ? "on" : "off"}
-					hierarchy="tertiary"
-					onClick={settings.toggle}
-					title={t("settings")}
-				>
-					<SettingsIcon />
-				</IconButton>
+			{keepGlobal && !collapsed ? (
+				<Tooltip.Root>
+					<Tooltip.Trigger
+						render={
+							// biome-ignore lint/a11y/useAnchorContent: label names the link.
+							<a
+								aria-label={t("home")}
+								className={styles.mark}
+								data-coding-pi-mark=""
+								href={href(homePath([]))}
+							/>
+						}
+					>
+						<PiMark size={18} />
+					</Tooltip.Trigger>
+					<Tooltip.Portal>
+						<Tooltip.Positioner side={side}>
+							<Tooltip.Popup>{t("home")}</Tooltip.Popup>
+						</Tooltip.Positioner>
+					</Tooltip.Portal>
+				</Tooltip.Root>
 			) : null}
 
 			{frame.kind === "sidebar" ? (
